@@ -1,0 +1,14 @@
+{
+  "name": "momo-journal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "bash scripts/deploy.sh",
+    "new": "node scripts/new-content.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/preview.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": { "markdown-it": "^14.1.0" }
+}

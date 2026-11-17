@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "markdown-writing",
+    "title": "Markdown 写作入门",
+    "summary": "从第一份草稿，到一篇排版清楚的文章。",
+    "cover": "/assets/courses/writing-cover.svg",
+    "lessons": [
+      {
+        "slug": "first-draft",
+        "title": "从一份草稿开始",
+        "kind": "video",
+        "video": "/assets/markdown-demo.mp4",
+        "poster": "/assets/video-poster.svg",
+        "duration": "00:12",
+        "body": "新建一个文件夹，留出一份草稿。从第一段内容开始写。\n\n```sh\nmkdir notes\ncd notes\ntouch first-post.md\n```"
+      },
+      {
+        "slug": "article-structure",
+        "title": "用标题搭起文章结构",
+        "kind": "image",
+        "images": [
+          {
+            "src": "/assets/courses/article-structure.svg",
+            "alt": "文章结构示意：一个主标题，下面依次是问题、步骤和结果三个章节。"
+          }
+        ],
+        "body": "一篇文章保留一个主标题。下面用二级标题区分问题、步骤和结果。\n\n先搭出结构，再把内容填进去。"
+      },
+      {
+        "slug": "images-and-code",
+        "title": "放入配图和代码",
+        "kind": "image",
+        "images": [
+          {
+            "src": "/assets/courses/image-and-code.svg",
+            "alt": "图文排版示意：操作截图在前，一句说明紧随其后，代码使用独立的代码块。"
+          }
+        ],
+        "body": "图片贴近它解释的步骤。说明写在图下，代码单独成块。\n\n```markdown\n![操作步骤](./step-one.png)\n\n打开文件，写下第一段内容。\n```"
+      }
+    ]
+  },
+  {
+    "slug": "local-notes",
+    "title": "整理自己的技巧库",
+    "summary": "把解决过的问题，变成下次能直接用的记录。",
+    "cover": "/assets/courses/notes-cover.svg",
+    "lessons": [
+      {
+        "slug": "one-note",
+        "title": "一个问题，一条记录",
+        "kind": "image",
+        "images": [
+          {
+            "src": "/assets/courses/one-note.svg",
+            "alt": "技巧笔记的三个组成部分：遇到什么问题、如何操作、如何确认结果。"
+          }
+        ],
+        "body": "每条笔记只解决一个具体问题。写清楚场景、操作和结果，就够下次使用。"
+      },
+      {
+        "slug": "organize-files",
+        "title": "建好第一个笔记文件夹",
+        "kind": "video",
+        "video": "/assets/markdown-demo.mp4",
+        "poster": "/assets/courses/notes-cover.svg",
+        "duration": "00:12",
+        "body": "建立文件夹，新建一份笔记。文件名尽量说清楚内容。\n\n```sh\nmkdir notes\ncd notes\ntouch first-post.md\n```"
+      },
+      {
+        "slug": "check-before-saving",
+        "title": "保存前，检查三件事",
+        "kind": "text",
+        "body": "## 场景清楚吗？\n\n写下适用前提，避免过一段时间忘记上下文。\n\n## 步骤能复现吗？\n\n从头做一遍，补上容易遗漏的一步。\n\n## 结果能确认吗？\n\n留下一张结果图，或者一句能判断成功的说明。"
+      }
+    ]
+  },
+  {
+    "slug": "visual-tutorials",
+    "title": "把图文教程讲清楚",
+    "summary": "让图片讲步骤，让文字补上关键细节。",
+    "cover": "/assets/courses/visual-cover.svg",
+    "lessons": [
+      {
+        "slug": "one-image",
+        "title": "一张图，只讲一件事",
+        "kind": "image",
+        "images": [
+          {
+            "src": "/assets/courses/image-focus.svg",
+            "alt": "截图取舍示意：从完整窗口中选出当前操作区域，只突出一个关键按钮。"
+          }
+        ],
+        "body": "保留能看清操作的上下文，把这一步最重要的地方突出出来。\n\n一张图里，不必同时解释所有按钮。"
+      },
+      {
+        "slug": "step-by-step",
+        "title": "把操作拆成连续步骤",
+        "kind": "image",
+        "images": [
+          {
+            "src": "/assets/courses/steps.svg",
+            "alt": "连续操作示意：第一步新建文稿，第二步写入内容，第三步预览检查。"
+          }
+        ],
+        "body": "按照实际操作顺序排列图片。每张图只配一句必要说明。"
+      },
+      {
+        "slug": "final-layout",
+        "title": "把图片与说明排在一起",
+        "kind": "image",
+        "images": [
+          {
+            "src": "/assets/courses/image-and-code.svg",
+            "alt": "最终排版示意：大幅操作图片、简短说明和独立代码块依次排列。"
+          }
+        ],
+        "body": "把说明放在对应图片附近。读者不用来回寻找，就能跟上每一步。"
+      }
+    ]
+  }
+]
