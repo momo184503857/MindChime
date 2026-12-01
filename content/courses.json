@@ -38,7 +38,8 @@
         ],
         "body": "图片贴近它解释的步骤。说明写在图下，代码单独成块。\n\n```markdown\n![操作步骤](./step-one.png)\n\n打开文件，写下第一段内容。\n```"
       }
-    ]
+    ],
+    "unlisted": true
   },
   {
     "slug": "local-notes",
@@ -73,7 +74,8 @@
         "kind": "text",
         "body": "## 场景清楚吗？\n\n写下适用前提，避免过一段时间忘记上下文。\n\n## 步骤能复现吗？\n\n从头做一遍，补上容易遗漏的一步。\n\n## 结果能确认吗？\n\n留下一张结果图，或者一句能判断成功的说明。"
       }
-    ]
+    ],
+    "unlisted": true
   },
   {
     "slug": "visual-tutorials",
@@ -116,6 +118,422 @@
           }
         ],
         "body": "把说明放在对应图片附近。读者不用来回寻找，就能跟上每一步。"
+      }
+    ],
+    "unlisted": true
+  },
+  {
+    "slug": "20261119-c51824d5",
+    "title": "让 AI 把工作做完",
+    "summary": "从看懂 AI 能做什么，到完成一次文件交付，再把做熟的工作按计划运行。",
+    "cover": "/assets/courses/finish-work-cover.svg",
+    "draft": false,
+    "lessons": [
+      {
+        "slug": "20261119-22f0c15d",
+        "title": "从问答到分析，从聊天到执行",
+        "kind": "html",
+        "htmlFile": "finish-work/from-chat-to-execution.html",
+        "bodyFile": "finish-work/from-chat-to-execution.md",
+        "bodyLabel": "阅读原讲稿选段",
+        "sections": [
+          {
+            "id": "ask",
+            "title": "看 AI 怎么回答问题",
+            "media": [
+              {
+                "file": "finish-work/ask-diagram.html",
+                "diagram": "finish-work/ask"
+              }
+            ]
+          },
+          {
+            "id": "analyze",
+            "title": "给 AI 一份真实数据",
+            "media": [
+              {
+                "file": "finish-work/analyze-diagram.html",
+                "diagram": "finish-work/analyze"
+              }
+            ]
+          },
+          {
+            "id": "verify",
+            "title": "回到原表核对",
+            "media": [
+              {
+                "file": "finish-work/verify-diagram.html",
+                "diagram": "finish-work/verify"
+              }
+            ]
+          },
+          {
+            "id": "category-trend",
+            "title": "把原表做成类目趋势",
+            "media": [
+              {
+                "file": "finish-work/category-trend-diagram.html",
+                "diagram": "finish-work/category-trend"
+              }
+            ]
+          },
+          {
+            "id": "execute",
+            "title": "看 AI 交付一个文件",
+            "media": [
+              {
+                "file": "finish-work/execute-diagram.html",
+                "diagram": "finish-work/execute"
+              }
+            ]
+          },
+          {
+            "id": "practice",
+            "title": "选一件自己的小事",
+            "media": [
+              {
+                "file": "finish-work/practice-diagram.html",
+                "diagram": "finish-work/practice"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "20261119-008b973f",
+        "title": "让 AI 执行，并验收结果",
+        "kind": "html",
+        "htmlFile": "finish-work/merge-and-check.html",
+        "bodyFile": "finish-work/merge-and-check.md",
+        "bodyLabel": "阅读原讲稿选段",
+        "sections": [
+          {
+            "id": "workspace",
+            "title": "打开 WorkBuddy",
+            "media": [
+              {
+                "file": "finish-work/workspace-diagram.html",
+                "diagram": "finish-work/workspace"
+              }
+            ]
+          },
+          {
+            "id": "inspect-input",
+            "title": "先检查它读到了什么",
+            "media": [
+              {
+                "file": "finish-work/inspect-input-diagram.html",
+                "diagram": "finish-work/inspect-input"
+              }
+            ]
+          },
+          {
+            "id": "merge-rows",
+            "title": "合并成一张新表",
+            "media": [
+              {
+                "file": "finish-work/merge-rows-diagram.html",
+                "diagram": "finish-work/merge-rows"
+              }
+            ]
+          },
+          {
+            "id": "attach-images",
+            "title": "把主图放进对应商品行",
+            "media": [
+              {
+                "file": "finish-work/attach-images-diagram.html",
+                "diagram": "finish-work/attach-images"
+              }
+            ]
+          },
+          {
+            "id": "check-delivery",
+            "title": "验收成品",
+            "media": [
+              {
+                "file": "finish-work/check-delivery-diagram.html",
+                "diagram": "finish-work/check-delivery"
+              }
+            ]
+          },
+          {
+            "id": "browser-agent",
+            "title": "让 Agent 查业务后台",
+            "media": [
+              {
+                "file": "finish-work/browser-agent-diagram.html",
+                "diagram": "finish-work/browser-agent"
+              }
+            ]
+          }
+        ],
+        "downloads": [
+          "finish-work/exercises/merge-samples.zip",
+          "finish-work/exercises/merged-reference.xlsx"
+        ]
+      },
+      {
+        "slug": "20261119-c262e357",
+        "title": "把做熟的流程变成 Skill",
+        "kind": "html",
+        "htmlFile": "finish-work/product-skill.html",
+        "bodyFile": "finish-work/product-skill.md",
+        "bodyLabel": "阅读原讲稿选段",
+        "sections": [
+          {
+            "id": "rank-products",
+            "title": "先跑通一次选品",
+            "media": [
+              {
+                "file": "finish-work/rank-products-diagram.html",
+                "diagram": "finish-work/rank-products"
+              }
+            ]
+          },
+          {
+            "id": "merge-candidates",
+            "title": "补齐清单要用的信息",
+            "media": [
+              {
+                "file": "finish-work/merge-candidates-diagram.html",
+                "diagram": "finish-work/merge-candidates"
+              }
+            ]
+          },
+          {
+            "id": "fix-missing-page",
+            "title": "找出一次结果为什么不对",
+            "media": [
+              {
+                "file": "finish-work/fix-missing-page-diagram.html",
+                "diagram": "finish-work/fix-missing-page"
+              }
+            ]
+          },
+          {
+            "id": "write-skill",
+            "title": "把做法存成 Skill",
+            "media": [
+              {
+                "file": "finish-work/write-skill-diagram.html",
+                "diagram": "finish-work/write-skill"
+              }
+            ]
+          },
+          {
+            "id": "rerun-operator",
+            "title": "换一个人再跑一遍",
+            "media": [
+              {
+                "file": "finish-work/rerun-operator-diagram.html",
+                "diagram": "finish-work/rerun-operator"
+              }
+            ]
+          },
+          {
+            "id": "historical-counts",
+            "title": "用历史案例核对去重",
+            "media": [
+              {
+                "file": "finish-work/historical-counts-diagram.html",
+                "diagram": "finish-work/historical-counts"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "20261119-24016b70",
+        "title": "让成熟流程按计划运行",
+        "kind": "html",
+        "htmlFile": "finish-work/schedule-work.html",
+        "bodyFile": "finish-work/schedule-work.md",
+        "bodyLabel": "阅读原讲稿选段",
+        "sections": [
+          {
+            "id": "set-week",
+            "title": "定好什么时候跑",
+            "media": [
+              {
+                "file": "finish-work/set-week-diagram.html",
+                "diagram": "finish-work/set-week"
+              }
+            ]
+          },
+          {
+            "id": "archive-result",
+            "title": "定好结果放哪里",
+            "media": [
+              {
+                "file": "finish-work/archive-result-diagram.html",
+                "diagram": "finish-work/archive-result"
+              }
+            ]
+          },
+          {
+            "id": "run-normally",
+            "title": "演练正常运行",
+            "media": [
+              {
+                "file": "finish-work/run-normally-diagram.html",
+                "diagram": "finish-work/run-normally"
+              }
+            ]
+          },
+          {
+            "id": "handle-errors",
+            "title": "演练出错",
+            "media": [
+              {
+                "file": "finish-work/handle-errors-diagram.html",
+                "diagram": "finish-work/handle-errors"
+              }
+            ]
+          },
+          {
+            "id": "retry-week",
+            "title": "演练恢复后补跑",
+            "media": [
+              {
+                "file": "finish-work/retry-week-diagram.html",
+                "diagram": "finish-work/retry-week"
+              }
+            ]
+          },
+          {
+            "id": "confirm-handoff",
+            "title": "检查交接是否清楚",
+            "media": [
+              {
+                "file": "finish-work/confirm-handoff-diagram.html",
+                "diagram": "finish-work/confirm-handoff"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "20261119-5c42129b",
+        "title": "把任务交代清楚",
+        "kind": "html",
+        "htmlFile": "finish-work/brief-the-task.html",
+        "bodyFile": "finish-work/brief-the-task.md",
+        "bodyLabel": "阅读原讲稿选段",
+        "sections": [
+          {
+            "id": "case-material",
+            "title": "案例材料",
+            "media": [
+              {
+                "file": "finish-work/case-material-diagram.html",
+                "diagram": "finish-work/case-material"
+              }
+            ]
+          },
+          {
+            "id": "case-comparisons",
+            "title": "案例对照",
+            "media": [
+              {
+                "file": "finish-work/case-comparisons-diagram.html",
+                "diagram": "finish-work/case-comparisons"
+              }
+            ]
+          },
+          {
+            "id": "case-practice",
+            "title": "动手练习",
+            "media": [
+              {
+                "file": "finish-work/case-practice-diagram.html",
+                "diagram": "finish-work/case-practice"
+              }
+            ]
+          },
+          {
+            "id": "case-check",
+            "title": "交付前核对",
+            "media": [
+              {
+                "file": "finish-work/case-check-diagram.html",
+                "diagram": "finish-work/case-check"
+              }
+            ]
+          }
+        ],
+        "elective": true
+      },
+      {
+        "slug": "20261119-c4dac449",
+        "title": "让 AI 用公司的资料做判断",
+        "kind": "html",
+        "htmlFile": "finish-work/review-policy.html",
+        "bodyFile": "finish-work/review-policy.md",
+        "bodyLabel": "阅读原讲稿选段",
+        "sections": [
+          {
+            "id": "find-sources",
+            "title": "找到能回答问题的资料",
+            "media": [
+              {
+                "file": "finish-work/find-sources-diagram.html",
+                "diagram": "finish-work/find-sources"
+              }
+            ]
+          },
+          {
+            "id": "extract-rules",
+            "title": "摘出有出处的规则",
+            "media": [
+              {
+                "file": "finish-work/extract-rules-diagram.html",
+                "diagram": "finish-work/extract-rules"
+              }
+            ]
+          },
+          {
+            "id": "resolve-conflict",
+            "title": "处理互相冲突的经验",
+            "media": [
+              {
+                "file": "finish-work/resolve-conflict-diagram.html",
+                "diagram": "finish-work/resolve-conflict"
+              }
+            ]
+          },
+          {
+            "id": "write-titles",
+            "title": "按商品事实卡拟标题",
+            "media": [
+              {
+                "file": "finish-work/write-titles-diagram.html",
+                "diagram": "finish-work/write-titles"
+              }
+            ]
+          },
+          {
+            "id": "audit-evidence",
+            "title": "沿着出处回查",
+            "media": [
+              {
+                "file": "finish-work/audit-evidence-diagram.html",
+                "diagram": "finish-work/audit-evidence"
+              }
+            ]
+          },
+          {
+            "id": "maintain-knowledge",
+            "title": "哪些资料适合放进知识库",
+            "media": [
+              {
+                "file": "finish-work/maintain-knowledge-diagram.html",
+                "diagram": "finish-work/maintain-knowledge"
+              }
+            ]
+          }
+        ],
+        "elective": true
       }
     ]
   }

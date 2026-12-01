@@ -1,0 +1,214 @@
+<div class="practice-lesson finish-work-intro prose" data-finish-work-intro>
+  <div class="practice-intro">
+    <p class="practice-label">学完这一课</p>
+    <p>你能看懂 AI 为什么挑出一个商品，也能选一件自己的小事，让 AI 先帮你做第一轮。</p>
+  </div>
+  <section id="ask" aria-labelledby="ask-heading">
+    <h2 id="ask-heading">1. 看 AI 怎么回答问题</h2>
+    <p>看图里从展示到点击的两步。点击率回答的是「展示过的次数里，有多少次被点开」。换一个例子，展示 500 次、点开 30 次，点击率是多少？</p>
+    <details class="practice-disclosure">
+      <summary>查看回答示例</summary>
+      <div class="finish-work-reveal">
+        <p><strong>点击率是 6%。</strong> 用 30 次点击除以 500 次展示，相当于每展示 100 次，平均点开 6 次。</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="analyze" aria-labelledby="analyze-heading">
+    <h2 id="analyze-heading">2. 给 AI 一份真实数据</h2>
+    <p>下面是天猫商品表的四款摘录，统计时间是 2026 年 7 月 21 日至 27 日。商品名在这里用 A、B、C、D 代替。</p>
+    <p>图上每个点代表一款，越往右访客越多，越往下支付买家所占的比例越低。绿色区域内的款，访客至少 20,000，买家占比低于 0.20%。点一下筛选，再看这两款的表格数字。</p>
+    <table class="finish-work-table">
+      <caption>四款商品的 7 天数据</caption>
+      <thead><tr><th scope="col">款式</th><th scope="col">访客合计</th><th scope="col">支付买家</th><th scope="col">买家 ÷ 访客</th></tr></thead>
+      <tbody>
+        <tr data-visit-count="28083" data-buyer-count="104"><th scope="row">款 A</th><td>28,083</td><td>104</td><td>0.37%</td></tr>
+        <tr data-visit-count="34169" data-buyer-count="54"><th scope="row">款 B</th><td>34,169</td><td>54</td><td>0.16%</td></tr>
+        <tr data-visit-count="20177" data-buyer-count="19"><th scope="row">款 C</th><td>20,177</td><td>19</td><td>0.09%</td></tr>
+        <tr data-visit-count="8120" data-buyer-count="39"><th scope="row">款 D</th><td>8,120</td><td>39</td><td>0.48%</td></tr>
+      </tbody>
+    </table>
+    <div class="finish-work-actions" data-review-controls hidden>
+      <button type="button" class="finish-work-button" data-filter-review aria-pressed="false">只看优先复核的款</button>
+      <span role="status" data-review-count>共 4 款</span>
+    </div>
+    <p class="finish-work-note">网页按练习规则筛选。这个比值用两列的每日数字相加后计算，同一个人跨天出现会被计入多次。</p>
+  </section>
+
+  <section id="verify" aria-labelledby="verify-heading">
+    <h2 id="verify-heading">3. 回到原表核对</h2>
+    <p>来核对款 B。把这 7 行的访客数和支付买家数分别加起来，再用买家合计除以访客合计。</p>
+    <table class="finish-work-table">
+      <caption>款 B 在原表里的 7 行</caption>
+      <thead><tr><th scope="col">行号</th><th scope="col">日期</th><th scope="col">访客</th><th scope="col">支付买家</th></tr></thead>
+      <tbody>
+        <tr><td>37</td><th scope="row">07-21</th><td>4,941</td><td>9</td></tr>
+        <tr><td>38</td><th scope="row">07-22</th><td>3,578</td><td>4</td></tr>
+        <tr><td>39</td><th scope="row">07-23</th><td>14,731</td><td>11</td></tr>
+        <tr><td>40</td><th scope="row">07-24</th><td>3,518</td><td>4</td></tr>
+        <tr><td>41</td><th scope="row">07-25</th><td>2,230</td><td>6</td></tr>
+        <tr><td>42</td><th scope="row">07-26</th><td>2,434</td><td>10</td></tr>
+        <tr><td>43</td><th scope="row">07-27</th><td>2,737</td><td>10</td></tr>
+      </tbody>
+    </table>
+    <fieldset class="practice-checklist finish-work-choice" data-verify-choice hidden>
+      <legend>款 B 值得复核，你会先做哪一步？</legend>
+      <label><input type="radio" name="verify-b" value="review"> <span>回看流量最多的那天</span></label>
+      <label><input type="radio" name="verify-b" value="wait"> <span>直接改商品价格</span></label>
+      <p role="status" data-verify-feedback></p>
+    </fieldset>
+    <details class="practice-disclosure">
+      <summary>查看核对结果</summary>
+      <div class="finish-work-reveal">
+        <p><strong>访客 34,169，支付买家 54。</strong> 54 ÷ 34,169 约等于 0.16%，两项都符合练习规则，可以优先复核。</p>
+        <p>下一步可以先看 7 月 23 日。那天有 14,731 个访客和 11 个支付买家，值得打开商品页看看，再结合当天的流量来源判断原因。</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="category-trend" aria-labelledby="category-trend-heading">
+    <h2 id="category-trend-heading">4. 把原表做成类目趋势</h2>
+    <p>前面从商品表里挑出值得看的款。换一个问题，想看每天哪个类目卖了多少钱，就让 AI 按「日期和类目」合计支付金额，再交一张新表。</p>
+    <p>这份模拟原表的最后一天是 7 月 27 日，所以最近 7 天是 7 月 21 日至 27 日。先看看哪些行可以计入。</p>
+    <details class="practice-disclosure">
+      <summary>展开 7 条模拟原始记录</summary>
+      <div class="lesson-table-scroll">
+        <table class="finish-work-table">
+          <caption>商品数据摘录</caption>
+          <thead><tr><th scope="col">记录号</th><th scope="col">日期</th><th scope="col">类目</th><th scope="col">支付金额</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A01</th><td>07-20</td><td>上衣</td><td>90 元</td></tr>
+            <tr><th scope="row">A02</th><td>07-21</td><td>上衣</td><td>150 元</td></tr>
+            <tr><th scope="row">A03</th><td>07-21</td><td>上衣</td><td>5,000 分</td></tr>
+            <tr><th scope="row">A03</th><td>07-21</td><td>上衣</td><td>5,000 分</td></tr>
+            <tr><th scope="row">A04</th><td>07-27</td><td>连衣裙</td><td>300 元</td></tr>
+            <tr><th scope="row">A05</th><td>07-27</td><td>空白</td><td>60 元</td></tr>
+            <tr><th scope="row">A06</th><td>07-27</td><td>上衣</td><td>单位不明</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details class="practice-disclosure">
+      <summary>揭晓汇总数字和检查办法</summary>
+      <div class="finish-work-reveal">
+        <p>7 条原始记录里，1 条超出日期范围，1 条是重复导出的 A03，另有 2 条待确认。把 A03 的 5,000 分换成 50 元，剩下 3 条有效明细，合计 500 元。</p>
+        <p>新表有 2 条汇总，7 月 21 日上衣 200 元，7 月 27 日连衣裙 300 元。按同一口径核对有效明细和汇总金额，两边都是 500 元。</p>
+        <p>实际做表时，把空日期、空类目和单位不明的记录列到异常表，等人确认。按已确认的唯一记录号识别重复，同日同类目的不同记录都要保留。原表留着，生成的新 Excel 打开后应当可以编辑。</p>
+      </div>
+    </details>
+    <details class="practice-disclosure">
+      <summary>带自己的表做一遍</summary>
+      <pre data-copy-label="复制类目趋势指令"><code>读取我指定的商品表，以表内最后一个有效日期为终点，取含当天的最近 7 天。
+按日期和类目汇总支付金额，统一换算为元。按确认的唯一记录号去重，列出空日期、空类目和金额单位不明等异常。
+生成一份可编辑的新 Excel，包含日期、类目和支付金额汇总，并附异常记录。保留原表。
+报告实际日期范围、原始记录数、各类剔除或待确认的行数、汇总行数和金额合计。</code></pre>
+    </details>
+  </section>
+
+  <section id="execute" aria-labelledby="execute-heading">
+    <h2 id="execute-heading">5. 看 AI 交付一个文件</h2>
+    <p>顺着图上的箭头试一遍。先打开分类方案，确认下面六个文件各放哪一类，再下载清单，按文件名对一遍。</p>
+    <div class="finish-work-file-list" aria-label="示例文件夹">
+      <code>新品主图.jpg</code><code>商品明细.xlsx</code><code>新品说明.pdf</code>
+      <code>IMG_0711.png</code><code>推广记录.csv</code><code>待确认.txt</code>
+    </div>
+    <details class="practice-disclosure">
+      <summary>预览分类方案</summary>
+      <table class="finish-work-table" data-folder-plan>
+        <caption>准备写入清单的分类</caption>
+        <thead><tr><th scope="col">文件</th><th scope="col">建议放入</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">新品主图.jpg</th><td>图片</td></tr>
+          <tr><th scope="row">商品明细.xlsx</th><td>表格</td></tr>
+          <tr><th scope="row">新品说明.pdf</th><td>文档</td></tr>
+          <tr><th scope="row">IMG_0711.png</th><td>图片</td></tr>
+          <tr><th scope="row">推广记录.csv</th><td>表格</td></tr>
+          <tr><th scope="row">待确认.txt</th><td>文档</td></tr>
+        </tbody>
+      </table>
+      <div class="finish-work-actions" data-folder-controls hidden>
+        <button type="button" class="finish-work-button" data-download-plan>生成并下载清单</button>
+        <span role="status" data-folder-status></span>
+      </div>
+    </details>
+  </section>
+
+  <section id="practice" aria-labelledby="practice-heading">
+    <h2 id="practice-heading">6. 选一件自己的小事</h2>
+    <p>挑一项你常做、结果容易检查的工作。把下面三句话写完，生成一张可以带走的练习卡。</p>
+    <form data-task-plan hidden>
+      <div class="finish-work-inputs">
+        <label>我经常做什么？<input type="text" name="task" placeholder="例如：整理每周下载的文件" required maxlength="100" pattern=".*\S.*"></label>
+        <label>我希望 AI 交给我什么？<input type="text" name="result" placeholder="例如：一张按文件类型分类的清单" required maxlength="160" pattern=".*\S.*"></label>
+        <label>拿到结果后，我会怎么检查？<input type="text" name="review" placeholder="例如：数一数清单上是否漏了文件" required maxlength="160" pattern=".*\S.*"></label>
+      </div>
+      <button type="submit" class="finish-work-button">生成练习卡</button>
+    </form>
+    <p role="status" data-task-plan-status></p>
+    <pre data-task-plan-result data-copy-label="复制练习卡" hidden><code></code></pre>
+    <details class="practice-disclosure">
+      <summary>看一张示例练习卡</summary>
+      <pre data-copy-label="复制示例练习卡"><code>我经常做什么：整理每周下载的文件。
+我希望 AI 交给我什么：一份按文件类型分类的清单，写清每个文件建议放在哪。
+拿到结果后，我会怎么检查：数一数清单有没有漏文件，再抽查图片和表格各一份。</code></pre>
+    </details>
+  </section>
+</div>
+
+<script type="module">
+  const lesson = document.querySelector('[data-finish-work-intro]');
+  const rows = [...lesson.querySelectorAll('[data-visit-count]')];
+  const filter = lesson.querySelector('[data-filter-review]');
+  const count = lesson.querySelector('[data-review-count]');
+  filter.addEventListener('click', () => {
+    const onlyReview = filter.getAttribute('aria-pressed') === 'false';
+    let visible = 0;
+    for (const row of rows) {
+      const visits = Number(row.dataset.visitCount);
+      const buyers = Number(row.dataset.buyerCount);
+      const needsReview = visits >= 20000 && buyers / visits < .002;
+      row.hidden = onlyReview && !needsReview;
+      if (!row.hidden) visible += 1;
+    }
+    filter.setAttribute('aria-pressed', String(onlyReview));
+    count.textContent = onlyReview ? `有 ${visible} 款值得优先复核` : `共 ${visible} 款`;
+  });
+  lesson.querySelector('[data-review-controls]').hidden = false;
+
+  const choice = lesson.querySelector('[data-verify-choice]');
+  choice.addEventListener('change', event => {
+    const correct = event.target.value === 'review';
+    choice.querySelector('[data-verify-feedback]').textContent = correct
+      ? '先看那天的流量来源和商品页，能帮助你找到原因。'
+      : '这组数字提示我们先查原因。可以从流量最多的那天入手。';
+  });
+  choice.hidden = false;
+
+  lesson.querySelector('[data-download-plan]').addEventListener('click', () => {
+    const rows = [...lesson.querySelectorAll('[data-folder-plan] tr')];
+    const lines = rows.map(row => [...row.cells].map(cell => cell.textContent).join('\t'));
+    const url = URL.createObjectURL(new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = '文件分类清单.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    lesson.querySelector('[data-folder-status]').textContent = `已生成 ${rows.length - 1} 条分类记录。`;
+  });
+  lesson.querySelector('[data-folder-controls]').hidden = false;
+
+  const form = lesson.querySelector('[data-task-plan]');
+  const plan = lesson.querySelector('[data-task-plan-result]');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    plan.querySelector('code').textContent = [
+      `我经常做什么：${data.get('task').trim()}`,
+      `我希望 AI 交给我什么：${data.get('result').trim()}`,
+      `拿到结果后，我会怎么检查：${data.get('review').trim()}`,
+    ].join('\n');
+    plan.hidden = false;
+    lesson.querySelector('[data-task-plan-status]').textContent = '练习卡已生成，可以复制带走。';
+  });
+  form.hidden = false;
+</script>

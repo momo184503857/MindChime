@@ -1,0 +1,52 @@
+<div class="practice-lesson finish-work-intro prose">
+  <div class="practice-intro"><p class="practice-label">学完这一课</p><p>用第 3 课的 Skill 模拟每周选品。练到出错时也知道要停、要提醒谁、什么时候可以补跑。</p></div>
+  <section id="set-week" aria-labelledby="set-week-heading">
+    <h2 id="set-week-heading">1. 定好什么时候跑</h2>
+    <p>示例任务在每周一北京时间 09:00 运行，查上周一到周日。先约定运行账号能读哪些数据，再写下谁接收并复核结果。</p>
+    <details class="practice-disclosure"><summary>核对一次统计日期</summary><div class="finish-work-reveal"><p>如果是 2026 年 7 月 27 日周一运行，读取 7 月 20 日至 26 日。运行日期和数据日期分开记，补跑也用原区间。</p></div></details>
+  </section>
+  <section id="archive-result" aria-labelledby="archive-result-heading">
+    <h2 id="archive-result-heading">2. 定好结果放哪里</h2>
+    <p>用周起始日和运营标记归档。这个练习用「选品/2026-07-20/A/候选清单.csv」。运行记录另记状态、结果位置、异常项和接手人。</p>
+    <details class="practice-disclosure"><summary>看一条可以追溯的记录</summary><div class="finish-work-reveal"><p>统计 7 月 20 日至 26 日，运营 A，结果是「待复核」。输出为候选清单.csv，通知运营负责人，复核后决定后续动作。</p></div></details>
+  </section>
+  <section id="run-normally" aria-labelledby="run-normally-heading">
+    <h2 id="run-normally-heading">3. 演练正常运行</h2>
+    <p>下面是网页模拟。选择「平台和字段都齐全」并运行。这个场景假设样例里的缺失字段已经补好，核对动作是否走到「交给负责人复核」。</p>
+    <div data-schedule-practice hidden>
+      <label class="lesson-practice-field">选择运行场景<select data-schedule-scenario>
+        <option value="complete">平台和字段都齐全</option>
+        <option value="expired">唯品会登录失效</option>
+        <option value="missing-page">唯品会漏读一页</option>
+        <option value="partial">个别款信息缺失</option>
+        <option value="rules-changed">页面或业务规则变了</option>
+      </select></label>
+      <div class="finish-work-actions"><button class="finish-work-button" type="button" data-run-schedule>模拟运行</button><button class="finish-work-button" type="button" data-reset-schedule>清空演练记录</button></div>
+      <p role="status" data-schedule-status></p>
+      <ol class="practice-steps" aria-label="模拟运行记录" data-schedule-log></ol>
+    </div>
+  </section>
+  <section id="handle-errors" aria-labelledby="handle-errors-heading">
+    <h2 id="handle-errors-heading">4. 演练出错</h2>
+    <p>先试「唯品会登录失效」，再试「个别款信息缺失」。这两种异常，处理方法不同。</p>
+    <details class="practice-disclosure"><summary>查看两种处理</summary><div class="finish-work-reveal"><p><strong>整个平台拿不到数据</strong>　停止正式交付，提醒负责人恢复访问，记录异常开始的位置。</p><p><strong>少数款缺字段</strong>　保留按原数据算出的候选，标出缺项，归档为「待补齐草稿」供负责人查看。</p></div></details>
+    <p>再试「唯品会漏读一页」。某页数据缺失可能改变整张榜单，应停止出正式结果，补齐原数据后重算。如果是页面结构或业务规则变了，暂停定时任务。请维护人更新 Skill 并手动跑通，再恢复定时运行。</p>
+  </section>
+  <section id="retry-week" aria-labelledby="retry-week-heading">
+    <h2 id="retry-week-heading">5. 演练恢复后补跑</h2>
+    <p>清空演练记录，先跑一次登录失效，再切回「平台和字段都齐全」。保持统计周期和运营一致，补一遍。</p>
+    <p>再点一次「模拟运行」，检查相同的正式文件和通知有没有多出一份。</p>
+    <details class="practice-disclosure"><summary>查看补跑验收点</summary><div class="finish-work-reveal"><p>恢复后，同一个周期里生成一份正式结果并发一次提醒。重复执行同一成功场景，只提示已有结果。故障记录仍可查到。</p></div></details>
+  </section>
+  <section id="confirm-handoff" aria-labelledby="confirm-handoff-heading">
+    <h2 id="confirm-handoff-heading">6. 检查交接是否清楚</h2>
+    <p>负责人收到候选清单后，核对平台范围、样本数和待确认项，再决定有没有需要上架的商品。</p>
+    <p>挑第一项定时任务时，优先选经常做、耗时、规则稳定、结果好核对的工作。先由人触发并验收几次，确认出了问题也能补跑，再设置自动触发。</p>
+    <fieldset class="practice-checklist"><legend>跑过一遍后逐项确认</legend>
+      <label><input type="checkbox"><span>正常运行有结果路径，负责人知道到哪里查。</span></label>
+      <label><input type="checkbox"><span>整平台失效时有清楚的提醒，能找到失败原因。</span></label>
+      <label><input type="checkbox"><span>个别字段缺失时能看到待补齐草稿，补跑后也不会产生重复通知。</span></label>
+    </fieldset>
+  </section>
+</div>
+<script type="module" src="/assets/finish-work-practice.js?v=2"></script>

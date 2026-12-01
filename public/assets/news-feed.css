@@ -1,0 +1,280 @@
+/* ==========================================================================
+   MindChime AI News Wire Feed — Ultra-Minimal Swiss Editorial Layout
+   ========================================================================== */
+
+.news-controls {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.news-search:not([hidden]) {
+  display: block;
+}
+
+.news-search label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.news-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line-strong, var(--line));
+  transition: border-color 0.16s ease;
+}
+.news-search-field:focus-within {
+  border-bottom-color: var(--ink);
+}
+
+.news-search-icon {
+  width: 15px;
+  height: 15px;
+  stroke: var(--ink-3, var(--muted));
+  stroke-width: 1.75;
+  fill: none;
+  flex: none;
+}
+
+.news-search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  padding: 0 12px;
+}
+.news-search input:focus { outline: none; }
+.news-search input::placeholder { color: var(--ink-3, var(--muted)); }
+.news-search input::-webkit-search-cancel-button { display: none; }
+
+.news-search-clear {
+  border: 0;
+  background: transparent;
+  color: var(--ink-3, var(--muted));
+  font-size: 13px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+.news-search-clear:hover { color: var(--ink); }
+
+/* Clean Text Category Strip (No Pills) */
+.news-categories:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.news-categories a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 0;
+  font-size: 13.5px;
+  color: var(--ink-3, var(--muted));
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.news-categories a:hover { color: var(--ink); }
+.news-categories a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+.news-cat-count {
+  font-family: var(--mono, monospace);
+  font-size: 11px;
+  color: var(--ink-3, var(--muted));
+}
+
+/* Wire Layout */
+.news-layout {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.news-timeline[hidden] + .news-results {
+  grid-column: 1 / -1;
+}
+
+.news-timeline {
+  position: sticky;
+  top: 40px;
+  max-height: calc(100dvh - 80px);
+  overflow: auto;
+}
+
+.news-date-list h2 {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-3, var(--muted));
+}
+
+.news-date-list .year-heading {
+  margin: 14px 0 4px;
+  font-family: var(--mono, monospace);
+  font-size: 11px;
+  color: var(--ink-3, var(--muted));
+}
+
+.news-date-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3, var(--muted));
+  font-family: var(--mono, monospace);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.news-date-list button:hover { color: var(--ink); }
+.news-date-list button[aria-pressed='true'] {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.news-date-picker { display: none; }
+.news-date-picker label { font-size: 12.5px; color: var(--ink-3, var(--muted)); }
+.news-date-picker select {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono, monospace);
+  font-size: 13px;
+}
+
+.news-status {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: var(--ink-3, var(--muted));
+}
+.news-status:empty { margin: 0; }
+
+/* Minimal Empty State */
+.news-empty-note {
+  padding: 36px 0;
+}
+.news-empty-note h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.news-empty-note p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-2, var(--muted));
+}
+
+/* Hairline Wire Feed */
+.news-feed {
+  display: grid;
+  gap: 36px;
+}
+
+.news-day-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.news-feed h2 {
+  margin: 0;
+  font-family: var(--mono, monospace);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.news-day-count {
+  font-family: var(--mono, monospace);
+  font-size: 11.5px;
+  color: var(--ink-3, var(--muted));
+}
+
+.news-card {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.news-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-family: var(--mono, monospace);
+  font-size: 11.5px;
+  color: var(--ink-3, var(--muted));
+}
+
+.news-card-cat {
+  color: var(--accent);
+  font-weight: 600;
+  font-family: var(--sans, sans-serif);
+}
+
+.news-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--display, var(--sans));
+  font-size: 17.5px;
+  font-weight: 550;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.news-card a {
+  display: inline;
+  color: var(--ink);
+  transition: color 0.15s ease;
+}
+.news-card a:hover { color: var(--accent); }
+
+.news-card-ext {
+  display: inline-flex;
+  vertical-align: -2px;
+  margin-left: 5px;
+  color: var(--ink-3, var(--muted));
+}
+.news-card-ext svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.7; fill: none; }
+.news-card a:hover .news-card-ext { color: var(--accent); }
+
+.news-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-2, var(--muted));
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 799px) {
+  .news-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .news-timeline { position: static; max-height: none; }
+  .news-date-list { display: none; }
+  .news-date-picker { display: flex; align-items: center; gap: 10px; }
+  .news-date-picker select { flex: 1; }
+}

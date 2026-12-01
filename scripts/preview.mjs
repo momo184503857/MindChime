@@ -3,11 +3,13 @@ import path from 'node:path';
 import { readFile, stat, watch } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 
-const root = path.resolve('dist');
+const previewDraftCourses = process.argv.includes('--draft-courses');
+const root = path.resolve(previewDraftCourses ? '.cache/draft-course-preview' : 'dist');
 const port = Number(process.env.PORT || 4173);
-const build = () => spawnSync(process.execPath, ['scripts/build.mjs'], { stdio: 'inherit' }).status === 0;
+const buildArgs = previewDraftCourses ? ['scripts/build.mjs', '--draft-courses'] : ['scripts/build.mjs'];
+const build = () => spawnSync(process.execPath, buildArgs, { stdio: 'inherit' }).status === 0;
 if (!build()) process.exit(1);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 http.createServer(async (req, res) => {
   try {
     const file = path.resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));

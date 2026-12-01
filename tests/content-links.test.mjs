@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, cpSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, cpSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -53,6 +53,7 @@ test('missing IDs are assigned once; renaming, insertion and reordering preserve
   const courses = w.read();
   delete courses[0].slug;
   delete courses[0].lessons[0].slug;
+  delete courses[0].unlisted;
   saveCourses(w.file, courses);
   w.build();
   const assigned = w.read();
@@ -60,7 +61,10 @@ test('missing IDs are assigned once; renaming, insertion and reordering preserve
   assert.match(course.slug, generatedId);
   assert.match(course.lessons[0].slug, generatedId);
   assert.equal(course.lessons[1].slug, 'article-structure');
-  const routes = assigned.flatMap(item => [`${item.slug}/index.html`, ...item.lessons.map(lesson => `${item.slug}/${lesson.slug}/index.html`)]);
+  const routes = assigned.filter(item => item.draft !== true).flatMap(item => [
+    `${item.slug}/index.html`,
+    ...item.lessons.filter(lesson => lesson.draft !== true).map(lesson => `${item.slug}/${lesson.slug}/index.html`),
+  ]);
   const stableLesson = course.lessons[0].slug;
   const firstWritten = readFileSync(w.file, 'utf8');
   w.build();
@@ -85,12 +89,60 @@ test('missing IDs are assigned once; renaming, insertion and reordering preserve
   assert.ok(list.includes(`href="/courses/${course.slug}/" class="course-card-link"`));
 });
 
+test('draft course preview keeps electives off the main path and stays out of the public build', t => {
+  const w = workspace(t);
+  const courses = w.read();
+  const [course] = courses;
+  delete course.unlisted;
+  const [lesson, unfinished, elective] = course.lessons;
+  course.draft = true;
+  lesson.kind = 'html';
+  lesson.htmlFile = 'review-sample.html';
+  lesson.sections = [{
+    id: 'sample', title: '示例小节',
+    media: [{ file: 'test/ask.html', diagram: 'finish-work/ask' }],
+  }];
+  unfinished.draft = true;
+  elective.elective = true;
+  course.lessons = [elective, unfinished, lesson];
+  const html = '<section id="sample"><details><summary>揭晓示例</summary><p>答案</p></details></section>';
+  const content = path.join(w.root, 'content/course-lessons');
+  mkdirSync(content, { recursive: true });
+  writeFileSync(path.join(content, lesson.htmlFile), html);
+  saveCourses(w.file, courses);
+
+  w.build();
+  const publicCourse = path.join(w.root, 'dist/courses', course.slug);
+  assert.equal(existsSync(publicCourse), false);
+  const result = w.command('build.mjs', '--draft-courses');
+  assert.equal(result.status, 0, result.stderr);
+  const preview = path.join(w.root, '.cache/draft-course-preview/courses', course.slug);
+  const main = readFileSync(path.join(preview, lesson.slug, 'index.html'), 'utf8');
+  assert.ok(main.includes(html));
+  assert.ok(main.includes('本课目录<span>1 小节</span>'));
+  const list = readFileSync(path.join(w.root, '.cache/draft-course-preview/courses/index.html'), 'utf8');
+  assert.ok(list.includes('1 主课 · 1 选修'));
+  assert.ok(main.includes('<a href="/courses/" class="next-lesson">'));
+  assert.ok(main.includes('class="course-diagram"'));
+  assert.ok(main.includes('href="/assets/course-media/test/ask.html"'));
+  const diagram = path.join(w.root, '.cache/draft-course-preview/assets/course-media/test/ask.html');
+  assert.match(readFileSync(diagram, 'utf8'), /<strong>40 ÷ 1,000 = 4%<\/strong>/);
+  assert.equal(existsSync(path.join(w.root, 'dist/assets/course-media/test/ask.html')), false);
+  assert.ok(existsSync(path.join(preview, elective.slug, 'index.html')));
+  const entry = readFileSync(path.join(preview, 'index.html'), 'utf8');
+  assert.ok(entry.includes(`url=/courses/${course.slug}/${lesson.slug}/`));
+  assert.equal(existsSync(path.join(preview, unfinished.slug)), false);
+  assert.equal(existsSync(publicCourse), false);
+});
+
 test('legacy URLs are preserved and duplicate IDs fail before replacing the last build', t => {
   const w = workspace(t);
   w.build();
   const legacy = path.join(w.root, 'dist/courses/markdown-writing/first-draft/index.html');
   assert.ok(existsSync(legacy));
   const snapshot = readFileSync(legacy, 'utf8');
+  const list = readFileSync(path.join(w.root, 'dist/courses/index.html'), 'utf8');
+  assert.ok(!list.includes('href="/courses/markdown-writing/"'));
   const courses = w.read();
   courses[1].slug = courses[0].slug;
   saveCourses(w.file, courses);

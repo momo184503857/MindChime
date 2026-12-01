@@ -10,5 +10,9 @@
     "dev": "node scripts/preview.mjs",
     "preview": "node scripts/preview.mjs"
   },
-  "dependencies": { "markdown-it": "^14.1.0" }
+  "dependencies": {
+    "markdown-it": "^14.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
 }

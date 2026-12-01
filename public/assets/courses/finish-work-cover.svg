@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" fill="none">
+  <rect width="720" height="300" fill="#111113"/>
+  <line x1="48" y1="74" x2="672" y2="74" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <line x1="48" y1="226" x2="672" y2="226" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <line x1="204" y1="74" x2="204" y2="226" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <line x1="360" y1="74" x2="360" y2="226" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <line x1="516" y1="74" x2="516" y2="226" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- Top architectural caption -->
+  <circle cx="54" cy="46" r="3.5" fill="#E5482E"/>
+  <text x="68" y="50" fill="#A1A1AA" font-family="'SF Mono',ui-monospace,monospace" font-size="11" letter-spacing="1.8">COURSE 01 — AI WORKFLOW</text>
+  <text x="672" y="50" text-anchor="end" fill="#71717A" font-family="'SF Mono',ui-monospace,monospace" font-size="11">01 → 04</text>
+
+  <!-- 4 Clean Swiss Typographic Columns -->
+  <g transform="translate(64, 112)">
+    <text x="0" y="0" fill="#71717A" font-family="'SF Mono',ui-monospace,monospace" font-size="11">01</text>
+    <text x="0" y="34" fill="#FAFAFA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="19" font-weight="600">问答分析</text>
+    <text x="0" y="62" fill="#A1A1AA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5">看懂真实数据</text>
+  </g>
+
+  <g transform="translate(224, 112)">
+    <text x="0" y="0" fill="#E5482E" font-family="'SF Mono',ui-monospace,monospace" font-size="11">02</text>
+    <text x="0" y="34" fill="#FAFAFA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="19" font-weight="600">执行验收</text>
+    <text x="0" y="62" fill="#A1A1AA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5">交付可用文件</text>
+  </g>
+
+  <g transform="translate(380, 112)">
+    <text x="0" y="0" fill="#71717A" font-family="'SF Mono',ui-monospace,monospace" font-size="11">03</text>
+    <text x="0" y="34" fill="#FAFAFA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="19" font-weight="600">沉淀 Skill</text>
+    <text x="0" y="62" fill="#A1A1AA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5">复跑稳定流程</text>
+  </g>
+
+  <g transform="translate(536, 112)">
+    <text x="0" y="0" fill="#71717A" font-family="'SF Mono',ui-monospace,monospace" font-size="11">04</text>
+    <text x="0" y="34" fill="#FAFAFA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="19" font-weight="600">计划运行</text>
+    <text x="0" y="62" fill="#A1A1AA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5">定时产出归档</text>
+  </g>
+
+  <!-- Bottom hairline caption -->
+  <text x="48" y="262" fill="#E4E4E7" font-family="-apple-system,'PingFang SC',sans-serif" font-size="13.5" font-weight="500">让 AI 把工作做完</text>
+  <text x="672" y="262" text-anchor="end" fill="#71717A" font-family="'SF Mono',ui-monospace,monospace" font-size="11" letter-spacing="1.2">MINDCHIME</text>
+</svg>

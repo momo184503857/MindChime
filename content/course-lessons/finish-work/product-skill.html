@@ -1,0 +1,76 @@
+<div class="practice-lesson finish-work-intro prose">
+  <div class="practice-intro"><p class="practice-label">学完这一课</p><p>你能把一次选品的步骤存成 Skill，换一位运营再跑一遍。这里用模拟数据练习，每个平台用前 3 款代替业务里的 Top100。</p></div>
+  <section id="rank-products" aria-labelledby="rank-products-heading">
+    <h2 id="rank-products-heading">1. 先跑通一次选品</h2>
+    <p>这份样例取 2026 年 7 月 20 日至 26 日。先各自排序：天猫按支付金额，唯品会按销售额。两个平台都取各自的前三款。</p>
+    <details class="practice-disclosure"><summary>看模拟的七天汇总数据</summary>
+      <table class="finish-work-table"><caption>逐平台排序之前</caption><thead><tr><th>平台</th><th>款号</th><th>金额（元）</th></tr></thead><tbody>
+        <tr><td>天猫</td><th scope="row">X101</th><td>4,800</td></tr><tr><td>天猫</td><th scope="row">A210</th><td>3,900</td></tr><tr><td>天猫</td><th scope="row">S330</th><td>3,200</td></tr><tr><td>天猫</td><th scope="row">M450</th><td>2,600</td></tr>
+        <tr><td>唯品会</td><th scope="row">V610</th><td>5,100</td></tr><tr><td>唯品会</td><th scope="row">X101</th><td>4,600</td></tr><tr><td>唯品会</td><th scope="row">T840</th><td>2,200</td></tr><tr><td>唯品会</td><th scope="row">C730</th><td>3,500</td></tr>
+      </tbody></table>
+    </details>
+  </section>
+  <section id="merge-candidates" aria-labelledby="merge-candidates-heading">
+    <h2 id="merge-candidates-heading">2. 补齐清单要用的信息</h2>
+    <p>从两张榜单中删掉运营已经上架的款。同一个款在两个平台都出现时，只留一行，写清两个来源。最后查可用库存、综合退货率和退货样本数。</p>
+    <details class="practice-disclosure"><summary>看款 X101 和款 C730 怎么记</summary><div class="finish-work-reveal"><p>X101 两个榜单都有，所以合成一行，来源写「天猫、唯品会」。C730 缺库存和退货率，原样标作「待补齐」。<strong>库存 0</strong> 表示查到确实没库存，「待补齐」表示还不知道。</p></div></details>
+  </section>
+  <section id="fix-missing-page" aria-labelledby="fix-missing-page-heading">
+    <h2 id="fix-missing-page-heading">3. 找出一次结果为什么不对</h2>
+    <p>第一遍只读到唯品会第一页，T840 排进了前三。先检查读取记录，再把漏掉的一页合上去重排。</p>
+    <details class="practice-disclosure"><summary>展开前后对照</summary><div class="finish-work-reveal"><p>只读到第 1 页时，榜单是 V610、X101、T840。补读第 2 页找到金额 3,500 元的 C730，它排在 T840 前面。再次核对，2 页都已读到，最终第三名是 C730。</p></div></details>
+  </section>
+  <section id="write-skill" aria-labelledby="write-skill-heading">
+    <h2 id="write-skill-heading">4. 把做法存成 Skill</h2>
+    <p>Skill 就是一份以后可以反复使用的做事说明。把会变的内容写成参数，把怎么读、怎么筛、怎么交付写成步骤。</p>
+    <p>比如知识库可以告诉你公司怎样写商品标题，Skill 可以记下每次选品要查哪些页面、怎样排榜、最后交什么。</p>
+    <details class="practice-disclosure"><summary>判断这件事适不适合做成 Skill</summary><div class="finish-work-reveal"><p>选经常做、至少完整跑通过一次的活。步骤和规则要比较稳定，输入、成品和检查方法能说清楚。出错时能停下来，找出原因再重跑。都能答上来，再把做法写下来。</p></div></details>
+    <details class="practice-disclosure"><summary>展开可以复制的 Skill 示例</summary>
+      <pre data-skill-template data-copy-label="复制选品 Skill"><code>---
+name: practice-product-selection
+description: 用两平台七天汇总表生成某位运营的选品候选清单。
+---
+
+# 练习用选品 Skill
+
+版本 0.1。维护人由团队填写。用两份可读取的模拟榜单练习，默认天猫、唯品会，每平台取 3 款。实际使用前确认账号权限、登录状态、页面和字段。
+
+1. 接收参数：运营、起止日期、每平台取几款。
+2. 核对两平台数据页数。缺平台或缺页时停止，写明缺失范围。
+3. 天猫按支付金额排序，唯品会按销售额排序，各取前 N 款。
+4. 去掉指定运营已上架的款。同款合为一行，并保留所有来源平台。
+5. 补查可用库存、综合退货率和样本数。缺字段就标为待补齐。
+6. 输出款号、来源平台、库存、综合退货率、样本数和异常说明。
+7. 报告各阶段数量、失败项和输出位置。抽查原榜单、已上架名单和重复款，之后交给负责人核对。
+
+操作范围只包含查询、整理和写新文件。修改后台数据或上架商品由负责人确认。
+已知问题：漏读任何一页都会改动榜单。页面、字段或业务规则变化后，更新版本并手动验证一次。</code></pre>
+    </details>
+  </section>
+  <section id="rerun-operator" aria-labelledby="rerun-operator-heading">
+    <h2 id="rerun-operator-heading">5. 换一个人再跑一遍</h2>
+    <p>运营 A 已上架 A210、V610。运营 B 已上架 X101、C730。两次都用相同的日期和榜单，只换运营参数，看结果哪里变了。</p>
+    <div data-skill-practice hidden>
+      <label class="lesson-practice-field">运营<select data-operator><option value="a">运营 A</option><option value="b">运营 B</option></select></label>
+      <div class="finish-work-actions"><button class="finish-work-button" type="button" data-run-skill>运行选品练习</button><button class="finish-work-button" type="button" data-download-candidates disabled>下载候选清单</button></div>
+      <div class="finish-work-actions"><button class="finish-work-button" type="button" data-download-example>下载练习数据</button><button class="finish-work-button" type="button" data-download-skill>下载 Skill 示例</button></div>
+      <p role="status" data-skill-status></p>
+      <div class="lesson-table-scroll" data-candidates hidden><table class="finish-work-table"><caption>候选清单</caption><thead><tr><th>款号</th><th>来源平台</th><th>库存</th><th>退货率</th><th>样本数</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <details class="practice-disclosure"><summary>查看验收答案</summary><div class="finish-work-reveal"><p>运营 A 得到 X101、S330、C730。运营 B 得到 A210、S330、V610。两份都保留 S330，因为两位运营都没有上架它。</p></div></details>
+  </section>
+  <section id="historical-counts" aria-labelledby="historical-counts-heading">
+    <h2 id="historical-counts-heading">6. 用历史案例核对去重</h2>
+    <p>旧分享记录了 2026 年 8 月 11 日至 17 日的一次实际运行。看两张榜单合并前后各有多少款，试算有几款同时来自两个平台。</p>
+    <div class="lesson-table-scroll">
+      <table class="finish-work-table">
+        <caption>历史选品案例的阶段数量</caption>
+        <thead><tr><th scope="col">平台</th><th scope="col">商品记录</th><th scope="col">去重款号</th><th scope="col">Top100 里未上架</th></tr></thead>
+        <tbody><tr><th scope="row">天猫</th><td>13,937 条</td><td>4,402 款</td><td>29 款</td></tr><tr><th scope="row">唯品会</th><td>6,231 条</td><td>3,458 款</td><td>49 款</td></tr></tbody>
+      </table>
+    </div>
+    <p>合并后是 72 款。这组数字用来练习验收。正式清单还会记录来源店铺，回查时可以定位到对应店铺的原记录。</p>
+    <details class="practice-disclosure"><summary>揭晓重叠的款数</summary><div class="finish-work-reveal"><p>29 + 49 − 72 = 6。合并时，这 6 款各少占一行，但两个平台和相关店铺都应保留在来源里。</p></div></details>
+  </section>
+</div>
+<script type="module" src="/assets/finish-work-practice.js"></script>

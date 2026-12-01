@@ -1,0 +1,58 @@
+<div class="practice-lesson finish-work-intro prose">
+  <div class="practice-intro"><p class="practice-label">学完这一课</p><p>把三份商品表做成一份带主图的 Excel。交付前，你能数清有几行、找回每一行的来源，还能说清哪张图缺了。</p></div>
+  <section id="workspace" aria-labelledby="workspace-heading">
+    <h2 id="workspace-heading">1. 打开 WorkBuddy</h2>
+    <p>第一次用 WorkBuddy，可以到官网下载适合你电脑的版本。下载并解压练习包，把解压后的文件夹作为工作区。里面有三份商品表和一个 images 文件夹，商品都是课堂示例。</p>
+    <p class="finish-work-actions"><a href="/assets/course-media/finish-work/exercises/merge-samples.zip" download>下载练习包（ZIP）</a><a href="https://www.workbuddy.cn/" target="_blank" rel="noopener">WorkBuddy 官网</a></p>
+    <details class="practice-disclosure"><summary>先检查目录里有什么</summary><div class="finish-work-reveal"><p>三份表的文件名是 products-a.xlsx、products-b.xlsx、products-c.xlsx。图片路径从这个文件夹开始找，例如 images/a101.png。</p></div></details>
+  </section>
+  <section id="inspect-input" aria-labelledby="inspect-input-heading">
+    <h2 id="inspect-input-heading">2. 先检查它读到了什么</h2>
+    <p>请 AI 先报出每份表的有效行数，再告诉你款号和主图链接在哪一列。这样核对起来，比等成品出了问题再找原因容易。</p>
+    <pre data-copy-label="复制检查指令"><code>请读取工作区里的 products-a.xlsx、products-b.xlsx、products-c.xlsx。
+逐份列出工作表、有效行数、款号列和主图链接列。
+空白行不计入有效记录。先给我检查结果。</code></pre>
+    <details class="practice-disclosure"><summary>查看正确的输入统计</summary><div class="finish-work-reveal"><p>三份表各有 2 条有效记录，共 6 条。每份表的第 1 行是表头，款号在 A 列，主图链接在 C 列。</p></div></details>
+  </section>
+  <section id="merge-rows" aria-labelledby="merge-rows-heading">
+    <h2 id="merge-rows-heading">3. 合并成一张新表</h2>
+    <p>给合并表加上「来源表」和「原始行号」两列。以后发现图片错了，可以回到原来的那一行。</p>
+    <pre data-copy-label="复制合并指令"><code>把三份商品表的有效行追加到一份新的 merged.xlsx。
+统一表头，每行保留来源表、原始行号、款号、商品名和主图链接。
+按 A、B、C 三份表的顺序追加。保留每条源记录。</code></pre>
+    <details class="practice-disclosure"><summary>用款 B201 试着追踪</summary><div class="finish-work-reveal"><p>B201 来自 products-b.xlsx 第 2 行，在合并表中排第 3 条。按来源列的文件名和行号回查，就能定位这条记录。</p></div></details>
+  </section>
+  <section id="attach-images" aria-labelledby="attach-images-heading">
+    <h2 id="attach-images-heading">4. 把主图放进对应商品行</h2>
+    <p>在同一行增加「主图」和「核对状态」。图片从练习包里的相对路径读取。C302 的路径特意指向一个缺失的文件，用来练习记录失败。</p>
+    <pre data-copy-label="复制插图指令"><code>按每行原始图片路径，在「主图」列把图片锚定到该商品行。
+调整图片尺寸、行高和列宽，确保图片没有压到下一行。
+找不到图片时保留款号和原路径，状态写「图片缺失，保留原记录」。</code></pre>
+    <details class="practice-disclosure"><summary>核对 C302 这一行</summary><div class="finish-work-reveal"><p>C302 仍然出现在成品里。主图留空，路径 images/missing.png 留在原记录中，状态列写明缺失。</p></div></details>
+  </section>
+  <section id="check-delivery" aria-labelledby="check-delivery-heading">
+    <h2 id="check-delivery-heading">5. 验收成品</h2>
+    <p>拿自己的成品和原表比一遍，再打开参考文件查看相同的三条来源记录。</p>
+    <p><a href="/assets/course-media/finish-work/exercises/merged-reference.xlsx" download>下载参考合并表（Excel）</a></p>
+    <fieldset class="practice-checklist"><legend>对完一项就勾一项</legend>
+      <label><input type="checkbox"><span>成品有 6 条记录，能回查每条记录的来源表和原始行号。</span></label>
+      <label><input type="checkbox"><span>分别抽查 A101、B201、C301，图片跟对应商品在同一行。</span></label>
+      <label><input type="checkbox"><span>共有 5 张主图。缺图的 C302 仍在表里，并写明了缺失状态。</span></label>
+      <label><input type="checkbox"><span>新表能打开和编辑。三份原表都留在原处，内容没有变化。</span></label>
+    </fieldset>
+    <p>交付时请 AI 报出写入的行数、成功插图数、失败项和成品位置。下次遇到类似问题，可以先找这份记录。</p>
+  </section>
+  <section id="browser-agent" aria-labelledby="browser-agent-heading">
+    <h2 id="browser-agent-heading">6. 让 Agent 查业务后台</h2>
+    <p>聊天 AI 可以告诉你去哪儿点。Agent 能调用浏览器或文件工具，按步骤完成查询、下载和整理，再告诉你结果放在哪儿。</p>
+    <p>以导出一周商品数据为例。先给它当前账号有权访问的页面、平台和起止日期。让它先报计划，再筛选、翻页和下载。拿到文件后，核对平台、日期和记录总数。页面变了、账号没权限或登录过期，就停在那一步并说明原因。</p>
+    <details class="practice-disclosure">
+      <summary>练一练，哪些动作要先问你？</summary>
+      <div class="finish-work-reveal">
+        <p><strong>查数、下载、生成新表</strong>可以在已授权的账号、页面和目录里进行。完成后留下操作范围、成功和失败项、文件位置。</p>
+        <p><strong>改正式数据、覆盖或删除文件、发送或发布、上架和付款</strong>都先停下来，由有权限的人确认。</p>
+      </div>
+    </details>
+    <p>接下来用这个思路做<a href="/courses/20261119-c51824d5/20261119-c262e357/#rank-products">两平台选品</a>，重点核对页面有没有读全。</p>
+  </section>
+</div>

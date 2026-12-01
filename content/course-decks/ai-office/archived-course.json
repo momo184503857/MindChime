@@ -1,0 +1,47 @@
+{
+  "title": "AI 办公与业务自动化",
+  "summary": "用真实电商案例练习数据分析、文件处理、知识库与 Skills，并把重复工作做成可复用的流程。",
+  "cover": "/assets/courses/ai-office/review-image1_1.webp",
+  "lessons": [
+    {
+      "title": "从问答到分析，从聊天到执行",
+      "kind": "html",
+      "bodyFile": "ai-office/from-chat-to-execution.md",
+      "deckFile": "ai-office/intro.html",
+      "slug": "20261119-79b25e88"
+    },
+    {
+      "title": "企业知识库与 Skills",
+      "kind": "html",
+      "deckFile": "ai-office/knowledge.html",
+      "slug": "20261119-a3fb9dba"
+    },
+    {
+      "title": "WorkBuddy 使用入门",
+      "kind": "html",
+      "deckFile": "ai-office/workbuddy.html",
+      "slug": "20261119-5fb8740c"
+    },
+    {
+      "title": "AI 自动化选品实战",
+      "kind": "html",
+      "deckFile": "ai-office/product-selection.html",
+      "slug": "20261119-19d2d626"
+    },
+    {
+      "title": "如何和 AI 高效沟通",
+      "kind": "html",
+      "bodyFile": "ai-office/communicate-with-ai.md",
+      "bodyLabel": "阅读现场演示脚本",
+      "interactive": "/assets/courses/ai-office/communication.html",
+      "slug": "20261119-7b5e81b3"
+    },
+    {
+      "title": "综合回顾：从入门到业务自动化",
+      "kind": "html",
+      "deckFile": "ai-office/review.html",
+      "slug": "20261119-db0de3f1"
+    }
+  ],
+  "slug": "20261119-a5c1f7ae"
+}

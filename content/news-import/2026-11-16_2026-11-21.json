@@ -1,0 +1,149 @@
+[
+  {
+    "title": "腾讯 WorkBuddy 开放电脑操控公测",
+    "summary": "WorkBuddy 可以识别桌面软件界面并执行点击、输入和滚动等操作。电脑操控功能进入公测，支持 macOS 和 Windows。",
+    "url": "https://www.ithome.com/1/030/222.htm",
+    "category": "products",
+    "date": "2026-11-20"
+  },
+  {
+    "title": "Google 搜索桌面首页推出 AI 搜索侧边栏",
+    "summary": "Google 开始在桌面搜索首页推出可折叠侧边栏，用户可以从这里找到最近的 AI 搜索并继续对话。",
+    "url": "https://www.androidauthority.com/google-homepage-search-button-gone-ai-mode-3737641/",
+    "category": "products",
+    "date": "2026-11-20"
+  },
+  {
+    "title": "SpaceX 发 320 亿美元债券买英伟达 Rubin 芯片",
+    "summary": "据 Markets Insider 刊载的报道，SpaceX 发行约 320 亿美元债券，部分债券收益率超过 8%。报道称，募资将用于购买英伟达 Rubin 芯片。",
+    "url": "https://markets.businessinsider.com/news/stocks/spacex-sold-32b-of-bonds-at-8-yields-to-buy-ai-chips-spcx-stock-falls-1036788906",
+    "category": "chips",
+    "date": "2026-11-20"
+  },
+  {
+    "title": "苹果开源 Depth Pro 2 单目深度模型",
+    "summary": "苹果开源 Depth Pro 2，做全分辨率单目深度估计，权重与代码一起发布，论文同步挂在 arXiv。",
+    "url": "https://machinelearning.apple.com/research/depth-pro-2-monocular",
+    "category": "models",
+    "date": "2026-11-21"
+  },
+  {
+    "title": "腾讯混元发布 Hy4 权重与推理代码",
+    "summary": "腾讯混元公开 Hy4、Hy4-FP8 和 Hy4 基座模型的权重，GitHub 仓库提供推理说明、模型卡和许可证。",
+    "url": "https://github.com/Tencent-Hunyuan/Hy4",
+    "category": "models",
+    "date": "2026-11-21"
+  },
+  {
+    "title": "美股 AI 交易遭抛售，纳指单日跌 5.3%",
+    "summary": "据财联社报道，纳斯达克综合指数收跌 5.28%，回吐当年此前涨幅，英伟达同日跌约 14%。",
+    "url": "https://finance.eastmoney.com/a/202611213936592766.html",
+    "category": "industry",
+    "date": "2026-11-21"
+  },
+  {
+    "title": "Google 在量子处理器上扩大量子语境性实验规模",
+    "summary": "Google Quantum AI 在最多涉及 105 个量子比特的任务中观察到量子语境性，实验结果超过受约束的经典策略。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/putting-one-of-quantum-mechanics-deepest-features-to-test-at-scale/",
+    "category": "research",
+    "date": "2026-11-20"
+  },
+  {
+    "title": "阿里确认真武 V900 计划于 2027 年一季度上市",
+    "summary": "阿里在季度业绩报告中重申，真武 V900 计划于 2027 年一季度上市。同季度计划推出搭载这款芯片的新一代超节点产品。",
+    "url": "https://www.ithome.com/1/030/006.htm",
+    "category": "chips",
+    "date": "2026-11-20"
+  },
+  {
+    "title": "ChatGPT Space 开始向符合条件的 Plus 用户推出",
+    "summary": "OpenAI 开始向全球年满 18 岁的 Plus 用户分批推出 Space。用户可创建交互页面和演示文稿，并邀请有 Space 权限的人一起编辑。",
+    "url": "https://help.openai.com/en/articles/20001549-getting-started-with-space-in-chatgpt",
+    "category": "subscriptions",
+    "date": "2026-11-20"
+  },
+  {
+    "title": "Anthropic 完成 IPO，超额配售权全额行使",
+    "summary": "Anthropic 完成 IPO：发行 11.27 亿股 A 类普通股，发行价每股 83 美元，承销商超额配售权全额行使，同时完成并行的私募配售。",
+    "url": "https://www.anthropic.com/news/ipo-close",
+    "category": "industry",
+    "date": "2026-11-20"
+  },
+  {
+    "title": "OpenAI 发布 MedChemBench",
+    "summary": "OpenAI 发布 MedChemBench，用来测模型读分子结构、解读实验结果、判断下一个该测哪个化合物的能力，配套论文同步公开。",
+    "url": "https://openai.com/index/introducing-medchembench/",
+    "category": "research",
+    "date": "2026-11-20"
+  },
+  {
+    "title": "OpenAI 介绍支撑 ChatGPT 低延迟的「性能工厂」",
+    "summary": "OpenAI 公开支撑 ChatGPT 快速响应的工程体系，讲「性能工厂」如何在模型迭代时持续守住延迟与容量。",
+    "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+    "category": "products",
+    "date": "2026-11-20"
+  },
+  {
+    "title": "OpenAI 公布 GPT-6.2 Astra 的对抗蒸馏防护评估",
+    "summary": "OpenAI 报告称，在其内部测试中，提取受保护推理内容的平均成功率从 GPT-6 Astra 的 54% 降到采用更新防护的 GPT-6.2 Astra 的 0.2%。",
+    "url": "https://openai.com/index/combatting-adversarial-distillation/",
+    "category": "research",
+    "date": "2026-11-20"
+  },
+  {
+    "title": "美国公开对华 AI 芯片许可：近 90 万颗获批",
+    "summary": "美国众议院外交事务委员会披露，截至 2026 年 5 月 11 日，美国商务部工业与安全局已在 21 项许可申请中批准约 88 万颗相关芯片的出口、再出口或境内转移。",
+    "url": "https://foreignaffairs.house.gov/news/press-releases/chairman-brian-mast-exercises-legislative-authority-to-publicly-release-ai-chip-license-information-for-china",
+    "category": "chips",
+    "date": "2026-11-20"
+  },
+  {
+    "title": "研究人员让 27B 模型在实验中改写自身权重",
+    "summary": "论文作者报告，一款 27B 开放权重模型根据已评分的答案调整自身权重，在论文所用的未见测试题上，准确率提高 6.6 个百分点。",
+    "url": "https://arxiv.org/abs/2611.21885",
+    "category": "research",
+    "date": "2026-11-18"
+  },
+  {
+    "title": "微软 Agent Framework 遭 PyPI 供应链投毒",
+    "summary": "Wiz 披露 PyPI 上出现微软 Agent Framework 的恶意版本，安装后会窃取 Azure 与 CI 凭证，恶意包随后被下架。",
+    "url": "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi",
+    "category": "research",
+    "date": "2026-11-19"
+  },
+  {
+    "title": "Gemini 的 Mac 客户端加入 computer use",
+    "summary": "Gemini 可以在独立窗口中操作 Mac 应用和网页，用户能设置访问权限并查看进度。该功能率先向符合条件的美国英语用户推出。",
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/",
+    "category": "products",
+    "date": "2026-11-19"
+  },
+  {
+    "title": "微软开源 Aion Instruct 2.3B 端侧小模型",
+    "summary": "微软在 Hugging Face 发布 Aion 1.0 Instruct 的 2.3B 权重。这款小模型面向 Windows 设备上的本地文本处理，可用于摘要、问答和文档理解。",
+    "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+    "category": "models",
+    "date": "2026-11-19"
+  },
+  {
+    "title": "OpenAI：用自家模型推进芯片设计",
+    "summary": "OpenAI 与 AMD 合作，用开源处理器设计评估模型在芯片设计任务中的表现，并介绍模型提出的计算单元与内存子系统改进。",
+    "url": "https://openai.com/index/advancing-chip-design-with-our-models/",
+    "category": "research",
+    "date": "2026-11-18"
+  },
+  {
+    "title": "OpenAI 发布 GPT-6.2 Astra 与 Sol",
+    "summary": "OpenAI 把 GPT-6.2 拆成两款：Sol 面向日常工作，主打专业级产出、computer use、交互式网页设计和更干净的代码风格；Astra 面向更重的专业任务，官方页面同时给出了定价与可用范围。",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "category": "models",
+    "date": "2026-11-17"
+  },
+  {
+    "title": "阿里发布 Qwen4-Max：2.4T 参数、原生视觉、百万上下文",
+    "summary": "阿里发布 Qwen4-Max，模型具备原生视觉能力和百万 token 上下文，每个 token 激活 710 亿参数。模型已通过 QwenCloud API 和 Token Plan 提供。",
+    "url": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max?_p_lc=1",
+    "category": "models",
+    "date": "2026-11-16"
+  }
+]

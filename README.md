@@ -1,6 +1,6 @@
 # 墨墨手记
 
-个人文章与资讯静态站首版，本地编辑 Markdown 后构建发布。无账号、后台或读者互动。
+个人文章、课程与资讯站。文章和课程由静态构建发布，采集资讯可以独立导入。
 
 ## 本地预览
 
@@ -46,11 +46,41 @@ npm run build
 
 省略 `slug` 时兼容使用文件名。已有示例已经补上固定标识，旧链接继续可用。标题可以相同，但同一栏目内链接标识不可重复；构建会检查文章、资讯、课程和课时的重复地址。
 
-当前站名暂定，所有文章和资讯均为演示内容，视频为本地生成的 12 秒无声演示。公网预览：http://116.62.106.121/ 。设计范围见 [首版约定](docs/site-spec.md)，服务器信息见 [部署说明](docs/deployment.md)。
+公网地址为 [mindchime.cn](https://mindchime.cn/)。设计范围见 [首版约定](docs/site-spec.md)，服务器信息见 [部署说明](docs/deployment.md)。
+
+## 采集资讯
+
+资讯按日期从新到旧分组。顶部可按下表筛选分类，也可搜索标题和摘要。桌面左侧时间轴或手机上的日期菜单可进一步筛选日期。每条展示标题、日期、分类和摘要，标题链接到原文。此前的 Markdown 资讯仍可通过原有的站内链接访问。
+
+日常采集或历史回填使用同一份 JSON 数组格式。每条记录包含 `title`、`summary`、`url`、`category` 和 `date`，其中 `date` 为北京时间下的事件日期（`YYYY-MM-DD`），`url` 为具体的官方原文链接。
+
+| `category` | 网页分类 |
+| --- | --- |
+| `models` | 新模型 |
+| `products` | 产品与工具 |
+| `coding-agents` | AI 编程 Agent |
+| `subscriptions` | 订阅会员 |
+| `openbot` | OpenBot 更新 |
+| `industry` | 行业与资本 |
+| `chips` | 算力与芯片 |
+| `research` | 研究与安全 |
+
+```sh
+python3 scripts/publish-news.py --check /path/to/news-batch.json
+python3 scripts/publish-news.py /path/to/news-batch.json
+```
+
+导入会校验整批数据，按原文链接合并，忽略 `utm_*` 参数并保留定位文章的锚点。已有原文的记录会更新，重跑同一批数据不会重复添加。只有经过核实、可公开的标题、摘要和官方链接可以导入。
 
 ## 课程
 
-`content/courses.json` 维护课程与课时，支持视频、图文和文字课。素材放在 `public/assets/courses/`；新增课程和课时只改内容资料，无需改页面模板。每个课时生成独立地址，课程链接始终进入当前第一课。
+`content/courses.json` 维护课程与课时，支持视频、图文、文字课和 HTML 交互课件。素材放在 `public/assets/courses/`。每个课时生成独立地址，课程链接始终进入当前第一课。
+
+已发布课程设置 `unlisted: true` 后会从课程列表隐藏，原地址仍可访问。
+
+HTML 课时用 `htmlFile` 引用 `content/course-lessons/` 下的网页正文，用 `deckFile` 引用 `content/course-decks/` 下的幻灯片，或用 `interactive` 引用一份独立的 HTML 课件。整课讲稿可用 `bodyFile` 引用 `content/course-scripts/` 下的 Markdown。换成视频时，保留课时标识并将 `kind` 改为 `video`，再添加 `video` 和 `poster`。
+
+用 `PORT=4174 npm run dev -- --draft-courses` 在本地审阅草稿课程中已经备好的课时。审阅构建输出到 `.cache/draft-course-preview/`，常规构建和部署使用 `dist/`。
 
 新建课程和课时：
 
@@ -80,7 +110,7 @@ npm run new -- lesson 课程标识 "课时标题"
 
 单条外链资讯拥有包含点评的站内分享页，原文仍可直接访问。课程的分享按钮分享整门课程，不会分享课程列表或误指向其他课。
 
-本地预览的 `127.0.0.1` 链接只能本机访问。公网网站的分享按钮自动使用公网地址。当前公网为 HTTP，浏览器不提供自动复制能力时会显示可手动复制的链接。
+本地预览的 `127.0.0.1` 链接只能本机访问。公网网站的分享按钮使用正式 HTTPS 地址，浏览器无法自动复制时会显示可手动复制的链接。
 
 ## 部署更新
 

@@ -37,7 +37,8 @@ export function loadCourses(file) {
     const lessonIds = reserveSlugs(course.lessons, '课时');
     if (missingSlug(course.slug)) { course.slug = createContentId(courseIds); changed = true; }
     for (const lesson of course.lessons) {
-      if (typeof lesson.title !== 'string' || !lesson.title.trim() || !['video', 'image', 'text'].includes(lesson.kind)) throw new Error(`课时资料不完整：${course.slug}/${lesson.title || ''}`);
+      if (typeof lesson.title !== 'string' || !lesson.title.trim() || !['video', 'image', 'text', 'html'].includes(lesson.kind)) throw new Error(`课时资料不完整：${course.slug}/${lesson.title || ''}`);
+      if (lesson.kind === 'html' && !lesson.htmlFile && !lesson.deckFile && !/^\/assets\/[a-z0-9/-]+\.html$/.test(lesson.interactive || '')) throw new Error(`课时缺少交互课件：${course.slug}/${lesson.title}`);
       if (missingSlug(lesson.slug)) { lesson.slug = createContentId(lessonIds); changed = true; }
     }
     if (course.draft !== true && !course.lessons.some(lesson => lesson.draft !== true)) throw new Error(`课程没有已发布课时：${course.slug}，请添加课时或设为草稿`);
