@@ -55,9 +55,6 @@ install -d -m 0755 "$task_base/shared"
   fi
 ) 9>"$task_base/shared/.news.lock"
 ln -sfn "$task_base/shared/news.json" "$task_release/news/collected.json"
-if [[ -d "$task_base/shared/ai-camp-data" && -d "$task_release/ai-camp" ]]; then
-  ln -sfn "$task_base/shared/ai-camp-data" "$task_release/ai-camp/data"
-fi
 ln -s "$task_release" "$task_base/.current-$1"
 mv -Tf "$task_base/.current-$1" "$task_base/current"
 task_curl=(curl -fsS --max-time 10 --resolve mindchime.cn:443:127.0.0.1)
