@@ -3,6 +3,7 @@
     <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-speech" aria-controls="tab-panel-speech" aria-selected="true" data-tab-target="speech">发言稿</button>
     <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-transcript" aria-controls="tab-panel-transcript" aria-selected="false" data-tab-target="transcript">录音稿</button>
     <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-summary" aria-controls="tab-panel-summary" aria-selected="false" data-tab-target="summary">总结</button>
+    <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-materials" aria-controls="tab-panel-materials" aria-selected="false" data-tab-target="materials">资料区</button>
   </div>
 
   <!-- ==================== TAB 1：发言稿（已吸收试讲真实口语，对齐最新 34 页 PPT） ==================== -->
@@ -238,6 +239,34 @@
     </fieldset>
 
     <p class="ai-intern-tip"><strong>下周第 2 周预告：</strong>给实习生「发门禁、配软件」——连上腾讯文档、工作邮箱，正式带它进「抖动巴」查数！</p>
+  </div>
+
+  <!-- ==================== TAB 4：资料区（课后可直接复制使用的提示词） ==================== -->
+  <div id="tab-panel-materials" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-materials" data-tab-panel="materials" hidden>
+    <div class="ai-intern-callout">
+      <p><strong>本课拿走即用资料：</strong>第 1 周不需要复杂模板，直接复制下面两段提示词（把 <code>【】</code> 里的内容换成你自己的工作），发给 WorkBuddy 就能直接开工。</p>
+    </div>
+
+    <h3>1. 一键初始化 <code>AGENTS.md</code> 提示词（建好 1+4 文件夹后发给 AI）</h3>
+    <pre data-copy-label="复制初始化提示词"><code>请按照以下要求，帮我初始化当前文件夹的 AGENTS.md：
+
+- 我的岗位：【例如：电商运营】，主要负责：【例如：选款初筛与过款看数据】
+- 我平时的工作习惯与偏好：【例如：结论放最前、优先用表格分组、少说废话】
+- 希望你的性格/风格：【例如：严谨细心、有疑问先问我】
+- 目录分工保持不变：
+  - 01_原始资料/：只读，严禁覆盖或修改原表
+  - 02_方法与SOP/：做具体任务前按需查阅
+  - 03_成品输出/：所有新表带版本号（_v1/_v2）存这里
+  - 04_交接记录/：换新窗口时只读最新 1 份
+- 核心红线：【例如：缺数据一律标「待确认」，绝不瞎编；禁止删除原始数据】</code></pre>
+
+    <h3>2. 精准四要素派活提示词模板（选款初筛示范，可按业务改字）</h3>
+    <pre data-copy-label="复制派活提示词"><code>① 目标与规则：筛出本周可优先上新的高利润候选款，按销量与趋势排序。
+   - 淘汰：退货率 &gt; 70% / 老款库存 &lt; 30 且断码 / 已做过 / 非主力类目或不应季
+   - 待确认：销量 &lt; 30 件的新款单列，不误杀
+② 输入资料：读取 01_原始资料/ 的《商品综合表.xlsx》和《已做款号表.xlsx》
+③ 交付格式：在 03_成品输出/ 生成《选款初筛_v1.xlsx》，分优先候选 / 待确认 / 已淘汰（含原因）三页
+④ 禁止事项：严禁修改或删除 01_原始资料/ 原件；严禁静默丢行或编造缺失数字；生成正式表前先汇报读到的总行数。</code></pre>
   </div>
 </div>
 <script type="module" src="/assets/ai-intern-practice.js"></script>
