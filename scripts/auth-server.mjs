@@ -1,9 +1,146 @@
 import http from 'node:http';
 import crypto from 'node:crypto';
+import path from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, unlinkSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const MAX_BODY_BYTES = 16 * 1024;
+const MAX_BODY_BYTES = 32 * 1024;
 const UPSTREAM_TIMEOUT_MS = 8000;
+const DEFAULT_ADMIN_ACCOUNTS = ['15997456995'];
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const MAX_QUESTION_LEN = 2000;
+const MAX_ANSWER_LEN = 10000;
+
+export function parseAdminAccounts(raw) {
+  const list = Array.isArray(raw)
+    ? raw
+    : typeof raw === 'string'
+      ? raw.split(/[\s,，]+/)
+      : [];
+  const cleaned = list.map(v => String(v || '').trim()).filter(Boolean);
+  return new Set(cleaned.length ? cleaned : DEFAULT_ADMIN_ACCOUNTS);
+}
+
+function defaultQaDataFile() {
+  return existsSync(path.resolve('package.json'))
+    ? path.resolve('.cache/course-qa.json')
+    : path.resolve('course-qa.json');
+}
+
+function isAdminAccount(data, adminAccounts, loginId = '') {
+  if (!adminAccounts || adminAccounts.size === 0) return false;
+  const candidates = [
+    loginId,
+    data?.mobile,
+    data?.phone,
+    data?.accountName,
+    data?.userName,
+    data?.loginName,
+    data?.account,
+    data?.name,
+  ];
+  for (const val of candidates) {
+    if (val === undefined || val === null) continue;
+    const text = String(val).trim();
+    if (text && adminAccounts.has(text)) return true;
+  }
+  return false;
+}
+
+function createQaStore(filePath) {
+  let writeQueue = Promise.resolve();
+
+  function loadAll() {
+    if (!filePath || !existsSync(filePath)) return [];
+    try {
+      const parsed = JSON.parse(readFileSync(filePath, 'utf8'));
+      return Array.isArray(parsed?.items) ? parsed.items : Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveAll(items) {
+    if (!filePath) return;
+    mkdirSync(path.dirname(filePath), { recursive: true });
+    const tempPath = `${filePath}.${crypto.randomUUID()}.tmp`;
+    try {
+      writeFileSync(tempPath, JSON.stringify({ version: 1, items }, null, 2) + '\n', { flag: 'wx' });
+      renameSync(tempPath, filePath);
+    } finally {
+      try {
+        unlinkSync(tempPath);
+      } catch (err) {
+        if (err.code !== 'ENOENT') throw err;
+      }
+    }
+  }
+
+  function mutate(fn) {
+    const next = writeQueue.then(() => {
+      const items = loadAll();
+      const result = fn(items);
+      saveAll(items);
+      return result;
+    });
+    writeQueue = next.catch(() => {});
+    return next;
+  }
+
+  return {
+    list(courseSlug, lessonSlug) {
+      return loadAll().filter(
+        item => item && item.courseSlug === courseSlug && item.lessonSlug === lessonSlug
+      );
+    },
+    create({ courseSlug, lessonSlug, source, question, answer, authorName, authorId }) {
+      return mutate(items => {
+        const now = new Date().toISOString();
+        const trimmedAnswer = String(answer || '').trim();
+        const entry = {
+          id: `qa_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`,
+          courseSlug,
+          lessonSlug,
+          source: source === 'admin' ? 'admin' : 'user',
+          question: String(question || '').trim(),
+          answer: trimmedAnswer,
+          authorName: String(authorName || '已登录用户').trim(),
+          authorId: authorId ?? null,
+          answeredBy: trimmedAnswer ? String(authorName || '讲师').trim() : '',
+          createdAt: now,
+          answeredAt: trimmedAnswer ? now : null,
+          updatedAt: now,
+        };
+        items.push(entry);
+        return entry;
+      });
+    },
+    updateAnswer(id, { answer, question, answeredBy }) {
+      return mutate(items => {
+        const item = items.find(entry => entry && entry.id === id);
+        if (!item) return null;
+        const now = new Date().toISOString();
+        if (typeof question === 'string' && question.trim()) {
+          item.question = question.trim();
+        }
+        const trimmedAnswer = String(answer ?? '').trim();
+        item.answer = trimmedAnswer;
+        item.answeredBy = trimmedAnswer ? String(answeredBy || '讲师').trim() : '';
+        item.answeredAt = trimmedAnswer ? now : null;
+        item.updatedAt = now;
+        return item;
+      });
+    },
+    remove(id) {
+      return mutate(items => {
+        const idx = items.findIndex(entry => entry && entry.id === id);
+        if (idx === -1) return false;
+        items.splice(idx, 1);
+        return true;
+      });
+    },
+  };
+}
 
 export function normalizePublicKey(rawKey = '') {
   const trimmed = String(rawKey).trim().replace(/\\n/g, '\n');
@@ -113,6 +250,8 @@ export function loadConfigFromEnv(env = process.env) {
     cookieMaxAge: Number(env.AUTH_COOKIE_MAX_AGE || 86400),
     verifyTtlMs: Number(env.AUTH_VERIFY_TTL_MS || 60000),
     aiCampDecryptKey: String(env.AI_CAMP_DECRYPT_KEY || '').trim(),
+    adminAccounts: parseAdminAccounts(env.AUTH_ADMIN_ACCOUNTS),
+    qaDataFile: String(env.COURSE_QA_DATA_FILE || '').trim() || defaultQaDataFile(),
   };
 }
 
@@ -127,18 +266,47 @@ export function createAuthServer(rawConfig) {
     ...rawConfig,
     ddbApiBaseUrl: String(rawConfig.ddbApiBaseUrl || '').trim().replace(/\/+$/, ''),
     ddbRsaPublicKey: normalizePublicKey(rawConfig.ddbRsaPublicKey),
+    adminAccounts: parseAdminAccounts(rawConfig.adminAccounts),
+    qaDataFile: rawConfig.qaDataFile || defaultQaDataFile(),
   };
 
-  // token -> { account: { id, name }, expiresAt: number }
+  const qaStore = createQaStore(config.qaDataFile);
+  // token -> { account: { id, name, isAdmin }, expiresAt: number }
   const verifyCache = new Map();
-  // token -> Promise<{ ok: boolean, account?: { id, name } }>
+  // token -> loginId (userName / mobile submitted during login, fallback for admin check)
+  const tokenLoginIds = new Map();
+  // token -> Promise<{ ok: boolean, account?: { id, name, isAdmin } }>
   const inflight = new Map();
 
   function pruneCache(now) {
-    if (verifyCache.size < 256) return;
-    for (const [token, entry] of verifyCache) {
-      if (entry.expiresAt <= now) verifyCache.delete(token);
+    if (verifyCache.size >= 256) {
+      for (const [token, entry] of verifyCache) {
+        if (entry.expiresAt <= now) verifyCache.delete(token);
+      }
     }
+    if (tokenLoginIds.size >= 512) {
+      for (const [token, entry] of tokenLoginIds) {
+        if (entry.expiresAt <= now) tokenLoginIds.delete(token);
+      }
+    }
+  }
+
+  function rememberLoginId(token, loginId) {
+    if (!token || !loginId) return;
+    tokenLoginIds.set(token, {
+      loginId: String(loginId).trim(),
+      expiresAt: Date.now() + Math.max(config.cookieMaxAge * 1000, config.verifyTtlMs),
+    });
+  }
+
+  function getRememberedLoginId(token) {
+    const entry = tokenLoginIds.get(token);
+    if (!entry) return '';
+    if (entry.expiresAt <= Date.now()) {
+      tokenLoginIds.delete(token);
+      return '';
+    }
+    return entry.loginId;
   }
 
   function ddbHeaders(token = '') {
@@ -181,9 +349,11 @@ export function createAuthServer(rawConfig) {
           verifyCache.delete(token);
           return { ok: false };
         }
+        const rememberedLoginId = getRememberedLoginId(token);
         const account = {
           id: json.data.id ?? null,
           name: json.data.name || json.data.accountName || json.data.userName || '已登录用户',
+          isAdmin: isAdminAccount(json.data, config.adminAccounts, rememberedLoginId),
         };
         pruneCache(Date.now());
         verifyCache.set(token, { account, expiresAt: Date.now() + config.verifyTtlMs });
@@ -213,9 +383,11 @@ export function createAuthServer(rawConfig) {
       return { ok: false, status: 401, message: msg };
     }
     const token = String(json.data.token);
+    rememberLoginId(token, userName);
     const account = {
       id: json.data.id ?? null,
       name: json.data.accountName || userName,
+      isAdmin: isAdminAccount(json.data, config.adminAccounts, userName),
     };
     pruneCache(Date.now());
     verifyCache.set(token, { account, expiresAt: Date.now() + config.verifyTtlMs });
@@ -250,9 +422,11 @@ export function createAuthServer(rawConfig) {
       return { ok: false, status: 401, message: msg };
     }
     const token = String(json.data.token);
+    rememberLoginId(token, mobile);
     const account = {
       id: json.data.id ?? null,
       name: json.data.accountName || mobile,
+      isAdmin: isAdminAccount(json.data, config.adminAccounts, mobile),
     };
     pruneCache(Date.now());
     verifyCache.set(token, { account, expiresAt: Date.now() + config.verifyTtlMs });
@@ -401,7 +575,10 @@ export function createAuthServer(rawConfig) {
       }
 
       if (req.method === 'POST' && pathname === '/auth/logout') {
-        if (token) verifyCache.delete(token);
+        if (token) {
+          verifyCache.delete(token);
+          tokenLoginIds.delete(token);
+        }
         sendJson(
           res,
           200,
@@ -413,6 +590,137 @@ export function createAuthServer(rawConfig) {
             }),
           }
         );
+        return;
+      }
+
+      if (req.method === 'GET' && pathname === '/auth/course-qa') {
+        const result = await verifyToken(token);
+        if (!result.ok) {
+          sendJson(res, 401, { error: '请先登录' });
+          return;
+        }
+        const courseSlug = String(url.searchParams.get('course') || '').trim();
+        const lessonSlug = String(url.searchParams.get('lesson') || '').trim();
+        if (!SLUG_RE.test(courseSlug) || !SLUG_RE.test(lessonSlug)) {
+          sendJson(res, 400, { error: '课程或课时标识无效' });
+          return;
+        }
+        const items = qaStore.list(courseSlug, lessonSlug);
+        sendJson(res, 200, {
+          items,
+          viewer: {
+            name: result.account.name,
+            isAdmin: Boolean(result.account.isAdmin),
+          },
+        });
+        return;
+      }
+
+      if (req.method === 'POST' && pathname === '/auth/course-qa') {
+        const result = await verifyToken(token);
+        if (!result.ok) {
+          sendJson(res, 401, { error: '请先登录' });
+          return;
+        }
+        const body = await readJsonBody(req);
+        const courseSlug = String(body.courseSlug || '').trim();
+        const lessonSlug = String(body.lessonSlug || '').trim();
+        const question = String(body.question || '').trim();
+        const rawAnswer = String(body.answer || '').trim();
+        if (!SLUG_RE.test(courseSlug) || !SLUG_RE.test(lessonSlug)) {
+          sendJson(res, 400, { error: '课程或课时标识无效' });
+          return;
+        }
+        if (!question) {
+          sendJson(res, 400, { error: '请输入问题内容' });
+          return;
+        }
+        if (question.length > MAX_QUESTION_LEN) {
+          sendJson(res, 400, { error: `问题内容不能超过 ${MAX_QUESTION_LEN} 字` });
+          return;
+        }
+        const isAdmin = Boolean(result.account.isAdmin);
+        const requestedSource = body.source === 'user' ? 'user' : 'admin';
+        const source = isAdmin ? requestedSource : 'user';
+        const answer = isAdmin ? rawAnswer : '';
+        if (answer.length > MAX_ANSWER_LEN) {
+          sendJson(res, 400, { error: `答案内容不能超过 ${MAX_ANSWER_LEN} 字` });
+          return;
+        }
+        const item = await qaStore.create({
+          courseSlug,
+          lessonSlug,
+          source,
+          question,
+          answer,
+          authorName: result.account.name,
+          authorId: result.account.id,
+        });
+        sendJson(res, 201, { item });
+        return;
+      }
+
+      if (req.method === 'POST' && pathname === '/auth/course-qa/answer') {
+        const result = await verifyToken(token);
+        if (!result.ok) {
+          sendJson(res, 401, { error: '请先登录' });
+          return;
+        }
+        if (!result.account.isAdmin) {
+          sendJson(res, 403, { error: '仅管理员可填写或修改答案' });
+          return;
+        }
+        const body = await readJsonBody(req);
+        const id = String(body.id || '').trim();
+        const answer = typeof body.answer === 'string' ? body.answer.trim() : '';
+        const question = typeof body.question === 'string' ? body.question.trim() : undefined;
+        if (!id) {
+          sendJson(res, 400, { error: '缺少问题编号' });
+          return;
+        }
+        if (question !== undefined && question.length > MAX_QUESTION_LEN) {
+          sendJson(res, 400, { error: `问题内容不能超过 ${MAX_QUESTION_LEN} 字` });
+          return;
+        }
+        if (answer.length > MAX_ANSWER_LEN) {
+          sendJson(res, 400, { error: `答案内容不能超过 ${MAX_ANSWER_LEN} 字` });
+          return;
+        }
+        const item = await qaStore.updateAnswer(id, {
+          answer,
+          question,
+          answeredBy: result.account.name,
+        });
+        if (!item) {
+          sendJson(res, 404, { error: '未找到对应问题' });
+          return;
+        }
+        sendJson(res, 200, { item });
+        return;
+      }
+
+      if (req.method === 'POST' && pathname === '/auth/course-qa/delete') {
+        const result = await verifyToken(token);
+        if (!result.ok) {
+          sendJson(res, 401, { error: '请先登录' });
+          return;
+        }
+        if (!result.account.isAdmin) {
+          sendJson(res, 403, { error: '仅管理员可删除问题' });
+          return;
+        }
+        const body = await readJsonBody(req);
+        const id = String(body.id || '').trim();
+        if (!id) {
+          sendJson(res, 400, { error: '缺少问题编号' });
+          return;
+        }
+        const removed = await qaStore.remove(id);
+        if (!removed) {
+          sendJson(res, 404, { error: '未找到对应问题' });
+          return;
+        }
+        sendJson(res, 200, { ok: true });
         return;
       }
 

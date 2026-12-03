@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import crypto from 'node:crypto';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { createAuthServer, normalizeNextPath } from '../scripts/auth-server.mjs';
 
 function listen(server) {
@@ -217,6 +220,182 @@ test('auth server handles ddb RSA login, verify caching + singleflight, ai-camp 
     const smsCookie = smsLogin.headers.get('set-cookie').split(';')[0];
     assert.match(smsCookie, /mc_ddb_token=ddb-sms-token-xyz/);
     assert.equal((await fetch(`${authUrl}/auth/verify`, { headers: { Cookie: smsCookie } })).status, 200);
+  } finally {
+    await close(authServer);
+    await close(mockDdb);
+  }
+});
+
+test('course QA distinguishes fixed admin 15997456995 from regular users and persists Q&A', async t => {
+  const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', {
+    modulusLength: 1024,
+    publicKeyEncoding: { type: 'spki', format: 'pem' },
+    privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+  });
+  const tmpDir = mkdtempSync(path.join(tmpdir(), 'mindchime-qa-test-'));
+  t.after(() => rmSync(tmpDir, { recursive: true, force: true }));
+  const qaDataFile = path.join(tmpDir, 'course-qa.json');
+
+  const validTokens = new Map();
+  const mockDdb = http.createServer((req, res) => {
+    const chunks = [];
+    req.on('data', c => chunks.push(c));
+    req.on('end', () => {
+      const body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {};
+      if (req.method === 'POST' && req.url === '/api/v1/admin/gf1/account/login/simple') {
+        if (body.userName === '15997456995') {
+          const token = 'admin-token-159';
+          validTokens.set(token, { id: 1, name: '墨墨', mobile: '15997456995' });
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ code: 0, data: { token, id: 1, accountName: '墨墨' } }));
+          return;
+        }
+        if (body.userName === '13900000001') {
+          const token = 'student-token-139';
+          validTokens.set(token, { id: 2, name: '小王', mobile: '13900000001' });
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ code: 0, data: { token, id: 2, accountName: '小王' } }));
+          return;
+        }
+      }
+      if (req.method === 'GET' && req.url === '/api/v1/admin/gf2/account/current') {
+        const token = crypto
+          .privateDecrypt(
+            { key: privateKey, padding: crypto.constants.RSA_PKCS1_PADDING },
+            Buffer.from(String(req.headers.authorization || ''), 'base64')
+          )
+          .toString('utf8');
+        const account = validTokens.get(token);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(account ? { code: 0, data: account } : { code: 401 }));
+        return;
+      }
+      res.writeHead(404).end();
+    });
+  });
+
+  const ddbUrl = await listen(mockDdb);
+  const { server: authServer, verifyCache } = createAuthServer({
+    ddbApiBaseUrl: `${ddbUrl}/api/v1/admin`,
+    ddbClientType: 'web',
+    ddbClientVersion: '2.0.0',
+    ddbRsaPublicKey: publicKey,
+    cookieSecure: false,
+    verifyTtlMs: 60000,
+    qaDataFile,
+  });
+  const authUrl = await listen(authServer);
+
+  try {
+    // 1. Login as regular student
+    const studentLogin = await fetch(`${authUrl}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userName: '13900000001', password: 'pw' }),
+    });
+    assert.equal(studentLogin.status, 200);
+    const studentCookie = studentLogin.headers.get('set-cookie').split(';')[0];
+    const studentBody = await studentLogin.json();
+    assert.equal(studentBody.account.isAdmin, false);
+
+    // 2. Login as fixed admin 15997456995
+    const adminLogin = await fetch(`${authUrl}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userName: '15997456995', password: 'pw' }),
+    });
+    assert.equal(adminLogin.status, 200);
+    const adminCookie = adminLogin.headers.get('set-cookie').split(';')[0];
+    const adminBody = await adminLogin.json();
+    assert.equal(adminBody.account.isAdmin, true);
+
+    // Verify admin flag survives cache clear via /gf2/account/current
+    verifyCache.clear();
+    const adminMe = await (await fetch(`${authUrl}/auth/me`, { headers: { Cookie: adminCookie } })).json();
+    assert.equal(adminMe.account.isAdmin, true);
+
+    // 3. Student submits a question (attempting to spoof admin source/answer is ignored)
+    const askRes = await fetch(`${authUrl}/auth/course-qa`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: studentCookie },
+      body: JSON.stringify({
+        courseSlug: 'ai-intern',
+        lessonSlug: 'week1-onboard',
+        source: 'admin',
+        question: 'AGENTS.md 可以放在子文件夹吗？',
+        answer: '试图伪造答案',
+      }),
+    });
+    assert.equal(askRes.status, 201);
+    const { item: studentQ } = await askRes.json();
+    assert.equal(studentQ.source, 'user');
+    assert.equal(studentQ.answer, '');
+
+    // 4. Student cannot answer or delete
+    const forbidAns = await fetch(`${authUrl}/auth/course-qa/answer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: studentCookie },
+      body: JSON.stringify({ id: studentQ.id, answer: '越权回答' }),
+    });
+    assert.equal(forbidAns.status, 403);
+
+    const forbidDel = await fetch(`${authUrl}/auth/course-qa/delete`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: studentCookie },
+      body: JSON.stringify({ id: studentQ.id }),
+    });
+    assert.equal(forbidDel.status, 403);
+
+    // 5. Admin creates an official Q&A directly with question + answer
+    const officialRes = await fetch(`${authUrl}/auth/course-qa`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({
+        courseSlug: 'ai-intern',
+        lessonSlug: 'week1-onboard',
+        source: 'admin',
+        question: '第一周需要提前装什么软件？',
+        answer: '下载并注册 WorkBuddy 即可。',
+      }),
+    });
+    assert.equal(officialRes.status, 201);
+    const { item: officialQ } = await officialRes.json();
+    assert.equal(officialQ.source, 'admin');
+    assert.equal(officialQ.answer, '下载并注册 WorkBuddy 即可。');
+
+    // 6. Admin answers student's question in frontend
+    const ansRes = await fetch(`${authUrl}/auth/course-qa/answer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({ id: studentQ.id, answer: '建议放在工位根目录，打开目录时会自动读取。' }),
+    });
+    assert.equal(ansRes.status, 200);
+    const { item: answeredQ } = await ansRes.json();
+    assert.equal(answeredQ.answer, '建议放在工位根目录，打开目录时会自动读取。');
+    assert.equal(answeredQ.answeredBy, '墨墨');
+
+    // 7. Student lists Q&A and sees both items with answers
+    const listRes = await fetch(`${authUrl}/auth/course-qa?course=ai-intern&lesson=week1-onboard`, {
+      headers: { Cookie: studentCookie },
+    });
+    assert.equal(listRes.status, 200);
+    const listData = await listRes.json();
+    assert.equal(listData.viewer.isAdmin, false);
+    assert.equal(listData.items.length, 2);
+
+    // 8. Admin deletes official item
+    const delRes = await fetch(`${authUrl}/auth/course-qa/delete`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({ id: officialQ.id }),
+    });
+    assert.equal(delRes.status, 200);
+
+    const listAfter = await (await fetch(`${authUrl}/auth/course-qa?course=ai-intern&lesson=week1-onboard`, {
+      headers: { Cookie: adminCookie },
+    })).json();
+    assert.equal(listAfter.viewer.isAdmin, true);
+    assert.equal(listAfter.items.length, 1);
   } finally {
     await close(authServer);
     await close(mockDdb);

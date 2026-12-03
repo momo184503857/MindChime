@@ -118,7 +118,7 @@ function layout({
   studioActions = '',
 }) {
   const head = `<!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · ${siteName}</title><meta name="description" content="${escape(description || title)}"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=6"><script src="/assets/site.js?v=6" defer></script>${newsFeed ? '<link rel="stylesheet" href="/assets/news-feed.css?v=8"><script src="/assets/news-feed.js?v=7" defer></script>' : ''}</head>`;
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · ${siteName}</title><meta name="description" content="${escape(description || title)}"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=8"><script src="/assets/site.js?v=6" defer></script>${newsFeed ? '<link rel="stylesheet" href="/assets/news-feed.css?v=8"><script src="/assets/news-feed.js?v=7" defer></script>' : ''}</head>`;
 
   if (wide) {
     return `${head}
@@ -224,7 +224,7 @@ function detail(entry) {
 
 function loginPage() {
   return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 · ${siteName}</title><meta name="description" content="使用 ddb 账号登录思鸣；支持密码与手机验证码登录。"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=6"><script src="/assets/site.js?v=6" defer></script></head>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 · ${siteName}</title><meta name="description" content="使用 ddb 账号登录思鸣；支持密码与手机验证码登录。"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=8"><script src="/assets/site.js?v=6" defer></script></head>
 <body class="login-page">
   <header class="login-topbar">
     <a class="login-brand" href="/" aria-label="${siteName}，首页">${brandMarkSvg}<span class="rail-brand-text"><span class="rail-name">思鸣</span><span class="rail-sub">墨墨手记</span></span></a>

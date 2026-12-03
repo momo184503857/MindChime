@@ -71,6 +71,113 @@ function renderLessonMedia(sections, assets, escape) {
   }).join('');
 }
 
+function renderMaterialsPanel(lesson, escape) {
+  const materials = Array.isArray(lesson.materials) ? lesson.materials : [];
+  if (!materials.length) {
+    return `<div id="tab-panel-materials" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-materials" data-tab-panel="materials" hidden>
+      <div class="lesson-materials-empty">
+        <p class="lesson-materials-title">资料区</p>
+        <p class="lesson-materials-desc">暂无课件或补充资料，后续上传的文件与扩展内容将展示在这里。</p>
+      </div>
+    </div>`;
+  }
+  const items = materials.map(item => {
+    const title = escape(item.title || item.file || '课件资料');
+    const desc = item.description ? `<p>${escape(item.description)}</p>` : '';
+    const link = item.url
+      ? `<a class="lesson-material-link" href="${escape(item.url)}" target="_blank" rel="noopener">查看 / 下载</a>`
+      : '';
+    return `<li class="lesson-material-item"><div><strong>${title}</strong>${desc}</div>${link}</li>`;
+  }).join('');
+  return `<div id="tab-panel-materials" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-materials" data-tab-panel="materials" hidden>
+    <ul class="lesson-materials-list">${items}</ul>
+  </div>`;
+}
+
+function renderQaPanel(course, lesson, escape) {
+  const presetQa = Array.isArray(lesson.qa)
+    ? lesson.qa
+        .filter(item => item && typeof item.question === 'string' && item.question.trim())
+        .map((item, idx) => ({
+          id: `static_${idx}`,
+          source: 'admin',
+          static: true,
+          question: item.question.trim(),
+          answer: typeof item.answer === 'string' ? item.answer.trim() : '',
+          authorName: item.authorName || '讲师整理',
+        }))
+    : [];
+  const safeJson = JSON.stringify(presetQa).replace(/</g, '\\u003c');
+  return `<div id="tab-panel-qa" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-qa" data-tab-panel="qa" hidden>
+    <div class="lesson-qa" data-lesson-qa data-course-slug="${escape(course.slug)}" data-lesson-slug="${escape(lesson.slug)}">
+      <script type="application/json" data-static-qa>${safeJson}</script>
+      <div class="lesson-qa-loading">正在加载问答区…</div>
+    </div>
+  </div>`;
+}
+
+function injectExtraLessonTabs(html, { materialsPanel, qaPanel }) {
+  let output = html;
+  const extraButtons = [];
+  if (!output.includes('data-tab-target="materials"')) {
+    extraButtons.push('<button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-materials" aria-controls="tab-panel-materials" aria-selected="false" data-tab-target="materials">资料区</button>');
+  }
+  if (!output.includes('data-tab-target="qa"')) {
+    extraButtons.push('<button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-qa" aria-controls="tab-panel-qa" aria-selected="false" data-tab-target="qa">问题</button>');
+  }
+  if (extraButtons.length) {
+    output = output.replace(
+      /(<div\s+class="lesson-tabs-nav"[^>]*>[\s\S]*?)(<\/div>)/,
+      (_, start, end) => `${start}\n    ${extraButtons.join('\n    ')}\n  ${end}`
+    );
+  }
+  const extraPanels = [];
+  if (!output.includes('data-tab-panel="materials"')) extraPanels.push(materialsPanel);
+  if (!output.includes('data-tab-panel="qa"')) extraPanels.push(qaPanel);
+  if (extraPanels.length) {
+    const scriptIndex = output.search(/<script\b/i);
+    const head = scriptIndex === -1 ? output : output.slice(0, scriptIndex);
+    const tail = scriptIndex === -1 ? '' : output.slice(scriptIndex);
+    const closeIdx = head.lastIndexOf('</div>');
+    if (closeIdx !== -1) {
+      output = `${head.slice(0, closeIdx)}\n  ${extraPanels.join('\n  ')}\n${head.slice(closeIdx)}${tail}`;
+    } else {
+      output = `${head}\n${extraPanels.join('\n')}\n${tail}`;
+    }
+  }
+  return output;
+}
+
+function wrapWithLessonTabs({ speechContent, audioBlock, materialsPanel, qaPanel }) {
+  const transcriptBody = audioBlock || `<div class="lesson-audio-slot">
+    <strong>课堂现场录音（MP3）</strong>
+    <span>线下分享录制完成后，将上传 MP3 音频与带时间戳的现场逐字稿至此。</span>
+  </div>`;
+  return `<div class="lesson-tabs-shell" data-lesson-tabs>
+    <div class="lesson-tabs-nav" role="tablist" aria-label="课时内容切换">
+      <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-speech" aria-controls="tab-panel-speech" aria-selected="true" data-tab-target="speech">发言稿</button>
+      <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-transcript" aria-controls="tab-panel-transcript" aria-selected="false" data-tab-target="transcript">录音稿</button>
+      <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-summary" aria-controls="tab-panel-summary" aria-selected="false" data-tab-target="summary">总结</button>
+      <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-materials" aria-controls="tab-panel-materials" aria-selected="false" data-tab-target="materials">资料区</button>
+      <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-qa" aria-controls="tab-panel-qa" aria-selected="false" data-tab-target="qa">问题</button>
+    </div>
+    <div id="tab-panel-speech" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-speech" data-tab-panel="speech">
+      ${speechContent}
+    </div>
+    <div id="tab-panel-transcript" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-transcript" data-tab-panel="transcript" hidden>
+      ${transcriptBody}
+    </div>
+    <div id="tab-panel-summary" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-summary" data-tab-panel="summary" hidden>
+      <div class="lesson-materials-empty">
+        <p class="lesson-materials-title">本课总结</p>
+        <p class="lesson-materials-desc">本课总结整理中，敬请期待。</p>
+      </div>
+    </div>
+    ${materialsPanel}
+    ${qaPanel}
+  </div>`;
+}
+
 export function coursePages({ layout, md, escape, play, back, arrow, shareButton, previewDraftCourses }) {
   const courses = loadCourses(path.resolve('content/courses.json'))
     .filter(course => previewDraftCourses || course.draft !== true)
@@ -168,11 +275,16 @@ export function coursePages({ layout, md, escape, play, back, arrow, shareButton
           : `<div class="lesson-audio-slot"><strong>课堂录音</strong><span>线下课录制完成后将上传至此，支持边听回放边对照实操</span></div>`)
         : '';
       const prose = body ? `<div class="prose lesson-prose"${bodyLink ? ' id="lesson-script" tabindex="-1"' : ''}>${md.render(body)}</div>` : '';
+      const materialsPanel = renderMaterialsPanel(lesson, escape);
+      const qaPanel = renderQaPanel(course, lesson, escape);
+      const tabbedContent = hasBuiltinTabs
+        ? `${injectExtraLessonTabs(media, { materialsPanel, qaPanel })}${prose}`
+        : wrapWithLessonTabs({ speechContent: `${media}${prose}`, audioBlock, materialsPanel, qaPanel });
       const previous = index > 0 ? `<a href="${lessonUrl(course, sequence[index - 1])}" class="previous-lesson">${back}<span><small>上一课</small>${escape(sequence[index - 1].title)}</span></a>` : '<span></span>';
       const next = index < sequence.length - 1 ? `<a href="${lessonUrl(course, sequence[index + 1])}" class="next-lesson"><span><small>下一课</small>${escape(sequence[index + 1].title)}</span>${arrow}</a>` : `<a href="/courses/" class="next-lesson"><span><small>已完成</small>全部课程</span>${arrow}</a>`;
       const textPanel = `<article class="lesson-content${hasMedia ? ' lesson-reader-panel lesson-reader-text' : ''}"${hasMedia ? ' id="lesson-reader-text" tabindex="0" aria-label="课时正文"' : ''}>
         <header class="lesson-header"><div class="lesson-eyebrow"><span>${String(index + 1).padStart(2, '0')} / ${String(sequence.length).padStart(2, '0')}</span>${lesson.elective === true ? '<span>选修</span>' : ''}<span>${labels[lesson.kind]}</span></div><h1>${escape(lesson.title)}</h1>${headerLinks ? `<div class="lesson-header-actions">${headerLinks}</div>` : ''}</header>
-        ${audioBlock}${media}${prose}<nav class="lesson-pagination" aria-label="课时切换">${previous}${next}</nav>
+        ${tabbedContent}<nav class="lesson-pagination" aria-label="课时切换">${previous}${next}</nav>
       </article>`;
       const mediaShare = 52;
       const reader = hasMedia ? `<div class="lesson-reader" data-lesson-reader style="--reader-media-size:${mediaShare}%">
@@ -192,7 +304,7 @@ export function coursePages({ layout, md, escape, play, back, arrow, shareButton
           <aside class="lesson-sidebar"><div class="lesson-sidebar-head"><h2>${escape(course.title)}</h2>${switchTrigger}</div>${sidebar}</aside>
           ${reader}
         </div>
-        ${switcher}`,
+        ${switcher}<script type="module" src="/assets/lesson-tabs-qa.js"></script>`,
       }) });
     });
     pages.push({ file: `courses/${course.slug}/index.html`, html: `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=${entry}"><title>${escape(course.title)}</title></head><body><a href="${entry}">进入课程</a></body></html>` });
