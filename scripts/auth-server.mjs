@@ -222,6 +222,43 @@ export function createAuthServer(rawConfig) {
     return { ok: true, token, account };
   }
 
+  async function sendSmsCodeWithDdb(mobile) {
+    const res = await fetch(`${config.ddbApiBaseUrl}/gf1/account/mobile/code`, {
+      method: 'POST',
+      headers: ddbHeaders(''),
+      body: JSON.stringify({ mobile }),
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+    const json = await res.json().catch(() => null);
+    if (!res.ok || !json || Number(json.code) !== 0) {
+      const msg = (json && json.message) || '发送验证码失败，请确认手机号已注册';
+      return { ok: false, status: 400, message: msg };
+    }
+    return { ok: true };
+  }
+
+  async function loginWithDdbSms(mobile, code) {
+    const res = await fetch(`${config.ddbApiBaseUrl}/gf1/account/login/sms/code`, {
+      method: 'POST',
+      headers: ddbHeaders(''),
+      body: JSON.stringify({ mobile, code }),
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+    const json = await res.json().catch(() => null);
+    if (!res.ok || !json || Number(json.code) !== 0 || !json.data?.token) {
+      const msg = (json && json.message) || '验证码不正确或已失效';
+      return { ok: false, status: 401, message: msg };
+    }
+    const token = String(json.data.token);
+    const account = {
+      id: json.data.id ?? null,
+      name: json.data.accountName || mobile,
+    };
+    pruneCache(Date.now());
+    verifyCache.set(token, { account, expiresAt: Date.now() + config.verifyTtlMs });
+    return { ok: true, token, account };
+  }
+
   const server = http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url || '/', 'http://127.0.0.1');
@@ -285,6 +322,62 @@ export function createAuthServer(rawConfig) {
         let result;
         try {
           result = await loginWithDdb(userName, password);
+        } catch {
+          sendJson(res, 502, { error: '账号服务暂时不可用，请稍后再试' });
+          return;
+        }
+        if (!result.ok) {
+          sendJson(res, result.status || 401, { error: result.message });
+          return;
+        }
+        sendJson(
+          res,
+          200,
+          { authenticated: true, account: result.account, next },
+          {
+            'Set-Cookie': buildCookie(config.cookieName, result.token, {
+              maxAge: config.cookieMaxAge,
+              secure: config.cookieSecure,
+            }),
+          }
+        );
+        return;
+      }
+
+      if (req.method === 'POST' && pathname === '/auth/sms-code') {
+        const body = await readJsonBody(req);
+        const mobile = typeof body.mobile === 'string' ? body.mobile.trim() : '';
+        if (!/^1\d{10}$/.test(mobile)) {
+          sendJson(res, 400, { error: '请输入正确的 11 位手机号' });
+          return;
+        }
+        let result;
+        try {
+          result = await sendSmsCodeWithDdb(mobile);
+        } catch {
+          sendJson(res, 502, { error: '验证码服务暂时不可用，请稍后再试' });
+          return;
+        }
+        if (!result.ok) {
+          sendJson(res, result.status || 400, { error: result.message });
+          return;
+        }
+        sendJson(res, 200, { ok: true });
+        return;
+      }
+
+      if (req.method === 'POST' && pathname === '/auth/login-sms') {
+        const body = await readJsonBody(req);
+        const mobile = typeof body.mobile === 'string' ? body.mobile.trim() : '';
+        const code = typeof body.code === 'string' ? body.code.trim() : '';
+        const next = normalizeNextPath(body.next);
+        if (!/^1\d{10}$/.test(mobile) || !code) {
+          sendJson(res, 400, { error: '请输入手机号和验证码' });
+          return;
+        }
+        let result;
+        try {
+          result = await loginWithDdbSms(mobile, code);
         } catch {
           sendJson(res, 502, { error: '账号服务暂时不可用，请稍后再试' });
           return;

@@ -67,6 +67,32 @@ test('auth server handles ddb RSA login, verify caching + singleflight, ai-camp 
         return;
       }
 
+      if (req.method === 'POST' && req.url === '/api/v1/admin/gf1/account/mobile/code') {
+        const body = JSON.parse(bodyText);
+        if (body.mobile === '13800138000') {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ code: 0 }));
+        } else {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ code: 1002, message: '未查询到可用账户' }));
+        }
+        return;
+      }
+
+      if (req.method === 'POST' && req.url === '/api/v1/admin/gf1/account/login/sms/code') {
+        const body = JSON.parse(bodyText);
+        if (body.mobile === '13800138000' && body.code === '654321') {
+          const token = 'ddb-sms-token-xyz';
+          validTokens.set(token, { id: 42, name: '墨墨' });
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ code: 0, data: { token, accountName: '墨墨' } }));
+        } else {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ code: 1003, message: '验证码错误' }));
+        }
+        return;
+      }
+
       if (req.method === 'GET' && req.url === '/api/v1/admin/gf2/account/current') {
         currentCalls += 1;
         try {
@@ -166,6 +192,31 @@ test('auth server handles ddb RSA login, verify caching + singleflight, ai-camp 
 
     validTokens.delete('ddb-token-abc123');
     assert.equal((await fetch(`${authUrl}/auth/verify`, { headers: { Cookie: cookiePair } })).status, 401);
+
+    // 7. SMS code send & SMS login flow
+    const badSms = await fetch(`${authUrl}/auth/sms-code`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mobile: '123' }),
+    });
+    assert.equal(badSms.status, 400);
+
+    const okSms = await fetch(`${authUrl}/auth/sms-code`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mobile: '13800138000' }),
+    });
+    assert.equal(okSms.status, 200);
+
+    const smsLogin = await fetch(`${authUrl}/auth/login-sms`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mobile: '13800138000', code: '654321', next: '/courses/' }),
+    });
+    assert.equal(smsLogin.status, 200);
+    const smsCookie = smsLogin.headers.get('set-cookie').split(';')[0];
+    assert.match(smsCookie, /mc_ddb_token=ddb-sms-token-xyz/);
+    assert.equal((await fetch(`${authUrl}/auth/verify`, { headers: { Cookie: smsCookie } })).status, 200);
   } finally {
     await close(authServer);
     await close(mockDdb);

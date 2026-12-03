@@ -279,7 +279,7 @@ document.querySelectorAll('[data-share-url]').forEach(button => {
 });
 
 
-/* ---------- Course Auth (ddb login & course header status) ---------- */
+/* ---------- Site Auth (standalone login page & bottom-left account widget) ---------- */
 (() => {
   const safeNext = raw => {
     if (typeof raw !== 'string') return '/courses/';
@@ -290,18 +290,10 @@ document.querySelectorAll('[data-share-url]').forEach(button => {
   };
 
   const loginForm = document.getElementById('ddb-login-form');
-  if (loginForm) {
-    const userInput = document.getElementById('ddb-username');
-    const passInput = document.getElementById('ddb-password');
-    const errEl = loginForm.querySelector('[data-login-error]');
-    const submitBtn = loginForm.querySelector('[data-login-submit]');
-    const nextPath = safeNext(new URLSearchParams(location.search).get('next'));
-
-    const showErr = msg => {
-      if (!errEl) return;
-      errEl.textContent = msg;
-      errEl.hidden = false;
-    };
+  const smsForm = document.getElementById('ddb-sms-form');
+  if (loginForm || smsForm) {
+    const rawNext = new URLSearchParams(location.search).get('next');
+    const nextPath = rawNext ? safeNext(rawNext) : '/';
 
     fetch('/auth/me', { credentials: 'same-origin' })
       .then(r => (r.ok ? r.json() : null))
@@ -310,63 +302,230 @@ document.querySelectorAll('[data-share-url]').forEach(button => {
       })
       .catch(() => {});
 
-    loginForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      if (errEl) errEl.hidden = true;
-      const userName = (userInput?.value || '').trim();
-      const password = passInput?.value || '';
-      if (!userName || !password) {
-        showErr('请输入账号和密码');
-        return;
-      }
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = '登录中…';
-      }
-      try {
-        const res = await fetch('/auth/login', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userName, password, next: nextPath }),
+    const tabs = [...document.querySelectorAll('[data-login-tab]')];
+    const panels = [...document.querySelectorAll('[data-login-panel]')];
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.loginTab;
+        tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+        panels.forEach(panel => {
+          const active = panel.dataset.loginPanel === mode;
+          panel.hidden = !active;
+          if (active) {
+            const firstInput = panel.querySelector('input');
+            if (firstInput) firstInput.focus();
+          }
         });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.authenticated) {
-          showErr(data.error || '账号或密码不正确');
-          if (passInput) passInput.select();
+      });
+    });
+
+    if (loginForm) {
+      const userInput = document.getElementById('ddb-username');
+      const passInput = document.getElementById('ddb-password');
+      const errEl = loginForm.querySelector('[data-login-error]');
+      const submitBtn = loginForm.querySelector('[data-login-submit]');
+
+      const showErr = msg => {
+        if (!errEl) return;
+        errEl.textContent = msg;
+        errEl.hidden = false;
+      };
+
+      loginForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (errEl) errEl.hidden = true;
+        const userName = (userInput?.value || '').trim();
+        const password = passInput?.value || '';
+        if (!userName || !password) {
+          showErr('请输入账号和密码');
           return;
         }
-        location.replace(safeNext(data.next || nextPath));
-      } catch {
-        showErr('网络异常，请稍后再试');
-      } finally {
         if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = '登录进入课程';
+          submitBtn.disabled = true;
+          submitBtn.textContent = '登录中…';
         }
+        try {
+          const res = await fetch('/auth/login', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userName, password, next: nextPath }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.authenticated) {
+            showErr(data.error || '账号或密码不正确');
+            if (passInput) passInput.select();
+            return;
+          }
+          location.replace(safeNext(data.next || nextPath));
+        } catch {
+          showErr('网络异常，请稍后再试');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '登录';
+          }
+        }
+      });
+    }
+
+    if (smsForm) {
+      const mobileInput = document.getElementById('ddb-mobile');
+      const codeInput = document.getElementById('ddb-sms-code');
+      const sendBtn = smsForm.querySelector('[data-sms-send]');
+      const tipEl = smsForm.querySelector('[data-sms-tip]');
+      const errEl = smsForm.querySelector('[data-sms-error]');
+      const submitBtn = smsForm.querySelector('[data-sms-submit]');
+      let countdownTimer = null;
+
+      const showErr = msg => {
+        if (tipEl) tipEl.hidden = true;
+        if (!errEl) return;
+        errEl.textContent = msg;
+        errEl.hidden = false;
+      };
+
+      const showTip = msg => {
+        if (errEl) errEl.hidden = true;
+        if (!tipEl) return;
+        tipEl.textContent = msg;
+        tipEl.hidden = false;
+      };
+
+      if (sendBtn) {
+        sendBtn.addEventListener('click', async () => {
+          if (errEl) errEl.hidden = true;
+          if (tipEl) tipEl.hidden = true;
+          const mobile = (mobileInput?.value || '').trim();
+          if (!/^1\d{10}$/.test(mobile)) {
+            showErr('请输入正确的 11 位手机号');
+            if (mobileInput) mobileInput.focus();
+            return;
+          }
+          sendBtn.disabled = true;
+          sendBtn.textContent = '发送中…';
+          try {
+            const res = await fetch('/auth/sms-code', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ mobile }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) {
+              showErr(data.error || '发送验证码失败');
+              sendBtn.disabled = false;
+              sendBtn.textContent = '获取验证码';
+              return;
+            }
+            showTip('验证码已发送，请注意查收短信');
+            if (codeInput) codeInput.focus();
+            let remain = 60;
+            sendBtn.textContent = `${remain}s 后重发`;
+            clearInterval(countdownTimer);
+            countdownTimer = setInterval(() => {
+              remain -= 1;
+              if (remain <= 0) {
+                clearInterval(countdownTimer);
+                sendBtn.disabled = false;
+                sendBtn.textContent = '重新获取';
+              } else {
+                sendBtn.textContent = `${remain}s 后重发`;
+              }
+            }, 1000);
+          } catch {
+            showErr('网络异常，请稍后再试');
+            sendBtn.disabled = false;
+            sendBtn.textContent = '获取验证码';
+          }
+        });
       }
-    });
+
+      smsForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (errEl) errEl.hidden = true;
+        const mobile = (mobileInput?.value || '').trim();
+        const code = (codeInput?.value || '').trim();
+        if (!/^1\d{10}$/.test(mobile) || !code) {
+          showErr('请输入手机号和验证码');
+          return;
+        }
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = '登录中…';
+        }
+        try {
+          const res = await fetch('/auth/login-sms', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mobile, code, next: nextPath }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.authenticated) {
+            showErr(data.error || '验证码不正确或已失效');
+            if (codeInput) codeInput.select();
+            return;
+          }
+          location.replace(safeNext(data.next || nextPath));
+        } catch {
+          showErr('网络异常，请稍后再试');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '验证码登录';
+          }
+        }
+      });
+    }
   }
 
-  const authBars = document.querySelectorAll('[data-course-auth]');
-  if (authBars.length > 0) {
+  const widgets = [...document.querySelectorAll('[data-account-widget]')];
+  if (widgets.length > 0) {
+    const currentReturn = `${location.pathname}${location.search}`;
+    const loginHref = `/login/?next=${encodeURIComponent(currentReturn)}`;
+    widgets.forEach(widget => {
+      const loginLink = widget.querySelector('[data-account-login]');
+      if (loginLink) loginLink.setAttribute('href', loginHref);
+    });
+
+    const setGuestState = () => {
+      widgets.forEach(widget => {
+        const loginLink = widget.querySelector('[data-account-login]');
+        const signed = widget.querySelector('[data-account-signed]');
+        if (loginLink) loginLink.hidden = false;
+        if (signed) signed.hidden = true;
+      });
+    };
+
     fetch('/auth/me', { credentials: 'same-origin' })
       .then(r => (r.ok ? r.json() : null))
       .then(data => {
         if (!data || !data.authenticated) return;
-        const name = data.account?.name || '已登录';
-        authBars.forEach(bar => {
-          const nameEl = bar.querySelector('[data-course-auth-name]');
+        const name = (data.account?.name || '已登录').trim();
+        const initial = name.slice(0, 1).toUpperCase();
+        widgets.forEach(widget => {
+          const loginLink = widget.querySelector('[data-account-login]');
+          const signed = widget.querySelector('[data-account-signed]');
+          const initialEl = widget.querySelector('[data-account-initial]');
+          const nameEl = widget.querySelector('[data-account-name]');
+          const logoutBtn = widget.querySelector('[data-account-logout]');
+          if (initialEl) initialEl.textContent = initial;
           if (nameEl) nameEl.textContent = name;
-          bar.hidden = false;
-          const logoutBtn = bar.querySelector('[data-course-logout]');
+          if (loginLink) loginLink.hidden = true;
+          if (signed) signed.hidden = false;
           if (logoutBtn) {
             logoutBtn.addEventListener('click', async () => {
               logoutBtn.disabled = true;
               try {
                 await fetch('/auth/logout', { method: 'POST', credentials: 'same-origin' });
               } finally {
-                location.replace(`/login/?next=${encodeURIComponent(location.pathname + location.search)}`);
+                if (location.pathname.startsWith('/courses') || location.pathname.startsWith('/ai-camp')) {
+                  location.replace(loginHref);
+                } else {
+                  logoutBtn.disabled = false;
+                  setGuestState();
+                }
               }
             });
           }

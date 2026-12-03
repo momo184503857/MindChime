@@ -2535,13 +2535,40 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* ---------- Course Login & Auth Bar ---------- */
+/* ---------- Standalone Login Page & Bottom-Left Account Widget ---------- */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.login-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+}
+
+.login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.login-footer {
+  padding: 1.25rem 2rem;
+  text-align: center;
+}
+
 .auth-shell {
-  min-height: 62vh;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 0;
+  padding: 1.5rem;
 }
 
 .auth-card {
@@ -2549,14 +2576,14 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
   max-width: 420px;
   padding: 2rem;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--surface);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
 }
 
 .auth-eyebrow {
-  margin: 0 0 0.5rem;
-  font-size: 0.78rem;
+  margin: 0 0 0.45rem;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2564,21 +2591,55 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 }
 
 .auth-card h1 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.45rem;
   font-size: 1.5rem;
   line-height: 1.3;
 }
 
 .auth-lead {
-  margin: 0 0 1.5rem;
-  font-size: 0.92rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
   line-height: 1.6;
-  color: var(--muted);
+  color: var(--ink-2);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 1.25rem;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.auth-tab {
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.auth-tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .auth-form {
   display: grid;
   gap: 1rem;
+}
+
+.auth-form[hidden] {
+  display: none;
 }
 
 .auth-field {
@@ -2607,6 +2668,44 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
   outline: 2px solid var(--accent);
   outline-offset: 1px;
   border-color: var(--accent);
+}
+
+.auth-code-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+
+.auth-code-btn {
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.auth-code-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.auth-code-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.auth-tip {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(22, 163, 74, 0.1);
+  color: #15803d;
+  font-size: 0.85rem;
 }
 
 .auth-error {
@@ -2646,7 +2745,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 }
 
 .auth-foot a {
-  color: var(--muted);
+  color: var(--ink-2);
   text-decoration: none;
 }
 
@@ -2654,41 +2753,119 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
   color: var(--ink);
 }
 
-.page-head-with-auth {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
+/* Bottom-left & studio header account avatar widget */
+.rail-account {
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
-.course-auth-bar {
+.account-login-link,
+.account-signed {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.account-login-link[hidden],
+.account-signed[hidden] {
+  display: none;
+}
+
+.account-login-link:hover .account-name {
+  color: var(--accent);
+}
+
+.account-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--bg);
   font-size: 0.82rem;
-  color: var(--muted);
+  font-weight: 600;
 }
 
-.course-auth-user {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.course-auth-logout {
-  padding: 0.15rem 0.45rem;
-  border: 0;
-  border-radius: 999px;
+.account-avatar-guest {
   background: transparent;
-  color: var(--muted);
-  font: inherit;
-  cursor: pointer;
+  color: var(--ink-2);
+  border: 1px solid var(--border);
 }
 
-.course-auth-logout:hover {
+.account-avatar svg {
+  width: 16px;
+  height: 16px;
+}
+
+.account-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.account-name {
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--ink);
-  background: var(--surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-sub {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.account-logout-btn {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  flex: none;
+}
+
+.account-logout-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.rail-account.is-compact {
+  padding: 0;
+  border: 0;
+}
+
+.rail-account.is-compact .account-avatar {
+  width: 24px;
+  height: 24px;
+  font-size: 0.75rem;
+}
+
+.rail-account.is-compact .account-name {
+  font-size: 0.82rem;
+}
+
+@media (max-width: 900px) {
+  .login-topbar {
+    padding: 1rem 1.25rem;
+  }
+  .side-rail .rail-account {
+    padding: 0;
+    border: 0;
+  }
+  .side-rail .account-sub {
+    display: none;
+  }
 }

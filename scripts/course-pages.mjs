@@ -101,15 +101,13 @@ export function coursePages({ layout, md, escape, play, back, arrow, shareButton
     ${shareButton(course.title, `/courses/${course.slug}/`, '分享课程')}
   </article>`).join('');
 
-  const courseAuthWidget = '<div class="course-auth-bar" data-course-auth hidden><span class="course-auth-user" data-course-auth-name></span><button type="button" class="course-auth-logout" data-course-logout>退出</button></div>';
-
   pages.push({
     file: 'courses/index.html',
     html: layout({
       title: '课程',
       section: 'courses',
       description: '交互式实战课，登录后即可学习。',
-      body: `<header class="page-head page-head-with-auth"><div><h1>课程</h1><p>面向真实工作流的交互式实战课，使用 ddb 账号登录后学习。</p></div>${courseAuthWidget}</header><div class="course-list">${cards || '<p class="empty">暂时没有课程。</p>'}</div>`,
+      body: `<header class="page-head"><h1>课程</h1><p>面向真实工作流的交互式实战课，使用 ddb 账号登录后学习。</p></header><div class="course-list">${cards || '<p class="empty">暂时没有课程。</p>'}</div>`,
     }),
   });
 
@@ -189,7 +187,7 @@ export function coursePages({ layout, md, escape, play, back, arrow, shareButton
         section: 'courses',
         wide: true,
         studioCourse: course.title,
-        studioActions: `${courseAuthWidget}${shareButton(course.title, `/courses/${course.slug}/`, '分享课程')}`,
+        studioActions: shareButton(course.title, `/courses/${course.slug}/`, '分享课程'),
         body: `<div class="classroom${hasSections ? ' classroom-lesson-sections' : ''}${hasMedia ? ' classroom-with-media' : ''}">
           <aside class="lesson-sidebar"><div class="lesson-sidebar-head"><h2>${escape(course.title)}</h2>${switchTrigger}</div>${sidebar}</aside>
           ${reader}

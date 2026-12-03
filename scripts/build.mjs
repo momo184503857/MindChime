@@ -18,6 +18,7 @@ const back = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m
 const shareIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const searchIcon = '<svg class="news-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>';
 const brandMarkSvg = '<svg class="rail-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.8" fill="var(--accent)"/></svg>';
+const userIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 19.2c1.4-3.1 4-4.7 6.5-4.7s5.1 1.6 6.5 4.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 const themeIcons = '<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" stroke-linecap="round"/></svg>';
 
 const themeInitInline = `<script>(function(){try{var t=localStorage.getItem('mindchime-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}else if(matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.dataset.theme='dark';}}catch(e){}})();</script>`;
@@ -90,6 +91,20 @@ async function buildSite() {
   console.log(`已生成 ${entries.length + 4 + classroomPages.length} 个页面 → ${path.relative(root, out)}/`);
 }
 
+function accountWidgetHtml(compact = false) {
+  return `<div class="rail-account${compact ? ' is-compact' : ''}" data-account-widget>
+  <a class="account-login-link" href="/login/" data-account-login>
+    <span class="account-avatar account-avatar-guest" aria-hidden="true">${userIcon}</span>
+    <span class="account-meta"><span class="account-name">登录</span>${compact ? '' : '<span class="account-sub">使用 ddb 账号</span>'}</span>
+  </a>
+  <div class="account-signed" data-account-signed hidden>
+    <span class="account-avatar" data-account-initial aria-hidden="true"></span>
+    <span class="account-meta"><span class="account-name" data-account-name></span>${compact ? '' : '<span class="account-sub">已登录</span>'}</span>
+    <button type="button" class="account-logout-btn" data-account-logout title="退出登录" aria-label="退出登录">退出</button>
+  </div>
+</div>`;
+}
+
 function layout({
   title,
   section = 'articles',
@@ -103,15 +118,15 @@ function layout({
   studioActions = '',
 }) {
   const head = `<!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · ${siteName}</title><meta name="description" content="${escape(description || title)}"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=5"><script src="/assets/site.js?v=5" defer></script>${newsFeed ? '<link rel="stylesheet" href="/assets/news-feed.css?v=8"><script src="/assets/news-feed.js?v=7" defer></script>' : ''}</head>`;
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · ${siteName}</title><meta name="description" content="${escape(description || title)}"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=6"><script src="/assets/site.js?v=6" defer></script>${newsFeed ? '<link rel="stylesheet" href="/assets/news-feed.css?v=8"><script src="/assets/news-feed.js?v=7" defer></script>' : ''}</head>`;
 
   if (wide) {
     return `${head}
-<body><a class="skip" href="#main">跳到正文</a><div class="studio-frame"><header class="studio-bar"><div class="studio-crumb"><a class="studio-home" href="/" aria-label="${siteName}，首页">${brandMarkSvg}<span>思鸣</span></a><span class="sep" aria-hidden="true">/</span><a href="/courses/">课程</a>${studioCourse ? `<span class="sep sep-course" aria-hidden="true">/</span><span class="studio-course-name">${escape(studioCourse)}</span>` : ''}</div><div class="studio-tools">${studioActions}<button type="button" class="theme-switch" data-theme-toggle aria-label="切换浅色或深色模式" title="切换浅色或深色模式">${themeIcons}</button></div></header><main id="main" tabindex="-1" class="studio-main">${body}</main></div></body></html>`;
+<body><a class="skip" href="#main">跳到正文</a><div class="studio-frame"><header class="studio-bar"><div class="studio-crumb"><a class="studio-home" href="/" aria-label="${siteName}，首页">${brandMarkSvg}<span>思鸣</span></a><span class="sep" aria-hidden="true">/</span><a href="/courses/">课程</a>${studioCourse ? `<span class="sep sep-course" aria-hidden="true">/</span><span class="studio-course-name">${escape(studioCourse)}</span>` : ''}</div><div class="studio-tools">${accountWidgetHtml(true)}${studioActions}<button type="button" class="theme-switch" data-theme-toggle aria-label="切换浅色或深色模式" title="切换浅色或深色模式">${themeIcons}</button></div></header><main id="main" tabindex="-1" class="studio-main">${body}</main></div></body></html>`;
   }
 
   return `${head}
-<body><a class="skip" href="#main">跳到正文</a>${detail ? '<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" data-reading-progress></div></div>' : ''}<div class="app-frame"><aside class="side-rail"><a class="rail-brand" href="/" aria-label="${siteName}，首页">${brandMarkSvg}<span class="rail-brand-text"><span class="rail-name">思鸣</span><span class="rail-sub">墨墨手记</span></span></a><nav class="rail-nav" aria-label="主导航"><a href="/"${section === 'articles' ? ' aria-current="page"' : ''}>文章</a><a href="/courses/"${section === 'courses' ? ' aria-current="page"' : ''}>课程</a><a href="/news/"${section === 'news' ? ' aria-current="page"' : ''}>资讯</a></nav>${railExtra}<footer class="rail-foot"><button type="button" class="theme-switch" data-theme-toggle aria-label="切换浅色或深色模式" title="切换浅色或深色模式">${themeIcons}<span class="label-dark">深色模式</span><span class="label-light">浅色模式</span></button><a class="rail-icp" href="https://beian.miit.gov.cn/" rel="noopener">鄂ICP备2026052799号-2</a></footer></aside><main id="main" tabindex="-1" class="canvas"><div class="canvas-inner${detail ? ' is-detail' : ''}">${body}<div class="mobile-foot"><span>${siteName}</span><a href="https://beian.miit.gov.cn/" rel="noopener">鄂ICP备2026052799号-2</a></div></div></main></div></body></html>`;
+<body><a class="skip" href="#main">跳到正文</a>${detail ? '<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" data-reading-progress></div></div>' : ''}<div class="app-frame"><aside class="side-rail"><a class="rail-brand" href="/" aria-label="${siteName}，首页">${brandMarkSvg}<span class="rail-brand-text"><span class="rail-name">思鸣</span><span class="rail-sub">墨墨手记</span></span></a><nav class="rail-nav" aria-label="主导航"><a href="/"${section === 'articles' ? ' aria-current="page"' : ''}>文章</a><a href="/courses/"${section === 'courses' ? ' aria-current="page"' : ''}>课程</a><a href="/news/"${section === 'news' ? ' aria-current="page"' : ''}>资讯</a></nav>${railExtra}<footer class="rail-foot">${accountWidgetHtml(false)}<button type="button" class="theme-switch" data-theme-toggle aria-label="切换浅色或深色模式" title="切换浅色或深色模式">${themeIcons}<span class="label-dark">深色模式</span><span class="label-light">浅色模式</span></button><a class="rail-icp" href="https://beian.miit.gov.cn/" rel="noopener">鄂ICP备2026052799号-2</a></footer></aside><main id="main" tabindex="-1" class="canvas"><div class="canvas-inner${detail ? ' is-detail' : ''}">${body}<div class="mobile-foot"><span>${siteName}</span><a href="https://beian.miit.gov.cn/" rel="noopener">鄂ICP备2026052799号-2</a></div></div></main></div></body></html>`;
 }
 
 function homePage(articles) {
@@ -208,34 +223,60 @@ function detail(entry) {
 }
 
 function loginPage() {
-  return layout({
-    title: '课程登录',
-    section: 'courses',
-    description: '使用账号登录查看课程内容；文章与资讯无需登录即可阅读。',
-    body: `<section class="auth-shell">
-      <div class="auth-card">
-        <p class="auth-eyebrow">课程专区</p>
-        <h1>登录以查看课程</h1>
-        <p class="auth-lead">请使用 ddb 账号密码登录；站内文章与资讯保持公开，无需登录。</p>
-        <form id="ddb-login-form" class="auth-form" novalidate>
-          <div class="auth-field">
-            <label for="ddb-username">账号</label>
-            <input id="ddb-username" name="userName" type="text" autocomplete="username" placeholder="请输入 ddb 账号" required autofocus>
-          </div>
-          <div class="auth-field">
-            <label for="ddb-password">密码</label>
-            <input id="ddb-password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
-          </div>
-          <p class="auth-error" data-login-error role="alert" hidden></p>
-          <button type="submit" class="auth-submit" data-login-submit>登录进入课程</button>
-        </form>
-        <div class="auth-foot">
-          <a href="/">返回文章列表</a>
-          <a href="/news/">浏览公开资讯</a>
-        </div>
+  return `<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 · ${siteName}</title><meta name="description" content="使用 ddb 账号登录思鸣；支持密码与手机验证码登录。"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=6"><script src="/assets/site.js?v=6" defer></script></head>
+<body class="login-page">
+  <header class="login-topbar">
+    <a class="login-brand" href="/" aria-label="${siteName}，首页">${brandMarkSvg}<span class="rail-brand-text"><span class="rail-name">思鸣</span><span class="rail-sub">墨墨手记</span></span></a>
+    <button type="button" class="theme-switch" data-theme-toggle aria-label="切换浅色或深色模式" title="切换浅色或深色模式">${themeIcons}<span class="label-dark">深色模式</span><span class="label-light">浅色模式</span></button>
+  </header>
+  <main id="main" class="auth-shell">
+    <div class="auth-card">
+      <p class="auth-eyebrow">账号登录</p>
+      <h1>登录思鸣</h1>
+      <p class="auth-lead">使用 ddb 账号登录以访问课程内容；文章与资讯保持公开，无需登录。</p>
+      <div class="auth-tabs" role="tablist" aria-label="登录方式">
+        <button type="button" class="auth-tab" role="tab" aria-selected="true" data-login-tab="password">账号密码</button>
+        <button type="button" class="auth-tab" role="tab" aria-selected="false" data-login-tab="sms">手机验证码</button>
       </div>
-    </section>`,
-  });
+      <form id="ddb-login-form" class="auth-form" data-login-panel="password" novalidate>
+        <div class="auth-field">
+          <label for="ddb-username">账号</label>
+          <input id="ddb-username" name="userName" type="text" autocomplete="username" placeholder="请输入 ddb 账号" required autofocus>
+        </div>
+        <div class="auth-field">
+          <label for="ddb-password">密码</label>
+          <input id="ddb-password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+        </div>
+        <p class="auth-error" data-login-error role="alert" hidden></p>
+        <button type="submit" class="auth-submit" data-login-submit>登录</button>
+      </form>
+      <form id="ddb-sms-form" class="auth-form" data-login-panel="sms" hidden novalidate>
+        <div class="auth-field">
+          <label for="ddb-mobile">手机号</label>
+          <input id="ddb-mobile" name="mobile" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="请输入 11 位手机号" required>
+        </div>
+        <div class="auth-field">
+          <label for="ddb-sms-code">验证码</label>
+          <div class="auth-code-row">
+            <input id="ddb-sms-code" name="code" type="text" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="请输入短信验证码" required>
+            <button type="button" class="auth-code-btn" data-sms-send>获取验证码</button>
+          </div>
+        </div>
+        <p class="auth-tip" data-sms-tip role="status" hidden></p>
+        <p class="auth-error" data-sms-error role="alert" hidden></p>
+        <button type="submit" class="auth-submit" data-sms-submit>验证码登录</button>
+      </form>
+      <div class="auth-foot">
+        <a href="/">返回文章列表</a>
+        <a href="/news/">浏览公开资讯</a>
+      </div>
+    </div>
+  </main>
+  <footer class="login-footer">
+    <a class="rail-icp" href="https://beian.miit.gov.cn/" rel="noopener">鄂ICP备2026052799号-2</a>
+  </footer>
+</body></html>`;
 }
 
 async function emit(file, html) { const target = path.join(out, file); await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, html); }
