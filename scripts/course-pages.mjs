@@ -101,13 +101,15 @@ export function coursePages({ layout, md, escape, play, back, arrow, shareButton
     ${shareButton(course.title, `/courses/${course.slug}/`, '分享课程')}
   </article>`).join('');
 
+  const courseAuthWidget = '<div class="course-auth-bar" data-course-auth hidden><span class="course-auth-user" data-course-auth-name></span><button type="button" class="course-auth-logout" data-course-logout>退出</button></div>';
+
   pages.push({
     file: 'courses/index.html',
     html: layout({
       title: '课程',
       section: 'courses',
-      description: '交互式实战课，打开即学。',
-      body: `<header class="page-head"><h1>课程</h1><p>面向真实工作流的交互式实战课，无需登录，打开即学。</p></header><div class="course-list">${cards || '<p class="empty">暂时没有课程。</p>'}</div>`,
+      description: '交互式实战课，登录后即可学习。',
+      body: `<header class="page-head page-head-with-auth"><div><h1>课程</h1><p>面向真实工作流的交互式实战课，使用 ddb 账号登录后学习。</p></div>${courseAuthWidget}</header><div class="course-list">${cards || '<p class="empty">暂时没有课程。</p>'}</div>`,
     }),
   });
 
@@ -159,12 +161,20 @@ export function coursePages({ layout, md, escape, play, back, arrow, shareButton
         images.map(image => `<figure class="lesson-image"><img src="${escape(image.src)}" alt="${escape(image.alt)}" width="1200" height="760"></figure>`).join('');
       const body = lesson.bodyFile ? readLessonFile('course-scripts', lesson.bodyFile, '.md') : lesson.body || '';
       const bodyLink = lesson.bodyFile && body ? `<a class="lesson-script-link" href="#lesson-script">${escape(lesson.bodyLabel || '阅读讲稿')}</a>` : '';
+      const pptLink = lesson.ppt ? `<a class="lesson-script-link" href="${escape(lesson.ppt)}" target="_blank" rel="noopener">打开讲课 PPT</a>` : '';
+      const headerLinks = [pptLink, bodyLink].filter(Boolean).join('');
+      const hasBuiltinTabs = typeof media === 'string' && media.includes('data-lesson-tabs');
+      const audioBlock = !hasBuiltinTabs && typeof lesson.audio === 'string'
+        ? (lesson.audio
+          ? `<figure class="lesson-audio"><figcaption>课堂录音</figcaption><audio controls preload="metadata" src="${escape(lesson.audio)}"></audio></figure>`
+          : `<div class="lesson-audio-slot"><strong>课堂录音</strong><span>线下课录制完成后将上传至此，支持边听回放边对照实操</span></div>`)
+        : '';
       const prose = body ? `<div class="prose lesson-prose"${bodyLink ? ' id="lesson-script" tabindex="-1"' : ''}>${md.render(body)}</div>` : '';
       const previous = index > 0 ? `<a href="${lessonUrl(course, sequence[index - 1])}" class="previous-lesson">${back}<span><small>上一课</small>${escape(sequence[index - 1].title)}</span></a>` : '<span></span>';
       const next = index < sequence.length - 1 ? `<a href="${lessonUrl(course, sequence[index + 1])}" class="next-lesson"><span><small>下一课</small>${escape(sequence[index + 1].title)}</span>${arrow}</a>` : `<a href="/courses/" class="next-lesson"><span><small>已完成</small>全部课程</span>${arrow}</a>`;
       const textPanel = `<article class="lesson-content${hasMedia ? ' lesson-reader-panel lesson-reader-text' : ''}"${hasMedia ? ' id="lesson-reader-text" tabindex="0" aria-label="课时正文"' : ''}>
-        <header class="lesson-header"><div class="lesson-eyebrow"><span>${String(index + 1).padStart(2, '0')} / ${String(sequence.length).padStart(2, '0')}</span>${lesson.elective === true ? '<span>选修</span>' : ''}<span>${labels[lesson.kind]}</span></div><h1>${escape(lesson.title)}</h1>${bodyLink}</header>
-        ${media}${prose}<nav class="lesson-pagination" aria-label="课时切换">${previous}${next}</nav>
+        <header class="lesson-header"><div class="lesson-eyebrow"><span>${String(index + 1).padStart(2, '0')} / ${String(sequence.length).padStart(2, '0')}</span>${lesson.elective === true ? '<span>选修</span>' : ''}<span>${labels[lesson.kind]}</span></div><h1>${escape(lesson.title)}</h1>${headerLinks ? `<div class="lesson-header-actions">${headerLinks}</div>` : ''}</header>
+        ${audioBlock}${media}${prose}<nav class="lesson-pagination" aria-label="课时切换">${previous}${next}</nav>
       </article>`;
       const mediaShare = 52;
       const reader = hasMedia ? `<div class="lesson-reader" data-lesson-reader style="--reader-media-size:${mediaShare}%">
@@ -179,7 +189,7 @@ export function coursePages({ layout, md, escape, play, back, arrow, shareButton
         section: 'courses',
         wide: true,
         studioCourse: course.title,
-        studioActions: shareButton(course.title, `/courses/${course.slug}/`, '分享课程'),
+        studioActions: `${courseAuthWidget}${shareButton(course.title, `/courses/${course.slug}/`, '分享课程')}`,
         body: `<div class="classroom${hasSections ? ' classroom-lesson-sections' : ''}${hasMedia ? ' classroom-with-media' : ''}">
           <aside class="lesson-sidebar"><div class="lesson-sidebar-head"><h2>${escape(course.title)}</h2>${switchTrigger}</div>${sidebar}</aside>
           ${reader}

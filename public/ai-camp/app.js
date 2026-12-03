@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_PW = 'mindchime_aicamp_pw_v1';
+  const LEGACY_STORAGE_PW = 'mindchime_aicamp_pw_v1';
   const STORAGE_MODE = 'mindchime_aicamp_mode_v1';
   const STORAGE_SPEED = 'mindchime_aicamp_speed_v1';
   const STORAGE_POS = 'mindchime_aicamp_pos_v1';
@@ -12,10 +12,9 @@
   const el = {
     gate: $('gate'),
     gateCard: document.querySelector('.gate-card'),
-    gateForm: $('gate-form'),
-    gateInput: $('gate-password'),
-    gateEye: $('gate-eye'),
-    gateSubmit: $('gate-submit'),
+    gateStatus: $('gate-status'),
+    gateActions: $('gate-actions'),
+    gateRetry: $('gate-retry'),
     gateError: $('gate-error'),
 
     app: $('app'),
@@ -116,95 +115,53 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   }[c]));
 
-  async function gunzipToJson(buf) {
-    const ds = new DecompressionStream('gzip');
-    const stream = new Blob([buf]).stream().pipeThrough(ds);
-    const text = await new Response(stream).text();
-    return JSON.parse(text);
-  }
-
-  async function deriveKey(password, salt) {
-    const km = await crypto.subtle.importKey(
-      'raw',
-      new TextEncoder().encode(password),
-      { name: 'PBKDF2' },
-      false,
-      ['deriveKey']
-    );
-    return crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt, iterations: 60000, hash: 'SHA-256' },
-      km,
-      { name: 'AES-GCM', length: 256 },
-      false,
-      ['decrypt']
-    );
-  }
-
-  function prefetchIndex() {
-    if (!indexBufPromise) {
-      indexBufPromise = fetch('./index.enc.bin?v=11').then((r) => {
-        if (!r.ok) throw new Error('无法加载课程索引');
-        return r.arrayBuffer();
-      });
+  async function fetchIndexJson() {
+    const res = await fetch('./data/index.json?v=16', { credentials: 'same-origin' });
+    if (res.status === 401) {
+      location.replace(`/login/?next=${encodeURIComponent(location.pathname + location.search)}`);
+      return null;
     }
-    return indexBufPromise;
-  }
-
-  async function decryptIndex(password) {
-    const raw = new Uint8Array(await prefetchIndex());
-    const salt = raw.slice(0, 16);
-    const iv = raw.slice(16, 28);
-    const ct = raw.slice(28);
-    const key = await deriveKey(password, salt);
-    const plainGz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
-    const data = await gunzipToJson(plainGz);
-    return { key, data };
+    if (!res.ok) throw new Error('无法加载课程索引');
+    return res.json();
   }
 
   async function fetchSessionDetail(sessionMeta) {
     if (sessionDataCache.has(sessionMeta.id)) {
       return sessionDataCache.get(sessionMeta.id);
     }
-    const res = await fetch(sessionMeta.dataUrl);
+    const res = await fetch(`./data/${encodeURIComponent(sessionMeta.id)}.json?v=16`, { credentials: 'same-origin' });
+    if (res.status === 401) {
+      location.replace(`/login/?next=${encodeURIComponent(location.pathname + location.search)}`);
+      throw new Error('登录状态已过期，请重新登录');
+    }
     if (!res.ok) throw new Error('无法加载该讲课程数据');
-    const raw = new Uint8Array(await res.arrayBuffer());
-    const iv = raw.slice(0, 12);
-    const ct = raw.slice(12);
-    const plainGz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, sessionCryptoKey, ct);
-    const detail = await gunzipToJson(plainGz);
+    const detail = await res.json();
     const full = { ...sessionMeta, ...detail };
     sessionDataCache.set(sessionMeta.id, full);
     return full;
   }
 
   function showGateError(msg) {
+    if (el.gateStatus) el.gateStatus.textContent = '暂时无法打开课程';
     el.gateError.textContent = msg;
     el.gateError.hidden = false;
-    el.gateCard.classList.remove('shake');
-    void el.gateCard.offsetWidth;
-    el.gateCard.classList.add('shake');
+    if (el.gateActions) el.gateActions.hidden = false;
   }
 
-  async function tryUnlock(password, silent = false) {
-    el.gateError.hidden = true;
-    el.gateSubmit.disabled = true;
+  async function bootWithDdbAuth() {
+    try { localStorage.removeItem(LEGACY_STORAGE_PW); } catch {}
+    if (el.gateError) el.gateError.hidden = true;
+    if (el.gateActions) el.gateActions.hidden = true;
+    if (el.gateStatus) el.gateStatus.textContent = '正在校验登录状态并加载课程内容…';
     try {
-      const { key, data } = await decryptIndex(password.trim());
-      sessionCryptoKey = key;
+      const data = await fetchIndexJson();
+      if (!data) return;
       manifest = data;
-      localStorage.setItem(STORAGE_PW, password.trim());
       el.gate.hidden = true;
       el.app.hidden = false;
       initApp();
-      return true;
     } catch (err) {
-      if (!silent) {
-        showGateError('密码不正确，请重新输入');
-        el.gateInput.select();
-      }
-      return false;
-    } finally {
-      el.gateSubmit.disabled = false;
+      showGateError(err?.message || '加载课程失败，请稍后重试');
     }
   }
 
@@ -683,29 +640,23 @@
   }
 
   // ==================== Event Listeners ====================
-  el.gateForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    tryUnlock(el.gateInput.value, false);
-  });
+  if (el.gateRetry) {
+    el.gateRetry.addEventListener('click', () => {
+      bootWithDdbAuth();
+    });
+  }
 
-  el.gateEye.addEventListener('click', () => {
-    const isPw = el.gateInput.type === 'password';
-    el.gateInput.type = isPw ? 'text' : 'password';
-    el.gateEye.setAttribute('aria-label', isPw ? '隐藏密码' : '显示密码');
-  });
-
-  el.lockBtn.addEventListener('click', () => {
+  el.lockBtn.addEventListener('click', async () => {
     el.audio.pause();
     setPlayingUI(false);
-    localStorage.removeItem(STORAGE_PW);
     sessionCryptoKey = null;
     sessionDataCache.clear();
     manifest = null;
-    el.app.hidden = true;
-    el.gate.hidden = false;
-    el.gateInput.value = '';
-    el.gateError.hidden = true;
-    el.gateInput.focus();
+    try {
+      await fetch('/auth/logout', { method: 'POST', credentials: 'same-origin' });
+    } finally {
+      location.replace(`/login/?next=${encodeURIComponent(location.pathname + location.search)}`);
+    }
   });
 
   el.sessionsBtn.addEventListener('click', (e) => {
@@ -965,17 +916,5 @@
     }
   });
 
-  // Prefetch 1KB encrypted index immediately while user types password
-  prefetchIndex().catch(() => {});
-
-  // Auto-unlock if password already cached locally
-  const savedPw = localStorage.getItem(STORAGE_PW);
-  if (savedPw) {
-    tryUnlock(savedPw, true).then((ok) => {
-      if (!ok) {
-        localStorage.removeItem(STORAGE_PW);
-        el.gate.hidden = false;
-      }
-    });
-  }
+  bootWithDdbAuth();
 })();

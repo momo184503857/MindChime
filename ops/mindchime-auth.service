@@ -1,0 +1,17 @@
+[Unit]
+Description=MindChime Course Auth Server (ddb login proxy)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/momo-journal/auth
+EnvironmentFile=/etc/mindchime-auth.env
+ExecStart=/usr/bin/node /srv/momo-journal/auth/auth-server.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

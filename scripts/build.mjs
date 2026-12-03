@@ -80,13 +80,14 @@ async function buildSite() {
   }
   await emit('index.html', homePage(entries.filter(entry => !entry.news)));
   await emitNews();
+  await emit('login/index.html', loginPage());
   for (const entry of entries) await emit(`${entry.news ? 'news' : 'posts'}/${entry.slug}/index.html`, detail(entry));
   for (const page of classroomPages) await emit(page.file, page.html);
   await emit('404.html', layout({
     title: '页面未找到',
     body: `<div class="not-found"><h1>页面未找到</h1><p>你要访问的内容可能已移动或不存在。</p><a class="text-cta" href="/">返回首页 ${arrowRight}</a></div>`,
   }));
-  console.log(`已生成 ${entries.length + 3 + classroomPages.length} 个页面 → ${path.relative(root, out)}/`);
+  console.log(`已生成 ${entries.length + 4 + classroomPages.length} 个页面 → ${path.relative(root, out)}/`);
 }
 
 function layout({
@@ -102,7 +103,7 @@ function layout({
   studioActions = '',
 }) {
   const head = `<!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · ${siteName}</title><meta name="description" content="${escape(description || title)}"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=4"><script src="/assets/site.js?v=4" defer></script>${newsFeed ? '<link rel="stylesheet" href="/assets/news-feed.css?v=8"><script src="/assets/news-feed.js?v=7" defer></script>' : ''}</head>`;
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · ${siteName}</title><meta name="description" content="${escape(description || title)}"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=5"><script src="/assets/site.js?v=5" defer></script>${newsFeed ? '<link rel="stylesheet" href="/assets/news-feed.css?v=8"><script src="/assets/news-feed.js?v=7" defer></script>' : ''}</head>`;
 
   if (wide) {
     return `${head}
@@ -203,6 +204,37 @@ function detail(entry) {
     detail: true,
     railExtra: toc,
     body: `<div class="detail-top"><a class="back-link" href="${entry.news ? '/news/' : '/'}">${back}${entry.news ? '资讯' : '文章'}</a>${shareButton(entry.title, entry.permalink, entry.news ? '分享资讯' : '分享文章')}</div><article><header class="article-header"><h1>${escape(entry.title)}</h1>${lead}<div class="article-meta"><time datetime="${entry.date}">${fullDate(entry.date)}</time>${entry.kind === 'link' ? `<span>${escape(entry.source || new URL(entry.url).hostname)}</span>` : ''}${kindLabel[entry.kind] ? `<span>${kindLabel[entry.kind]}</span>` : ''}${entry.kind === 'video' ? `<span class="video-label">${play}视频</span>` : ''}</div></header>${video}<div class="prose">${linkContent}${content}</div></article><div class="article-end"><a href="${entry.news ? '/news/' : '/'}">${back}返回${entry.news ? '资讯' : '文章'}</a>${shareButton(entry.title, entry.permalink, entry.news ? '分享资讯' : '分享文章')}</div>`,
+  });
+}
+
+function loginPage() {
+  return layout({
+    title: '课程登录',
+    section: 'courses',
+    description: '使用账号登录查看课程内容；文章与资讯无需登录即可阅读。',
+    body: `<section class="auth-shell">
+      <div class="auth-card">
+        <p class="auth-eyebrow">课程专区</p>
+        <h1>登录以查看课程</h1>
+        <p class="auth-lead">请使用 ddb 账号密码登录；站内文章与资讯保持公开，无需登录。</p>
+        <form id="ddb-login-form" class="auth-form" novalidate>
+          <div class="auth-field">
+            <label for="ddb-username">账号</label>
+            <input id="ddb-username" name="userName" type="text" autocomplete="username" placeholder="请输入 ddb 账号" required autofocus>
+          </div>
+          <div class="auth-field">
+            <label for="ddb-password">密码</label>
+            <input id="ddb-password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+          </div>
+          <p class="auth-error" data-login-error role="alert" hidden></p>
+          <button type="submit" class="auth-submit" data-login-submit>登录进入课程</button>
+        </form>
+        <div class="auth-foot">
+          <a href="/">返回文章列表</a>
+          <a href="/news/">浏览公开资讯</a>
+        </div>
+      </div>
+    </section>`,
   });
 }
 

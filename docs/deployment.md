@@ -29,6 +29,13 @@ npm run deploy -- 116.62.106.121
 
 若需回退，核对 `previous` 后，将 `current` 原子切回该目录即可；静态站无需重启 Nginx。
 
+## 课程鉴权服务（ddb 账号登录）
+
+- 文章（`/`、`/posts/`）与资讯（`/news/`）保持公开，无需登录。
+- 课程（`/courses/`、`/assets/courses/`、`/assets/course-decks/`、`/assets/course-media/`）及隐藏课程（`/ai-camp/`，仅通过直链访问）由 Nginx `auth_request` 拦截，未登录时跳转 `/login/?next=...`。
+- 鉴权后端为 `scripts/auth-server.mjs`，监听 `127.0.0.1:4180`，通过 `ops/mindchime-auth.service` 常驻运行（Ubuntu 24.04 `nodejs` v18.19.1）；配置存放于服务器 `/etc/mindchime-auth.env`（`chmod 600`，参考仓库 `.env.auth.example`，严禁提交真实值到 Git）。
+- `/ai-camp/` 已彻底放弃原访问密码，改为由 Nginx `auth_request` 校验 ddb 登录态后读取 `/srv/momo-journal/shared/ai-camp-data/`（由 `deploy.sh` 自动软链至 `$release/ai-camp/data`，不将明文课件提交到 Git）。
+
 ## 首次检查
 
 - SSH 密钥登录成功。

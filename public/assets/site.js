@@ -277,3 +277,101 @@ document.querySelectorAll('[data-share-url]').forEach(button => {
     }
   });
 });
+
+
+/* ---------- Course Auth (ddb login & course header status) ---------- */
+(() => {
+  const safeNext = raw => {
+    if (typeof raw !== 'string') return '/courses/';
+    const t = raw.trim();
+    if (!t.startsWith('/') || t.startsWith('//') || /^\/\\/.test(t)) return '/courses/';
+    if (t === '/login' || t.startsWith('/login/')) return '/courses/';
+    return t;
+  };
+
+  const loginForm = document.getElementById('ddb-login-form');
+  if (loginForm) {
+    const userInput = document.getElementById('ddb-username');
+    const passInput = document.getElementById('ddb-password');
+    const errEl = loginForm.querySelector('[data-login-error]');
+    const submitBtn = loginForm.querySelector('[data-login-submit]');
+    const nextPath = safeNext(new URLSearchParams(location.search).get('next'));
+
+    const showErr = msg => {
+      if (!errEl) return;
+      errEl.textContent = msg;
+      errEl.hidden = false;
+    };
+
+    fetch('/auth/me', { credentials: 'same-origin' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (data && data.authenticated) location.replace(nextPath);
+      })
+      .catch(() => {});
+
+    loginForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (errEl) errEl.hidden = true;
+      const userName = (userInput?.value || '').trim();
+      const password = passInput?.value || '';
+      if (!userName || !password) {
+        showErr('请输入账号和密码');
+        return;
+      }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '登录中…';
+      }
+      try {
+        const res = await fetch('/auth/login', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userName, password, next: nextPath }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.authenticated) {
+          showErr(data.error || '账号或密码不正确');
+          if (passInput) passInput.select();
+          return;
+        }
+        location.replace(safeNext(data.next || nextPath));
+      } catch {
+        showErr('网络异常，请稍后再试');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '登录进入课程';
+        }
+      }
+    });
+  }
+
+  const authBars = document.querySelectorAll('[data-course-auth]');
+  if (authBars.length > 0) {
+    fetch('/auth/me', { credentials: 'same-origin' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (!data || !data.authenticated) return;
+        const name = data.account?.name || '已登录';
+        authBars.forEach(bar => {
+          const nameEl = bar.querySelector('[data-course-auth-name]');
+          if (nameEl) nameEl.textContent = name;
+          bar.hidden = false;
+          const logoutBtn = bar.querySelector('[data-course-logout]');
+          if (logoutBtn) {
+            logoutBtn.addEventListener('click', async () => {
+              logoutBtn.disabled = true;
+              try {
+                await fetch('/auth/logout', { method: 'POST', credentials: 'same-origin' });
+              } finally {
+                location.replace(`/login/?next=${encodeURIComponent(location.pathname + location.search)}`);
+              }
+            });
+          }
+        });
+      })
+      .catch(() => {});
+  }
+})();

@@ -8,7 +8,8 @@
     "new": "node scripts/new-content.mjs",
     "build": "node scripts/build.mjs",
     "dev": "node scripts/preview.mjs",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "auth": "node scripts/auth-server.mjs"
   },
   "dependencies": {
     "markdown-it": "^14.1.0",
