@@ -1,0 +1,83 @@
+<div class="practice-lesson finish-work-intro prose">
+  <div class="practice-intro">
+    <p class="practice-label">第 2 周目标 · 发门禁配软件</p>
+    <p>让 AI 实习生走出本地文件夹，接上腾讯文档与邮箱，并学会在公司核心后台「抖动巴」里安全查数、导出和整理。</p>
+  </div>
+
+  <section id="connect-tools" aria-labelledby="connect-tools-heading">
+    <h2 id="connect-tools-heading">1. 给实习生配齐办公软件：腾讯文档 + 邮箱</h2>
+    <p>本地文件夹只是实习生的抽屉，真正高频的工作都在在线协作软件和邮箱里。给 WorkBuddy 接上对应工具后，实习生可以做到两件极省时间的事：</p>
+    <ul>
+      <li><strong>腾讯文档</strong>：直接读取部门在线表格或文档内容，按你的要求汇总分析，再把新结果写入指定标签页或新建文档，告别手动下载再上传。</li>
+      <li><strong>工作邮箱</strong>：按发件人、主题或日期读取未读邮件及附件，自动提取关键待办或报价数据，并帮你起草回复邮件放进<strong>草稿箱</strong>（不自动发送）。</li>
+    </ul>
+    <details class="practice-disclosure">
+      <summary>查看腾讯文档 / 邮箱演示指令示例</summary>
+      <pre data-copy-label="复制腾讯文档指令"><code>读取腾讯文档《部门本周进度表》中的「本周汇总」页。
+按负责人统计已完成、进行中、已延期的事项数量，把延期项单独列出来。
+在本地「产出/」生成一份《延期提醒草稿.md》，不要修改原腾讯文档。</code></pre>
+    </details>
+  </section>
+
+  <section id="doubar-flow" aria-labelledby="doubar-flow-heading">
+    <h2 id="doubar-flow-heading">2. 带实习生进「抖动巴」后台查数</h2>
+    <p>除了接工具接口，AI 实习生还能直接操作浏览器，替你在公司核心后台<strong>「抖动巴」</strong>里完成机械的筛选、翻页、查数与导出。</p>
+    <p class="finish-work-note">安全说明：本课件仅展示「抖动巴」的通用操作逻辑与核对方法，不包含任何内部网址、账号或真实业务数据；实操时请使用你本人已授权登录的浏览器会话。</p>
+    <p>填下面 3 行，生成一条专用于「腾讯文档 / 邮箱 / 抖动巴」的安全采数指令：</p>
+    <form data-intern-template="tool-task" hidden>
+      <div class="finish-work-inputs">
+        <label>本次要连接的工具或后台<input type="text" name="tool" placeholder="例如：抖动巴业务后台 / 腾讯文档 / 工作邮箱" required></label>
+        <label>查询范围（页面、日期、筛选条件）<input type="text" name="scope" placeholder="例如：抖动巴近 7 天数据页，按本部门筛选，读取全部页码" required></label>
+        <label>拿到数据后怎么整理？<input type="text" name="rule" placeholder="例如：按类目汇总后输出到本地 产出/汇总表.xlsx，并列出异常项" required></label>
+      </div>
+      <button type="submit" class="finish-work-button">生成工具采数指令</button>
+    </form>
+    <p role="status" data-template-status></p>
+    <pre data-template-output data-copy-label="复制工具采数指令" hidden><code></code></pre>
+  </section>
+
+  <section id="doubar-checks" aria-labelledby="doubar-checks-heading">
+    <h2 id="doubar-checks-heading">3. 后台操作防坑三检查</h2>
+    <p>让 AI 操作网页后台时，最容易出现「表面成功、实际漏数」的隐蔽翻车。每次让实习生从抖动巴或在线表取完数，必须要求它主动汇报这 3 件事：</p>
+    <ol class="practice-steps">
+      <li><strong>核对筛选条件</strong>：实际选中的日期区间、部门/店铺/状态筛选，是否和你说的一字不差？</li>
+      <li><strong>核对翻页完整性</strong>：列表一共几页？实习生实际读了几页？（严防只读第 1 页就以为读完了！）</li>
+      <li><strong>核对总条数</strong>：页面底部显示「共 N 条」，导出或整理后的有效行数是不是 N 条？</li>
+    </ol>
+  </section>
+
+  <section id="permission-tiers" aria-labelledby="permission-tiers-heading">
+    <h2 id="permission-tiers-heading">4. 主管必守的三道权限红线</h2>
+    <p>给实习生发门禁，绝对不能一把万能钥匙全给它。牢记<strong>绿 / 黄 / 红三道红线</strong>：</p>
+    <div class="ai-intern-grid">
+      <div class="ai-intern-tile is-green">
+        <strong>🟢 绿区：放手自动做</strong>
+        <p>只读查数、导出下载、本地生成新表、读取邮件生成草稿。</p>
+      </div>
+      <div class="ai-intern-tile is-yellow">
+        <strong>🟡 黄区：先停下来问我</strong>
+        <p>修改多人共享的腾讯文档、发送正式邮件、改动后台筛选配置。</p>
+      </div>
+      <div class="ai-intern-tile is-red">
+        <strong>🔴 红区：严禁自动做</strong>
+        <p>删除正式数据、审批付款/报销、直接上架商品或对外发布。</p>
+      </div>
+    </div>
+
+    <fieldset class="practice-checklist finish-work-choice" data-permission-quiz hidden>
+      <legend>随堂自测：下列哪种动作可以放手让实习生自动跑？</legend>
+      <label><input type="radio" name="perm-q" value="green"><span>从抖动巴导出近 7 天数据，在本地生成新汇总表，并在邮箱里存一封待发送草稿</span></label>
+      <label><input type="radio" name="perm-q" value="yellow"><span>整理完数据后，直接覆盖部门共享腾讯文档并群发给全体同事</span></label>
+      <label><input type="radio" name="perm-q" value="red"><span>发现某条异常记录后，直接在抖动巴后台把该条数据删掉</span></label>
+      <p role="status" data-quiz-feedback></p>
+    </fieldset>
+
+    <fieldset class="practice-checklist">
+      <legend>本周课后打卡清单（挑 1 个常用工具跑通即可）</legend>
+      <label><input type="checkbox"><span>在「腾讯文档 / 邮箱 / 抖动巴」里挑 1 个你最常用的工具完成连接或授权。</span></label>
+      <label><input type="checkbox"><span>跑通一次「只读采集 → 本地整理 → 输出草稿」，并检查页数与总条数。</span></label>
+      <label><input type="checkbox"><span>记下这周实习生「不按你心意发挥、需要你反复提醒」的 2–3 条规矩，下周我们把它做成 SOP 和 Skill！</span></label>
+    </fieldset>
+  </section>
+</div>
+<script type="module" src="/assets/ai-intern-practice.js"></script>

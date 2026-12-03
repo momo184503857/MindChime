@@ -1,0 +1,44 @@
+<div class="practice-lesson finish-work-intro prose">
+  <div class="practice-intro">
+    <p class="practice-label">选修 3 · 发个链接就能看</p>
+    <p>学完选修 2 做出好看的汇报网页或部门小工具后，教你零代码把它发布成可分享的网址，并守住公司数据安全底线。</p>
+  </div>
+
+  <section id="e3-deploy-paths" aria-labelledby="e3-deploy-paths-heading">
+    <h2 id="e3-deploy-paths-heading">1. 从本地 HTML 到可分享链接的 3 条路</h2>
+    <p>把你电脑上的 <code>index.html</code> 变成手机一点就开的网址，不需要懂服务器，按使用场景三选一：</p>
+    <div class="ai-intern-grid">
+      <div class="ai-intern-tile is-green">
+        <strong>方案 A：公司内部站点 / 内网目录（推荐）</strong>
+        <p>最适合包含内部经营数据、部门排班、复盘看板的页面，仅公司内部人员可见，安全合规。</p>
+      </div>
+      <div class="ai-intern-tile is-yellow">
+        <strong>方案 B：静态托管平台一键拖拽</strong>
+        <p>如 EdgeOne Pages / Cloudflare Pages / Netlify Drop 等，把文件夹拖进去 10 秒出链接，适合公开展示页或纯前端小工具。</p>
+      </div>
+      <div class="ai-intern-tile">
+        <strong>方案 C：直接发单文件 HTML</strong>
+        <p>如果只是临时给 2–3 位同事看，直接把单文件 <code>index.html</code> 发微信/飞书，对方点开也能看。</p>
+      </div>
+    </div>
+    <details class="practice-disclosure">
+      <summary>让 AI 实习生帮你打包前自检</summary>
+      <pre data-copy-label="复制部署前自检指令"><code>我要把这个网页发布上线，请帮我检查当前目录：
+1. 确认入口文件名是 index.html，且所有样式、脚本和图片都是相对路径或已内联，不依赖我电脑本地绝对路径。
+2. 帮我全文扫描一遍，列出里面有没有包含手机号、邮箱、内部账号、密码或未脱敏的敏感金额。</code></pre>
+    </details>
+  </section>
+
+  <section id="e3-security" aria-labelledby="e3-security-heading">
+    <h2 id="e3-security-heading">2. 发链接前的安全与脱敏清单</h2>
+    <p>把网页发成公网链接，就像把文件贴在公司大门口的公告栏上——<strong>公网链接永远默认任何人都能看到</strong>。</p>
+    <fieldset class="practice-checklist">
+      <legend>发布前逐条核对</legend>
+      <label><input type="checkbox"><span>公网部署的页面中，已彻底移除客户隐私、底价成本、内部账号与后台网址。</span></label>
+      <label><input type="checkbox"><span>涉及公司内部真实经营数据的看板，只走公司内网或加访问密码保护。</span></label>
+      <label><input type="checkbox"><span>用自己的手机点开最终链接实测一遍，确认图表、筛选按钮和文字都正常显示。</span></label>
+      <label><input type="checkbox"><span>临时汇报页用完后记得下线或归档，不留长期暴露的历史链接。</span></label>
+    </fieldset>
+  </section>
+</div>
+<script type="module" src="/assets/ai-intern-practice.js"></script>

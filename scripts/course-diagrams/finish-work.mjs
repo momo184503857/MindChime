@@ -1,6 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { finishWorkLessonDiagrams } from './finish-work-lessons.mjs';
+import { aiInternDiagrams } from './ai-intern.mjs';
 
 const clickExample = { views: 1000, clicks: 40 };
 const styleBDaily = [
@@ -179,6 +180,7 @@ function PracticeCardDiagram() {
 
 const diagrams = {
   ...finishWorkLessonDiagrams,
+  ...aiInternDiagrams,
   'finish-work/ask': {
     Component: ClickRateDiagram, title: '从展示到点击',
     description: '用点击次数除以展示次数，算出商品点击率。',

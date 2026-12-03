@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>定时执行进阶：无人值守、防重跑与多渠道提醒 · PPT 演示稿</title>
+  <link rel="stylesheet" href="./deck.css">
+</head>
+<body>
+  <main class="deck">
+    <section class="slide is-cover">
+    <div class="slide-main"><div class="slide-head-row"><div class="slide-eyebrow">ELECTIVE 04 · 稳定自动化</div></div>
+<h1>定时执行进阶</h1>
+<p class="slide-lead">日期解耦、补跑防重与运行日志归档</p></div>
+    <footer class="slide-foot"><span>养一个 AI 实习生 · 选修 4</span><span>01 / 03</span></footer>
+  </section>
+<section class="slide">
+    <div class="slide-main"><div class="slide-head-row"><div class="slide-eyebrow">第一原则</div></div>
+<h2>运行日期 ≠ 数据日期</h2>
+<div class="slide-quote">别写死「今天往前推 7 天」。把触发时间和统计区间拆开，周三补跑周一的任务也能算出分毫不差的结果。</div></div>
+    <footer class="slide-foot"><span>养一个 AI 实习生 · 选修 4</span><span>02 / 03</span></footer>
+  </section>
+<section class="slide">
+    <div class="slide-main"><div class="slide-head-row"><div class="slide-eyebrow">三条铁律</div></div>
+<h2>让无人值守不翻车</h2>
+<ul class="slide-list"><li>按「任务名 / 数据周期」归档，绝不覆盖上周成果</li><li>幂等防重：同一周期已有正式结果时，重跑不重复往群里刷屏发通知</li><li>每次运行追加一行「运行记录.md」，换人也能秒看懂状态</li></ul></div>
+    <footer class="slide-foot"><span>养一个 AI 实习生 · 选修 4</span><span>03 / 03</span></footer>
+  </section>
+  </main>
+  <div class="deck-hud" aria-label="演示控制">
+    <a href="/courses/ai-intern/elective-schedule-pro/">返回课件</a>
+    <button type="button" data-deck-prev>上一页</button>
+    <button type="button" data-deck-counter disabled>01 / 03</button>
+    <button type="button" data-deck-next>下一页</button>
+    <button type="button" data-deck-fs>全屏 (F)</button>
+  </div>
+  <div class="deck-progress" data-deck-progress></div>
+  <script type="module" src="./deck.js"></script>
+</body>
+</html>

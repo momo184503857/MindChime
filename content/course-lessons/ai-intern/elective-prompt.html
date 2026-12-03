@@ -1,0 +1,46 @@
+<div class="practice-lesson finish-work-intro prose">
+  <div class="practice-intro">
+    <p class="practice-label">选修 1 · 第 1 周后即可随时翻阅的随身手册</p>
+    <p>总觉得 AI 听不懂人话、结果老返工？用好「任务四问」「先让它反问」和「具体提意见」三招，把派活返工率降到最低。</p>
+  </div>
+
+  <section id="e1-four-questions" aria-labelledby="e1-four-questions-heading">
+    <h2 id="e1-four-questions-heading">1. 派活不返工：任务四问模板</h2>
+    <p>别只丢一句「帮我整理一下这个」。把下面 4 个问题填进去，不管发给谁、发给哪个 AI，第一版质量立刻拉开差距：</p>
+    <form data-intern-template="prompt-four" hidden>
+      <div class="finish-work-inputs">
+        <label>1. 要做什么？（目标 + 给谁看）<input type="text" name="goal" placeholder="例如：把会议录音整理成能直接发部门群的行动安排" required></label>
+        <label>2. 资料在哪里？<input type="text" name="material" placeholder="例如：当前工作区里的 会议记录.txt" required></label>
+        <label>3. 哪些地方不能搞错？（红线）<input type="text" name="limit" placeholder="例如：不要编造负责人和截止时间，没拍板的标「待确认」" required></label>
+        <label>4. 要拿到什么成品？<input type="text" name="output" placeholder="例如：200 字以内，按「今天要做 / 继续推进 / 待确认」三段排" required></label>
+      </div>
+      <button type="submit" class="finish-work-button">生成高情商派活指令</button>
+    </form>
+    <p role="status" data-template-status></p>
+    <pre data-template-output data-copy-label="复制派活指令" hidden><code></code></pre>
+  </section>
+
+  <section id="e1-ask-first" aria-labelledby="e1-ask-first-heading">
+    <h2 id="e1-ask-first-heading">2. 自己也没想清楚？先让实习生反问 3 个问题</h2>
+    <p>很多时候我们自己脑子里也只有个模糊念头。这时候最忌讳说「你看着办」，正确做法是把下面这句话直接甩给实习生：</p>
+    <pre data-copy-label="复制反问指令"><code>我现在还没完全想清楚具体格式，先不要直接出完整成品。
+请先问我 3 个最影响结果的关键问题；如果我一时答不上来，请给我 2–3 个选项或简短例子帮我选。我们对齐后再动手做。</code></pre>
+  </section>
+
+  <section id="e1-feedback" aria-labelledby="e1-feedback-heading">
+    <h2 id="e1-feedback-heading">3. 给初稿提修改意见：拒绝「再改好一点」</h2>
+    <p>对真人实习生说「这版不太行，改好一点」，他只会越改越懵；对 AI 实习生一样。改稿统一用<strong>三句法</strong>：</p>
+    <ol class="practice-steps">
+      <li><strong>哪里不对</strong>：点出具体段落或毛病（例如「开头背景太长，手机一屏看不完重点」）。</li>
+      <li><strong>希望改成怎样</strong>：给量化标准（例如「压到 200 字以内，把今天要做的事放第一行」）。</li>
+      <li><strong>如何自检</strong>：要求它改完后自己核一遍（例如「逐条核对原记录，不能漏掉任何负责人和截止时间」）。</li>
+    </ol>
+    <fieldset class="practice-checklist">
+      <legend>发指令前 10 秒自查</legend>
+      <label><input type="checkbox"><span>说清了给谁看、用来做什么，而不是只说「帮我整理」。</span></label>
+      <label><input type="checkbox"><span>明确写了「拿不准的标待确认，禁止编造」。</span></label>
+      <label><input type="checkbox"><span>改稿时指出了具体哪里不对、要改成什么样。</span></label>
+    </fieldset>
+  </section>
+</div>
+<script type="module" src="/assets/ai-intern-practice.js"></script>

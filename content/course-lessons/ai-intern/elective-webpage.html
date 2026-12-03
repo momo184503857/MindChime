@@ -1,0 +1,45 @@
+<div class="practice-lesson finish-work-intro prose">
+  <div class="practice-intro">
+    <p class="practice-label">选修 2 · 告别丑表格与死 PPT</p>
+    <p>把周报、月度复盘、数据看板或部门小工具，让 AI 实习生直接做成精致的单页交互 HTML 网页，双击就能看，手机电脑都清晰。</p>
+  </div>
+
+  <section id="e2-why-html" aria-labelledby="e2-why-html-heading">
+    <h2 id="e2-why-html-heading">1. 为什么用单页交互网页替代死 PPT？</h2>
+    <p>过去做周会汇报或月度复盘，一半时间全花在调 PPT 字号和截图贴表格上，发到群里大家在手机上还要放大缩看。让 AI 实习生直接根据真实数据生成单个 <code>index.html</code> 文件，有三个立竿见影的好处：</p>
+    <ul>
+      <li><strong>5 分钟出稿</strong>：直接吃进你的 Excel / Markdown 数据，自动生成卡片、图表和表格。</li>
+      <li><strong>可交互筛选</strong>：领导想看某个小组、某个类目或只看异常项，点一下按钮立刻筛出来。</li>
+      <li><strong>零依赖打开</strong>：单个 HTML 文件发给任何人，浏览器双击就能看，不需要装任何软件。</li>
+    </ul>
+  </section>
+
+  <section id="e2-templates" aria-labelledby="e2-templates-heading">
+    <h2 id="e2-templates-heading">2. 主管最高频的 3 类办公网页（万能生成模板）</h2>
+    <p>把你的原始数据放进工作区，填下面 3 行，生成一条专属指令发给 WorkBuddy：</p>
+    <form data-intern-template="webpage-brief" hidden>
+      <div class="finish-work-inputs">
+        <label>网页主题<input type="text" name="title" placeholder="例如：11 月部门经营复盘看板 / 双 12 活动进度总览" required></label>
+        <label>给谁看？<input type="text" name="audience" placeholder="例如：公司管理层与各小组长（手机和投影都要看清）" required></label>
+        <label>需要包含哪些核心模块？<input type="text" name="sections" placeholder="例如：顶部 4 个核心指标卡 + 部门对比柱状图 + 可搜索明细表 + 风险红黄绿灯" required></label>
+      </div>
+      <button type="submit" class="finish-work-button">生成网页制作指令</button>
+    </form>
+    <p role="status" data-template-status></p>
+    <pre data-template-output data-copy-label="复制网页制作指令" hidden><code></code></pre>
+  </section>
+
+  <section id="e2-polish" aria-labelledby="e2-polish-heading">
+    <h2 id="e2-polish-heading">3. 两轮微调，把网页从「能看」改到「惊艳」</h2>
+    <p>第一版网页出来后，别从头重写，用下面两句「视觉微调口令」直接升级质感：</p>
+    <details class="practice-disclosure">
+      <summary>复制两轮视觉升级口令</summary>
+      <pre data-copy-label="复制视觉微调口令"><code>请基于当前 index.html 做视觉优化，不要改动任何真实数据：
+1. 整体改为极简清爽白底商务风，只保留 1 个主强调色（深蓝或橙红），去掉多余阴影和渐变。
+2. 最关键的 3 个核心数字放大加粗，放到首屏最显眼的位置。
+3. 检查手机窄屏下的排版，确保表格可以左右滑动、文字不会挤在一起。</code></pre>
+    </details>
+    <p class="finish-work-note">做好本地 <code>index.html</code> 后，想把它变成一个发进工作群直接点开的网址？继续看 <a href="../elective-deploy/">选修 3《零代码网站部署指南》</a>。</p>
+  </section>
+</div>
+<script type="module" src="/assets/ai-intern-practice.js"></script>

@@ -1,0 +1,84 @@
+<div class="practice-lesson finish-work-intro prose">
+  <div class="practice-intro">
+    <p class="practice-label">第 4 周目标 · 转正值班</p>
+    <p>把前 3 周的能力串成端到端闭环，学会设定时值班与异常兜底红线，再把你养熟的 AI 实习生打包复制给整个团队。</p>
+  </div>
+
+  <section id="end-to-end" aria-labelledby="end-to-end-heading">
+    <h2 id="end-to-end-heading">1. 把前 3 周串成一条端到端闭环</h2>
+    <p>走到第 4 周，你的 AI 实习生已经齐活了：<strong>第 2 周负责去抖动巴/腾讯文档/邮箱拿料，第 3 周负责按岗位 SOP 和 Skill 干活，第 1 周负责按格式交付并接受你验收</strong>。</p>
+    <p>在让它自动定时跑之前，先用下面这张「例行值班卡」把触发时间、统计区间、归档路径和复核人定清楚：</p>
+    <form data-intern-template="autopilot-plan" hidden>
+      <div class="finish-work-inputs">
+        <label>每周例行任务名称<input type="text" name="task" placeholder="例如：每周一部门经营数据汇总" required></label>
+        <label>值班时间<input type="text" name="schedule" placeholder="例如：每周一 09:00（北京时间）" required></label>
+        <label>统计数据区间<input type="text" name="range" placeholder="例如：上周一至上周日" required></label>
+        <label>数据来源<input type="text" name="source" placeholder="例如：抖动巴业务后台 + 腾讯文档周度表" required></label>
+        <label>调用的 SOP 与 Skill<input type="text" name="skill" placeholder="例如：SOP/数据口径.md + weekly-dept-report" required></label>
+        <label>复核交接人<input type="text" name="owner" placeholder="例如：王主管" required></label>
+      </div>
+      <button type="submit" class="finish-work-button">生成例行值班卡</button>
+    </form>
+    <p role="status" data-template-status></p>
+    <pre data-template-output data-copy-label="复制例行值班卡" hidden><code></code></pre>
+  </section>
+
+  <section id="schedule-guard" aria-labelledby="schedule-guard-heading">
+    <h2 id="schedule-guard-heading">2. 定时值班与 4 类异常红线演练</h2>
+    <p>定时任务最怕的不是报错，而是<strong>「悄悄算错了还提示成功」</strong>。在下面的模拟器里，逐一试试 5 种真实场景，看实习生分别应该怎么处理：</p>
+    <div data-intern-simulator hidden>
+      <label class="lesson-practice-field">选择值班场景
+        <select data-sim-scenario>
+          <option value="normal">正常运行：来源齐全、0 异常</option>
+          <option value="login">异常 1：抖动巴登录失效</option>
+          <option value="missingPage">异常 2：抖动巴漏读了第 2 页</option>
+          <option value="partialField">异常 3：仅 2 条记录缺非核心字段</option>
+          <option value="uiChanged">异常 4：后台页面改版或规则变了</option>
+        </select>
+      </label>
+      <div class="finish-work-actions">
+        <button type="button" class="finish-work-button" data-sim-run>模拟运行</button>
+        <button type="button" class="finish-work-button" data-sim-reset>清空记录</button>
+      </div>
+      <p role="status" data-sim-status></p>
+      <ol class="practice-steps" data-sim-log></ol>
+    </div>
+    <p class="finish-work-note">想把定时任务的「日期解耦、补跑防重、日志归档」做深，可以继续看 <a href="../elective-schedule-pro/">选修 4《定时执行进阶》</a>。</p>
+  </section>
+
+  <section id="team-copy" aria-labelledby="team-copy-heading">
+    <h2 id="team-copy-heading">3. 主管复制法：一人养熟，全组复用</h2>
+    <p>作为主管或小组长，养出自己的 AI 实习生只是第一步，真正拉开效率差距的是<strong>把养熟的实习生复制给全组</strong>：</p>
+    <ol class="practice-steps">
+      <li><strong>打包纯文本资产</strong>：把脱敏后的 <code>入职档案.md</code>、<code>SOP/</code> 文件夹、<code>SKILL.md</code> 和验收清单打成一个压缩包。</li>
+      <li><strong>组员 10 分钟入职</strong>：组员解压到自己电脑，用 WorkBuddy 打开，只需要改「自己的姓名/小组/负责范围」3 个参数就能直接开工。</li>
+      <li><strong>持续迭代更新</strong>：业务规矩变了，主管改一版 SOP 发群里覆盖，全组的 AI 实习生同步升级。</li>
+    </ol>
+  </section>
+
+  <section id="multi-intern" aria-labelledby="multi-intern-heading">
+    <h2 id="multi-intern-heading">4. 进阶视野（彩蛋）：多实习生分工接力</h2>
+    <p>当你习惯了带 1 个实习生，遇到特别复杂的周度大活，不需要让一个实习生什么都干——像真实团队一样<strong>拆成 3 个角色接力</strong>，准确率会高得多：</p>
+    <div class="ai-intern-grid">
+      <div class="ai-intern-tile">
+        <strong>① 采集实习生</strong>
+        <p>只负责去抖动巴、腾讯文档、邮箱把原始数据完整拿回来，核对页数与条数。</p>
+      </div>
+      <div class="ai-intern-tile">
+        <strong>② 整理实习生</strong>
+        <p>只负责按岗位 SOP 与 Skill 清洗分析，生成周报或汇报草稿。</p>
+      </div>
+      <div class="ai-intern-tile">
+        <strong>③ 质检实习生</strong>
+        <p>独立对照原件与红线清单专门挑错，避免「自己干活自己查」的盲区。</p>
+      </div>
+    </div>
+    <fieldset class="practice-checklist">
+      <legend>结课毕业打卡清单</legend>
+      <label><input type="checkbox"><span>为本部门挑出 1 项每周例行工作，填完上面的《例行值班卡》。</span></label>
+      <label><input type="checkbox"><span>手动跑通 2 次端到端闭环（确认异常能停、能补跑），再考虑开启定时值班。</span></label>
+      <label><input type="checkbox"><span>把你的 <code>SOP/</code> 与 <code>SKILL.md</code> 分享给组里至少 1 位同事试用。</span></label>
+    </fieldset>
+  </section>
+</div>
+<script type="module" src="/assets/ai-intern-practice.js"></script>

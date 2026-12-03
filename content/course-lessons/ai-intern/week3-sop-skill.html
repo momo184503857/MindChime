@@ -1,0 +1,69 @@
+<div class="practice-lesson finish-work-intro prose">
+  <div class="practice-intro">
+    <p class="practice-label">第 3 周目标 · 带教立规矩</p>
+    <p>解决「每次干活都要重新说规矩、AI 老乱发挥」的痛点：把你的岗位经验写成「岗位 SOP」，再把跑顺的多步流程固化成可复用的 Skill。</p>
+  </div>
+
+  <section id="sop-folder" aria-labelledby="sop-folder-heading">
+    <h2 id="sop-folder-heading">1. 别叫知识库，就建「岗位 SOP 文件夹」</h2>
+    <p>很多同事说「AI 不懂我们公司规矩」。其实换真人实习生也一样——你只口头说过一次，下周他照样忘。解决办法不是每次写超长提示词，而是在工位里建一个 <code>SOP/</code> 文件夹，把规矩落成文字。</p>
+    <p>一份好用的岗位 SOP 不需要长篇大论，写清 4 件事就够了：<strong>适用范围、核心规则（带编号）、禁止事项（红线）、历史旧规矩标明「已归档」</strong>。填下面几行，生成你的第一份 SOP 卡：</p>
+    <form data-intern-template="sop-card" hidden>
+      <div class="finish-work-inputs">
+        <label>SOP 主题<input type="text" name="topic" placeholder="例如：日常标题审核规范 / 周报汇总口径 / 售后分级处理" required></label>
+        <label>适用范围<input type="text" name="scope" placeholder="例如：本部门日常工作（不含 618 / 双 11 大促特例）" required></label>
+        <label>维护人 / 更新日期<input type="text" name="owner" placeholder="例如：张主管 · 2026-12" required></label>
+        <label>核心规则 1<input type="text" name="rule1" placeholder="例如：所有数据必须标注统计起止日期和来源表" required></label>
+        <label>核心规则 2<input type="text" name="rule2" placeholder="例如：未确认的参数或卖点禁止写入对外文案" required></label>
+        <label>禁止事项（红线）<input type="text" name="redline" placeholder="例如：禁止套用已过期的活动话术，禁止编造缺失数字" required></label>
+      </div>
+      <button type="submit" class="finish-work-button">生成岗位 SOP 模板</button>
+    </form>
+    <p role="status" data-template-status></p>
+    <pre data-template-output data-copy-label="复制岗位 SOP" hidden><code></code></pre>
+  </section>
+
+  <section id="sop-audit" aria-labelledby="sop-audit-heading">
+    <h2 id="sop-audit-heading">2. 按 SOP 做判断：每条结论必带出处</h2>
+    <p>把 SOP 放进工位后，让实习生按 SOP 审文案、审表格或做分类时，一定要加上这句硬要求：<strong>「每条判断写明依据 SOP 哪一条；遇到新旧规则冲突或资料没写的，列为待主管确认。」</strong></p>
+    <details class="practice-disclosure">
+      <summary>复制「按 SOP 审核 + 溯源回查」指令</summary>
+      <pre data-copy-label="复制 SOP 审核指令"><code>请先阅读「SOP/」文件夹里适用本次任务的最新规则（忽略标为已归档的历史活动文档）。
+对照这些规则检查「输入/」里的待审材料：
+1. 每条修改建议或判断，必须在括号里注明依据的 SOP 文件名和条款号。
+2. 凡是事实材料里没写、或规则之间有冲突的地方，一律归入「待主管确认」，不要自行猜。</code></pre>
+    </details>
+  </section>
+
+  <section id="build-skill" aria-labelledby="build-skill-heading">
+    <h2 id="build-skill-heading">3. 把做熟的多步动作存成 Skill</h2>
+    <p><strong>SOP 管「判断标准」，Skill 管「干活步骤」</strong>。比如第 2 周你已经跑通了「去抖动巴查数 → 读腾讯文档 → 按 SOP 汇总」，下周还要做一模一样的事，就把它写成一份 <code>SKILL.md</code>。</p>
+    <div class="ai-intern-callout">
+      <p><strong>什么活值得做成 Skill？</strong> 同时满足 4 条：经常重复做 + 你已经亲手跑通过 1 次 + 步骤和口径相对稳定 + 结果能清楚验收。</p>
+    </div>
+    <form data-intern-template="skill-card" hidden>
+      <div class="finish-work-inputs">
+        <label>Skill 英文短名（小写字母和连字符）<input type="text" name="slug" placeholder="例如：weekly-dept-report" required></label>
+        <label>Skill 中文名称<input type="text" name="title" placeholder="例如：部门周度数据采集与汇总" required></label>
+        <label>一句话用途说明<input type="text" name="desc" placeholder="例如：每周从抖动巴和腾讯文档汇总本部门数据并输出复核表" required></label>
+        <label>每次会变的参数<input type="text" name="params" placeholder="例如：统计起止日期、负责小组名单" required></label>
+        <label>固定执行步骤（用箭头串联）<input type="text" name="steps" placeholder="例如：读取抖动巴数据并核页数 → 按 SOP 去重汇总 → 输出新表并标出异常项" required></label>
+      </div>
+      <button type="submit" class="finish-work-button">生成 SKILL.md 模板</button>
+    </form>
+    <p role="status" data-template-status></p>
+    <pre data-template-output data-copy-label="复制 SKILL.md" hidden><code></code></pre>
+  </section>
+
+  <section id="rerun-skill" aria-labelledby="rerun-skill-heading">
+    <h2 id="rerun-skill-heading">4. 换材料复跑与本周作业</h2>
+    <p>Skill 写完不算完，<strong>换一份新数据或换一个日期再跑一遍</strong>，才算真正定型。复跑时重点看：是不是只改参数就能跑通？有没有漏掉某个隐藏步骤？</p>
+    <fieldset class="practice-checklist">
+      <legend>本周课后打卡清单</legend>
+      <label><input type="checkbox"><span>在工位 <code>SOP/</code> 目录里写好 1 份本岗位最常用的 1 页纸 SOP（含规则、适用范围、红线）。</span></label>
+      <label><input type="checkbox"><span>用 SOP 跑一次真实审核/整理任务，核对每条结论是否都带上了条款出处。</span></label>
+      <label><input type="checkbox"><span>把前两周跑顺的任务固化成 1 份 <code>SKILL.md</code>，并换一组新数据复跑验证通过。</span></label>
+    </fieldset>
+  </section>
+</div>
+<script type="module" src="/assets/ai-intern-practice.js"></script>

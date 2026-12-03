@@ -1,0 +1,33 @@
+<div class="practice-lesson finish-work-intro prose">
+  <div class="practice-intro">
+    <p class="practice-label">选修 4 · 定时执行进阶</p>
+    <p>把每周手动触发的 Skill 升级为稳健的无人值守定时任务：讲透日期解耦、补跑幂等防重复、运行日志归档与多人交接规范。</p>
+  </div>
+
+  <section id="e4-decouple-dates" aria-labelledby="e4-decouple-dates-heading">
+    <h2 id="e4-decouple-dates-heading">1. 定时任务第一原则：运行日期 ≠ 数据日期</h2>
+    <p>新手做定时任务最容易写死「取今天往前推 7 天」。一旦周一停电或登录过期，你周三再补跑，算出来的日期区间就全错位了！</p>
+    <div class="ai-intern-callout">
+      <p><strong>正确写法</strong>：把「运行日期」和「数据区间」彻底拆开。例如每周一 09:00 运行时，明确传入参数 <code>数据区间 = 上周一至上周日</code>。周三补跑时，手动传同一个 <code>数据区间</code>，算出来的数字和周一分毫不差。</p>
+    </div>
+  </section>
+
+  <section id="e4-idempotent" aria-labelledby="e4-idempotent-heading">
+    <h2 id="e4-idempotent-heading">2. 补跑防重与日志归档规范</h2>
+    <p>稳健的定时值班必须满足三条「防翻车铁律」：</p>
+    <ol class="practice-steps">
+      <li><strong>目录按数据周期归档</strong>：例如 <code>产出/周度汇总/2026-11-23/汇总表.xlsx</code>，永远不会覆盖上周成果。</li>
+      <li><strong>幂等防重复通知</strong>：开始跑之前先检查「该周期是否已有正式结果」；如果已经有了，除非主管明确要求重算，否则直接提示已存在，不重复往群里刷屏发通知。</li>
+      <li><strong>留一份可读的运行日志</strong>：每次运行（无论成功还是失败）都在 <code>运行记录.md</code> 里追加一行：运行时间、数据周期、状态（成功 / 熔断 / 待补齐草稿）、结果路径、异常原因、复核人。</li>
+    </ol>
+    <details class="practice-disclosure">
+      <summary>复制定时值班日志与防重规则（可直接加进 SKILL.md）</summary>
+      <pre data-copy-label="复制防重与日志规则"><code>## 定时值班与补跑规则
+1. 每次运行必须明确记录「运行时间」和「统计数据周期」，两者分开保存。
+2. 写入前检查目标目录「产出/{任务名}/{数据周期}/」是否已存在正式结果：若已存在且未收到「强制重跑」指令，则直接跳过并提示，不重复发送通知。
+3. 整平台登录失效、漏页或页面改版时，立即熔断停止并记录故障位置，不生成残缺正式文件。
+4. 每次运行结束，在「产出/运行记录.md」追加一行：时间 | 数据周期 | 状态 | 异常项 | 输出路径 | 复核人。</code></pre>
+    </details>
+  </section>
+</div>
+<script type="module" src="/assets/ai-intern-practice.js"></script>

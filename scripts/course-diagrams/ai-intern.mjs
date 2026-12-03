@@ -1,0 +1,274 @@
+import { createElement } from 'react';
+import { week1Slides } from '../ai-intern-week1-slides.mjs';
+
+function InternDiagram({ cards, flow }) {
+  return createElement('div', { className: flow ? 'diagram-stack' : 'diagram-metrics' }, cards.map(([title, detail], index) => {
+    const last = index === cards.length - 1;
+    return createElement('div', { key: title },
+      createElement('div', { className: last ? 'diagram-card diagram-emphasis' : 'diagram-card' },
+        createElement('h4', null, title),
+        createElement('span', { className: 'diagram-label' }, detail),
+      ),
+      flow && !last ? createElement('span', { className: 'diagram-arrow', 'aria-hidden': true }, '↓') : null,
+    );
+  }));
+}
+
+function SlideSyncDiagram({ slides, totalSlides }) {
+  return createElement('div', { className: 'ppt-sync-stack', 'data-ppt-sync-group': 'true' }, slides.map((slide) => {
+    const idx = slide._index;
+    const cls = [
+      'ppt-sync-slide',
+      slide.kind === 'cover' ? 'is-cover' : '',
+      slide.kind === 'demo' ? 'is-demo' : '',
+    ].filter(Boolean).join(' ');
+    const children = [];
+    if (slide.eyebrow || slide.time) {
+      children.push(createElement('div', { key: 'head', className: 'ppt-sync-head' },
+        createElement('span', { className: 'ppt-sync-eyebrow' }, slide.eyebrow || ''),
+        slide.time ? createElement('span', { className: 'ppt-sync-time' }, `⏱ ${slide.time}`) : null,
+      ));
+    }
+    const bodyChildren = [];
+    bodyChildren.push(createElement('h4', { key: 'title', className: 'ppt-sync-title' }, slide.title));
+    if (slide.lead) {
+      bodyChildren.push(createElement('p', { key: 'lead', className: 'ppt-sync-lead' }, slide.lead));
+    }
+    if (slide.quote) {
+      bodyChildren.push(createElement('blockquote', { key: 'quote', className: 'ppt-sync-quote' }, slide.quote));
+    }
+    if (slide.list) {
+      bodyChildren.push(createElement('ul', { key: 'list', className: 'ppt-sync-list' },
+        slide.list.map((item, i) => createElement('li', { key: i }, item)),
+      ));
+    }
+    if (slide.cards) {
+      bodyChildren.push(createElement('div', { key: 'cards', className: 'ppt-sync-cards' },
+        slide.cards.map((c, i) => createElement('div', { key: i, className: `ppt-sync-card ${c.tone || ''}` },
+          createElement('strong', null, c.title),
+          createElement('p', null, c.body),
+        )),
+      ));
+    }
+    if (slide.steps) {
+      bodyChildren.push(createElement('div', { key: 'steps', className: 'ppt-sync-steps' },
+        slide.steps.map((st, i) => createElement('div', { key: i, className: 'ppt-sync-step' },
+          createElement('span', { className: 'ppt-sync-step-num' }, st.num),
+          createElement('strong', null, st.title),
+          createElement('p', null, st.body),
+        )),
+      ));
+    }
+    if (slide.compare) {
+      bodyChildren.push(createElement('div', { key: 'compare', className: 'ppt-sync-compare' },
+        createElement('div', { className: 'ppt-sync-compare-box is-bad' },
+          createElement('strong', null, slide.compare.bad.title),
+          slide.compare.bad.lines.map((l, i) => createElement('p', { key: i }, l)),
+        ),
+        createElement('div', { className: 'ppt-sync-compare-box is-good' },
+          createElement('strong', null, slide.compare.good.title),
+          slide.compare.good.lines.map((l, i) => createElement('p', { key: i }, l)),
+        ),
+      ));
+    }
+    if (slide.table) {
+      bodyChildren.push(createElement('div', { key: 'table', className: 'ppt-sync-table-wrap' },
+        createElement('table', { className: 'ppt-sync-table' },
+          createElement('thead', null,
+            createElement('tr', null, slide.table.headers.map((h, i) => createElement('th', { key: i }, h))),
+          ),
+          createElement('tbody', null,
+            slide.table.rows.map((r, ri) => createElement('tr', { key: ri },
+              r.map((c, ci) => createElement('td', { key: ci }, c)),
+            )),
+          ),
+        ),
+      ));
+    }
+    if (slide.code) {
+      bodyChildren.push(createElement('pre', { key: 'code', className: 'ppt-sync-code' }, createElement('code', null, slide.code)));
+    }
+    if (slide.note) {
+      bodyChildren.push(createElement('div', { key: 'note', className: 'ppt-sync-note' }, slide.note));
+    }
+    children.push(createElement('div', { key: 'body', className: 'ppt-sync-body' }, bodyChildren));
+    children.push(createElement('div', { key: 'foot', className: 'ppt-sync-foot' },
+      createElement('span', null, `P${String(idx + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`),
+      createElement('span', { className: 'ppt-sync-expand-hint' }, '点击全屏放大 ⤢'),
+    ));
+    return createElement('div', { key: idx, className: 'ppt-sync-frame' },
+      createElement('article', {
+        className: cls,
+        'data-ppt-slide': String(idx),
+        role: 'button',
+        tabIndex: 0,
+        'aria-label': `第 ${idx + 1} 页 PPT：${slide.title}，点击全屏放大`,
+      }, children),
+    );
+  }));
+}
+
+const indexedWeek1Slides = week1Slides.map((s, i) => ({ ...s, _index: i }));
+
+const week1SectionMeta = [
+  ['overview', '开场与 4 周全景（PPT P01–P03）'],
+  ['mindset', '先吃一颗定心丸（PPT P04–P06）'],
+  ['inventory', '红黄绿三区挑活法（PPT P07–P09）'],
+  ['workstation', '给实习生建工位（PPT P10–P12）'],
+  ['first-task', '派第一件真活与现场演示（PPT P13–P17）'],
+  ['verify', '3 步验收法、避坑与答疑（PPT P18–P21）'],
+];
+
+const week1SyncedDiagrams = Object.fromEntries(
+  week1SectionMeta.map(([sectionId, title]) => {
+    const slides = indexedWeek1Slides.filter(s => s.section === sectionId);
+    return [
+      `ai-intern/${sectionId}`,
+      {
+        Component: SlideSyncDiagram,
+        title,
+        description: slides.map(s => s.title).join('；'),
+        props: { slides, totalSlides: indexedWeek1Slides.length },
+      },
+    ];
+  }),
+);
+
+const entries = {
+
+  // Week 2: 发门禁配软件
+  'connect-tools': ['给实习生配齐两件日常办公软件', false, [
+    ['腾讯文档', '直接读取在线表格/文档，整理后写入新页或草稿区'],
+    ['工作邮箱', '按主题/时间读取邮件附件，自动汇总并生成回复草稿'],
+  ]],
+  'doubar-flow': ['带实习生进「抖动巴」查数的 4 步', true, [
+    ['先报范围', '指定抖动巴目标页面、查询日期、筛选条件与下载目录'],
+    ['自动执行', '打开页面 → 设置筛选 → 翻页采集或导出文件'],
+    ['整理交付', '按约定字段清洗、汇总，写入本地新表或腾讯文档'],
+    ['留痕汇报', '报出查询条件、读到的页数、总条数和异常项'],
+  ]],
+  'doubar-checks': ['后台操作防坑三检查', false, [
+    ['查条件', '日期区间、店铺/部门筛选有没有选错'],
+    ['查翻页', '共几页、实际读了几页，防止只读第 1 页'],
+    ['查总数', '页面显示总条数与导出/整理行数是否一致'],
+  ]],
+  'permission-tiers': ['主管必守的三道权限红线', true, [
+    ['🟢 放手自动做', '只读查询、导出下载、本地生成新表、写回复草稿'],
+    ['🟡 先停下来问我', '修改共享腾讯文档、发送正式邮件、调整后台设置'],
+    ['🔴 严禁自动做', '删除正式数据、审批付款、直接上架或对外发布'],
+  ]],
+
+  // Week 3: 带教立规矩（SOP + Skill）
+  'sop-folder': ['别叫知识库，就建「岗位 SOP 文件夹」', true, [
+    ['为什么老返工？', '每次口头说规矩，下回开新对话实习生全忘了'],
+    ['把经验存成 SOP 文件', '按「规则 + 出处 + 适用范围 + 反例」写进岗位 SOP 文件夹'],
+    ['新旧冲突先标明', '历史活动规则标「已归档/仅限某活动」，避免误用'],
+  ]],
+  'sop-audit': ['按 SOP 干活：每条判断都要能回查出处', false, [
+    ['没有 SOP', 'AI 按网上通用说法自由发挥，经常踩公司红线'],
+    ['挂上岗位 SOP', '每条结论写清「依据 SOP 第几条」，拿不准的列为待确认'],
+  ]],
+  'build-skill': ['把做熟的多步动作存成 Skill', true, [
+    ['触发条件', '什么时候用这个 Skill（例如每周一整理部门周报）'],
+    ['可变参数', '每次会变的项：日期区间、负责小组、目标文件'],
+    ['固定步骤', '查抖动巴/腾讯文档 → 按 SOP 清洗判断 → 生成交付物'],
+    ['验收与停止条件', '缺页或登录失效立刻停，报清阶段数量和输出位置'],
+  ]],
+  'rerun-skill': ['换材料复跑：检验 Skill 真本事', false, [
+    ['第一次跑通', '用本周数据走通流程，修正踩过的坑'],
+    ['换参复跑', '只换日期或换另一个小组的数据，看结果是否同样稳定'],
+  ]],
+
+  // Week 4: 转正值班
+  'end-to-end': ['把前 3 周串成一条端到端闭环', true, [
+    ['采集层（第 2 周）', '从抖动巴 / 邮箱 / 腾讯文档拿到最新原始数据'],
+    ['大脑层（第 3 周）', '调用岗位 SOP 与 Skill 完成清洗、判断与校验'],
+    ['交付层（第 1 周）', '生成结构化文件或草稿，并输出交接摘要给主管'],
+  ]],
+  'schedule-guard': ['转正值班：4 类异常的红线处理', false, [
+    ['必须停下来报警', '抖动巴登录失效 / 漏读整页 / 后台页面或业务规则改版'],
+    ['可出待补齐草稿', '仅少数条目缺非核心字段，标注「待补齐」供主管复核'],
+  ]],
+  'team-copy': ['主管复制法：一人养熟，全组复用', true, [
+    ['打包标准工位', '把脱敏后的 SOP 文件夹 + SKILL.md + 验收清单打包'],
+    ['组员 10 分钟入职', '组员解压到自己电脑，用 WorkBuddy 打开并替换个人参数'],
+    ['统一验收口径', '全组产出格式一致，主管抽查效率直接翻倍'],
+  ]],
+  'multi-intern': ['进阶视野：多实习生分工接力', true, [
+    ['采集实习生', '专职去抖动巴、邮箱和腾讯文档拿原始数据并核总数'],
+    ['整理实习生', '专职按岗位 SOP 与 Skill 清洗分析、产出初稿'],
+    ['质检实习生', '独立对照原件与红线清单挑错，不自己查自己'],
+  ]],
+
+  // Electives
+  'e1-four-questions': ['派活不返工：任务四问', true, [
+    ['1. 要做什么', '一句话说清目标和阅读对象'],
+    ['2. 资料在哪', '指明具体文件、表格或聊天记录'],
+    ['3. 不能错哪', '口径、格式、禁止编造、待确认项如何处理'],
+    ['4. 交付什么', '字数、列结构、保存位置'],
+  ]],
+  'e1-ask-first': ['需求没想清楚？先让实习生反问 3 个问题', false, [
+    ['直接说「你看着办」', 'AI 猜错方向，产出大段废话，来回返工 5 轮'],
+    ['先让它问 3 个问题', '30 秒对齐对象、用途和格式，第一版就接近成品'],
+  ]],
+  'e1-feedback': ['给初稿提修改意见的三句法', true, [
+    ['哪里不对', '明确指出具体段落或问题（别只说「改好一点」）'],
+    ['希望改成怎样', '给出目标字数、结构或语气'],
+    ['如何自检', '要求改完后对照原件核对关键负责人与时间'],
+  ]],
+  'e2-why-html': ['为什么用单页交互网页替代死 PPT？', false, [
+    ['传统表格 / PPT', '手机看不清、数据不能筛选、排版耗掉 2 小时'],
+    ['AI 生成单页 HTML', '5 分钟成型，自带图表与筛选，手机电脑直接打开'],
+  ]],
+  'e2-templates': ['主管最高频的 3 类办公网页', false, [
+    ['数据复盘看板', '核心指标卡 + 趋势图 + 可筛选明细表'],
+    ['周会汇报单页', '结论置顶 + 风险红黄绿灯 + 下周行动清单'],
+    ['部门小工具', '排班计算器、报价核对器、SOP 速查页'],
+  ]],
+  'e2-polish': ['两轮微调把网页改精致', true, [
+    ['第 1 轮 · 搭骨架', '给真实数据 + 目标读者，先出完整信息结构'],
+    ['第 2 轮 · 调视觉', '指定风格（如清爽白底商务风）、突出重点数字、适配手机'],
+  ]],
+  'e3-deploy-paths': ['从本地 HTML 到发进群里的网址', true, [
+    ['准备单文件', '确认本地 index.html 双击打开正常、无缺失图片'],
+    ['零代码托管', '上传到静态托管平台或公司内部站点目录'],
+    ['生成链接分享', '手机实测打开速度与排版，再发进工作群'],
+  ]],
+  'e3-security': ['发链接前的 3 条安全底线', false, [
+    ['公开链接', '严禁包含客户隐私、账号密码、未脱敏财务与底价数据'],
+    ['内部敏感看板', '走公司内网部署或加访问密码，用完及时下线'],
+  ]],
+  'e4-decouple-dates': ['定时任务进阶：运行日期 ≠ 数据日期', false, [
+    ['运行日期', '任务实际触发的那天（如周一 09:00）'],
+    ['数据日期', '要统计的业务区间（如上周一至周日），补跑时保持不变'],
+  ]],
+  'e4-idempotent': ['补跑防重与日志归档闭环', true, [
+    ['按周期归档', '输出路径固定含「数据周期 + 负责人」，避免互相覆盖'],
+    ['幂等防重复', '同一周期已有正式结果时，重跑只提示已存在，不重复发通知'],
+    ['交接日志', '每次记录时间、状态、异常项和版本号，换人也能接手'],
+  ]],
+  'e5-portable-assets': ['纯文本资产搬家法：工具会变，资产永远是你的', true, [
+    ['1. 工位目录结构', '输入 / SOP / Skills / 产出 四个纯本地文件夹'],
+    ['2. SOP 文档', '全部用纯文本 Markdown 写，不锁在任何平台数据库里'],
+    ['3. SKILL.md', '通用指令与步骤说明，任何支持文件的 Agent 都能直接读'],
+  ]],
+  'e5-engines': ['同一套实习生资产，5 分钟切到其他引擎', false, [
+    ['WorkBuddy → Claude / Cursor', '直接打开同一个本地文件夹，把入职档案与 SKILL.md 设为项目规则'],
+    ['WorkBuddy → OpenClaw / Kimi', '导入同套 SOP 与 Skill 提示词，重新绑定对应工具权限即可开工'],
+  ]],
+};
+
+export const aiInternDiagrams = {
+  ...week1SyncedDiagrams,
+  ...Object.fromEntries(
+    Object.entries(entries).map(([name, [title, flow, cards]]) => [
+      `ai-intern/${name}`,
+      {
+        Component: InternDiagram,
+        title,
+        description: cards.map(([heading, detail]) => `${heading}：${detail}`).join(' '),
+        props: { cards, flow },
+      },
+    ]),
+  ),
+};

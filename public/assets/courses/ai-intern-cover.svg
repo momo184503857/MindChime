@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" fill="none">
+  <rect width="720" height="300" fill="#111113"/>
+  <line x1="48" y1="74" x2="672" y2="74" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <line x1="48" y1="226" x2="672" y2="226" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <line x1="204" y1="74" x2="204" y2="226" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <line x1="360" y1="74" x2="360" y2="226" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <line x1="516" y1="74" x2="516" y2="226" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <circle cx="54" cy="46" r="3.5" fill="#E5482E"/>
+  <text x="68" y="50" fill="#A1A1AA" font-family="'SF Mono',ui-monospace,monospace" font-size="11" letter-spacing="1.8">COURSE 02 — AI INTERN PLAYBOOK</text>
+  <text x="672" y="50" text-anchor="end" fill="#71717A" font-family="'SF Mono',ui-monospace,monospace" font-size="11">WEEK 01 → 04 + 5 ELECTIVES</text>
+
+  <g transform="translate(64, 112)">
+    <text x="0" y="0" fill="#E5482E" font-family="'SF Mono',ui-monospace,monospace" font-size="11">WEEK 01</text>
+    <text x="0" y="34" fill="#FAFAFA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="19" font-weight="600">招人建工位</text>
+    <text x="0" y="62" fill="#A1A1AA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5">盘点挑活 · 派第一单</text>
+  </g>
+
+  <g transform="translate(220, 112)">
+    <text x="0" y="0" fill="#71717A" font-family="'SF Mono',ui-monospace,monospace" font-size="11">WEEK 02</text>
+    <text x="0" y="34" fill="#FAFAFA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="19" font-weight="600">发门禁配软件</text>
+    <text x="0" y="62" fill="#A1A1AA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5">腾讯文档 · 邮箱 · 抖动巴</text>
+  </g>
+
+  <g transform="translate(376, 112)">
+    <text x="0" y="0" fill="#71717A" font-family="'SF Mono',ui-monospace,monospace" font-size="11">WEEK 03</text>
+    <text x="0" y="34" fill="#FAFAFA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="19" font-weight="600">立 SOP 存 Skill</text>
+    <text x="0" y="62" fill="#A1A1AA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5">经验固化 · 稳定复跑</text>
+  </g>
+
+  <g transform="translate(532, 112)">
+    <text x="0" y="0" fill="#71717A" font-family="'SF Mono',ui-monospace,monospace" font-size="11">WEEK 04</text>
+    <text x="0" y="34" fill="#FAFAFA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="19" font-weight="600">转正值班</text>
+    <text x="0" y="62" fill="#A1A1AA" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5">定时闭环 · 复制给全组</text>
+  </g>
+
+  <text x="48" y="262" fill="#E4E4E7" font-family="-apple-system,'PingFang SC',sans-serif" font-size="13.5" font-weight="500">养一个 AI 实习生 · 全员主管通用实战课</text>
+  <text x="672" y="262" text-anchor="end" fill="#71717A" font-family="'SF Mono',ui-monospace,monospace" font-size="11" letter-spacing="1.2">MINDCHIME</text>
+</svg>

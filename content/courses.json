@@ -536,5 +536,259 @@
         "elective": true
       }
     ]
+  },
+  {
+    "slug": "ai-intern",
+    "title": "养一个 AI 实习生",
+    "summary": "面向全公司所有岗位：4 周把日常重复工作交给 AI 实习生，从建工位、连软件、立 SOP/Skill 到转正值班与经验共享。",
+    "cover": "/assets/courses/ai-intern-cover.svg",
+    "draft": false,
+    "lessons": [
+      {
+        "slug": "week1-onboard",
+        "title": "第 1 周 · 招人入职：给 AI 实习生建工位，派第一件真活",
+        "kind": "html",
+        "htmlFile": "ai-intern/week1-onboard.html",
+        "ppt": "/assets/course-decks/ai-intern/week1-onboard.html",
+        "audio": "",
+        "sections": [
+          {
+            "id": "overview",
+            "title": "看结果：AI 实习生能做到什么？",
+            "media": [{ "file": "ai-intern/overview-diagram.html", "diagram": "ai-intern/overview" }]
+          },
+          {
+            "id": "mindset",
+            "title": "想明白：为什么要养一个 AI 实习生？",
+            "media": [{ "file": "ai-intern/mindset-diagram.html", "diagram": "ai-intern/mindset" }]
+          },
+          {
+            "id": "workstation",
+            "title": "搭工位：懂函数，建 1+4 目录与 AGENTS.md",
+            "media": [{ "file": "ai-intern/workstation-diagram.html", "diagram": "ai-intern/workstation" }]
+          },
+          {
+            "id": "inventory",
+            "title": "挑对活：哪些活适合交给它？",
+            "media": [{ "file": "ai-intern/inventory-diagram.html", "diagram": "ai-intern/inventory" }]
+          },
+          {
+            "id": "first-task",
+            "title": "派好活：用「选款」讲透精准四要素提示词",
+            "media": [{ "file": "ai-intern/first-task-diagram.html", "diagram": "ai-intern/first-task" }]
+          },
+          {
+            "id": "verify",
+            "title": "快进化：用 PDCA 让 AI 极速成长",
+            "media": [{ "file": "ai-intern/verify-diagram.html", "diagram": "ai-intern/verify" }]
+          }
+        ]
+      },
+      {
+        "slug": "week2-tools-doubar",
+        "title": "第 2 周 · 发门禁配软件：连腾讯文档与邮箱，安全操作「抖动巴」",
+        "kind": "html",
+        "htmlFile": "ai-intern/week2-tools-doubar.html",
+        "ppt": "/assets/course-decks/ai-intern/week2-tools-doubar.html",
+        "audio": "",
+        "sections": [
+          {
+            "id": "connect-tools",
+            "title": "配齐腾讯文档与邮箱",
+            "media": [{ "file": "ai-intern/connect-tools-diagram.html", "diagram": "ai-intern/connect-tools" }]
+          },
+          {
+            "id": "doubar-flow",
+            "title": "带实习生进「抖动巴」",
+            "media": [{ "file": "ai-intern/doubar-flow-diagram.html", "diagram": "ai-intern/doubar-flow" }]
+          },
+          {
+            "id": "doubar-checks",
+            "title": "后台防坑三检查",
+            "media": [{ "file": "ai-intern/doubar-checks-diagram.html", "diagram": "ai-intern/doubar-checks" }]
+          },
+          {
+            "id": "permission-tiers",
+            "title": "三道权限红线",
+            "media": [{ "file": "ai-intern/permission-tiers-diagram.html", "diagram": "ai-intern/permission-tiers" }]
+          }
+        ]
+      },
+      {
+        "slug": "week3-sop-skill",
+        "title": "第 3 周 · 带教立规矩：把经验写成 SOP，沉淀成 Skill",
+        "kind": "html",
+        "htmlFile": "ai-intern/week3-sop-skill.html",
+        "ppt": "/assets/course-decks/ai-intern/week3-sop-skill.html",
+        "audio": "",
+        "sections": [
+          {
+            "id": "sop-folder",
+            "title": "建岗位 SOP 文件夹",
+            "media": [{ "file": "ai-intern/sop-folder-diagram.html", "diagram": "ai-intern/sop-folder" }]
+          },
+          {
+            "id": "sop-audit",
+            "title": "按 SOP 判断并回查出处",
+            "media": [{ "file": "ai-intern/sop-audit-diagram.html", "diagram": "ai-intern/sop-audit" }]
+          },
+          {
+            "id": "build-skill",
+            "title": "把动作存成 Skill",
+            "media": [{ "file": "ai-intern/build-skill-diagram.html", "diagram": "ai-intern/build-skill" }]
+          },
+          {
+            "id": "rerun-skill",
+            "title": "换材料复跑验证",
+            "media": [{ "file": "ai-intern/rerun-skill-diagram.html", "diagram": "ai-intern/rerun-skill" }]
+          }
+        ]
+      },
+      {
+        "slug": "week4-autopilot",
+        "title": "第 4 周 · 转正值班：串成闭环、定时跑，再复制给团队",
+        "kind": "html",
+        "htmlFile": "ai-intern/week4-autopilot.html",
+        "ppt": "/assets/course-decks/ai-intern/week4-autopilot.html",
+        "audio": "",
+        "sections": [
+          {
+            "id": "end-to-end",
+            "title": "串成端到端闭环",
+            "media": [{ "file": "ai-intern/end-to-end-diagram.html", "diagram": "ai-intern/end-to-end" }]
+          },
+          {
+            "id": "schedule-guard",
+            "title": "定时值班与异常红线",
+            "media": [{ "file": "ai-intern/schedule-guard-diagram.html", "diagram": "ai-intern/schedule-guard" }]
+          },
+          {
+            "id": "team-copy",
+            "title": "主管打包复制给全组",
+            "media": [{ "file": "ai-intern/team-copy-diagram.html", "diagram": "ai-intern/team-copy" }]
+          },
+          {
+            "id": "multi-intern",
+            "title": "彩蛋：多实习生分工接力",
+            "media": [{ "file": "ai-intern/multi-intern-diagram.html", "diagram": "ai-intern/multi-intern" }]
+          }
+        ]
+      },
+      {
+        "slug": "elective-prompt",
+        "title": "怎么把话说到位：提示词优化与高情商派活",
+        "kind": "html",
+        "htmlFile": "ai-intern/elective-prompt.html",
+        "ppt": "/assets/course-decks/ai-intern/elective-prompt.html",
+        "audio": "",
+        "elective": true,
+        "sections": [
+          {
+            "id": "e1-four-questions",
+            "title": "任务四问模板",
+            "media": [{ "file": "ai-intern/e1-four-questions-diagram.html", "diagram": "ai-intern/e1-four-questions" }]
+          },
+          {
+            "id": "e1-ask-first",
+            "title": "先让实习生反问 3 个问题",
+            "media": [{ "file": "ai-intern/e1-ask-first-diagram.html", "diagram": "ai-intern/e1-ask-first" }]
+          },
+          {
+            "id": "e1-feedback",
+            "title": "给初稿提具体修改意见",
+            "media": [{ "file": "ai-intern/e1-feedback-diagram.html", "diagram": "ai-intern/e1-feedback" }]
+          }
+        ]
+      },
+      {
+        "slug": "elective-webpage",
+        "title": "告别丑表格与死 PPT：让实习生做出好看的交互网页",
+        "kind": "html",
+        "htmlFile": "ai-intern/elective-webpage.html",
+        "ppt": "/assets/course-decks/ai-intern/elective-webpage.html",
+        "audio": "",
+        "elective": true,
+        "sections": [
+          {
+            "id": "e2-why-html",
+            "title": "为什么用交互网页替代死 PPT",
+            "media": [{ "file": "ai-intern/e2-why-html-diagram.html", "diagram": "ai-intern/e2-why-html" }]
+          },
+          {
+            "id": "e2-templates",
+            "title": "3 类高频办公网页模板",
+            "media": [{ "file": "ai-intern/e2-templates-diagram.html", "diagram": "ai-intern/e2-templates" }]
+          },
+          {
+            "id": "e2-polish",
+            "title": "两轮微调把网页改精致",
+            "media": [{ "file": "ai-intern/e2-polish-diagram.html", "diagram": "ai-intern/e2-polish" }]
+          }
+        ]
+      },
+      {
+        "slug": "elective-deploy",
+        "title": "发个链接就能看：零代码网站部署指南",
+        "kind": "html",
+        "htmlFile": "ai-intern/elective-deploy.html",
+        "ppt": "/assets/course-decks/ai-intern/elective-deploy.html",
+        "audio": "",
+        "elective": true,
+        "sections": [
+          {
+            "id": "e3-deploy-paths",
+            "title": "从本地 HTML 到可分享链接",
+            "media": [{ "file": "ai-intern/e3-deploy-paths-diagram.html", "diagram": "ai-intern/e3-deploy-paths" }]
+          },
+          {
+            "id": "e3-security",
+            "title": "发链接前的安全与脱敏清单",
+            "media": [{ "file": "ai-intern/e3-security-diagram.html", "diagram": "ai-intern/e3-security" }]
+          }
+        ]
+      },
+      {
+        "slug": "elective-schedule-pro",
+        "title": "定时执行进阶：无人值守、防重跑与多渠道提醒",
+        "kind": "html",
+        "htmlFile": "ai-intern/elective-schedule-pro.html",
+        "ppt": "/assets/course-decks/ai-intern/elective-schedule-pro.html",
+        "audio": "",
+        "elective": true,
+        "sections": [
+          {
+            "id": "e4-decouple-dates",
+            "title": "运行日期 ≠ 数据日期",
+            "media": [{ "file": "ai-intern/e4-decouple-dates-diagram.html", "diagram": "ai-intern/e4-decouple-dates" }]
+          },
+          {
+            "id": "e4-idempotent",
+            "title": "补跑防重与日志归档",
+            "media": [{ "file": "ai-intern/e4-idempotent-diagram.html", "diagram": "ai-intern/e4-idempotent" }]
+          }
+        ]
+      },
+      {
+        "slug": "elective-migrate",
+        "title": "实习生搬家指南：从 WorkBuddy 迁移到其他执行引擎",
+        "kind": "html",
+        "htmlFile": "ai-intern/elective-migrate.html",
+        "ppt": "/assets/course-decks/ai-intern/elective-migrate.html",
+        "audio": "",
+        "elective": true,
+        "sections": [
+          {
+            "id": "e5-portable-assets",
+            "title": "纯文本资产搬家法",
+            "media": [{ "file": "ai-intern/e5-portable-assets-diagram.html", "diagram": "ai-intern/e5-portable-assets" }]
+          },
+          {
+            "id": "e5-engines",
+            "title": "迁移到主流桌面 / 通用 Agent",
+            "media": [{ "file": "ai-intern/e5-engines-diagram.html", "diagram": "ai-intern/e5-engines" }]
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -1,0 +1,52 @@
+<div class="practice-lesson finish-work-intro prose">
+  <div class="practice-intro">
+    <p class="practice-label">选修 5 · 实习生搬家指南</p>
+    <p>AI 工具更新换代极快，今天用 WorkBuddy，明天可能想试试 Claude、OpenClaw、Cursor 或 Kimi。学会「纯文本资产搬家法」，5 分钟把养熟的实习生完整带走，绝不被单一工具绑死。</p>
+  </div>
+
+  <section id="e5-portable-assets" aria-labelledby="e5-portable-assets-heading">
+    <h2 id="e5-portable-assets-heading">1. 纯文本资产搬家法：工具会变，资产永远是你的</h2>
+    <p>为什么很多人在某个平台里折腾了半个月，换个软件一切都要重来？因为他们把规矩和流程全写在了平台的私有表单里。只要你按我们主课的方式，把所有核心资产存成<strong>本地纯文本文件夹</strong>，换任何引擎都只要 5 分钟：</p>
+    <pre data-copy-label="复制标准工位目录结构"><code>我的AI实习生/
+├── 入职档案.md        ← 角色设定、工作习惯、输出偏好（对应项目规则 / System Prompt）
+├── SOP/              ← 部门规矩、审核标准、范例（纯 Markdown，所有引擎都能直接读）
+├── skills/           ← 标准动作包（每个子目录一份 SKILL.md，通用开放格式）
+├── 输入/             ← 待处理的原始文件（只读不改）
+└── 产出/             ← 按日期归档的新成品与运行日志</code></pre>
+  </section>
+
+  <section id="e5-engines" aria-labelledby="e5-engines-heading">
+    <h2 id="e5-engines-heading">2. 从 WorkBuddy 迁移到其他桌面 / 通用 Agent 对照表</h2>
+    <p>下面对照最常见的几类执行引擎，教你如何把上面这个文件夹直接「拎包入住」：</p>
+    <table class="finish-work-table">
+      <caption>主流桌面 / 通用 Agent 迁移对照</caption>
+      <thead>
+        <tr><th scope="col">目标执行引擎</th><th scope="col">入职档案放哪</th><th scope="col">SOP 与 Skill 怎么接</th><th scope="col">迁移注意事项</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Claude (Cowork / Code)</th><td>复制到 <code>CLAUDE.md</code></td><td>直接打开同一文件夹，<code>skills/*/SKILL.md</code> 原生兼容</td><td>重新确认外部工具（MCP）与浏览器授权</td></tr>
+        <tr><th scope="row">OpenClaw</th><td>写入 Agent 人设 / 记忆文件</td><td>挂载同一工作区，直接导入 <code>SOP/</code> 与 <code>SKILL.md</code></td><td>重新绑定通道提醒（飞书/邮件等）与定时规则</td></tr>
+        <tr><th scope="row">Cursor / Antigravity</th><td>写入项目规则（Rules）</td><td>直接打开同一文件夹，原样读取 <code>SOP/</code> 与 <code>SKILL.md</code></td><td>适合同时做网页汇报、脚本自动化与数据处理</td></tr>
+        <tr><th scope="row">Kimi / 通用对话 AI</th><td>粘贴到自定义指令 / 助手设定</td><td>上传 <code>SOP/</code> 文档，把 <code>SKILL.md</code> 步骤发给它</td><td>对话型工具无本地读写时，需手动上传与下载文件</td></tr>
+      </tbody>
+    </table>
+
+    <details class="practice-disclosure">
+      <summary>复制「新引擎一键交接提示词」</summary>
+      <pre data-copy-label="复制新引擎交接指令"><code>我刚刚把我的 AI 实习生工位迁移到你这里。
+请先阅读当前目录下的「入职档案.md」，再浏览「SOP/」和「skills/」目录里有哪些文件。
+读完后请用 5 行以内向我报到：
+1. 你理解的我的岗位和输出习惯；
+2. 你看到了哪几份 SOP 和 Skill；
+3. 你当前还缺少哪些外部工具权限（如腾讯文档、邮箱或浏览器）。</code></pre>
+    </details>
+
+    <fieldset class="practice-checklist">
+      <legend>搬家完成后 3 步验收</legend>
+      <label><input type="checkbox"><span>新引擎能准确说出「入职档案」里的红线和输出习惯。</span></label>
+      <label><input type="checkbox"><span>用同一份旧测试数据复跑 1 次核心 Skill，结果与 WorkBuddy 保持一致。</span></label>
+      <label><input type="checkbox"><span>确认新引擎的权限红线（只读/草稿/禁止自动删除与发布）已生效。</span></label>
+    </fieldset>
+  </section>
+</div>
+<script type="module" src="/assets/ai-intern-practice.js"></script>

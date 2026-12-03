@@ -2217,14 +2217,27 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
   font-size: 2.05cqi;
   line-height: 1.45;
 }
+.ppt-sync-slide.is-cover .ppt-sync-body {
+  align-items: center;
+  text-align: center;
+}
+.ppt-sync-slide.is-cover .ppt-sync-quote {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+  border-left-color: #ff7a63;
+  text-align: left;
+  max-width: 86%;
+}
 .ppt-sync-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 1.4cqi;
 }
 .ppt-sync-steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 1.2cqi;
 }
 .ppt-sync-compare {
