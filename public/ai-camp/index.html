@@ -8,30 +8,21 @@
   <title>光羽的平行世界 2026 年 11 月</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./app.css?v=14">
-  <script src="./app.js?v=14" defer></script>
+  <script src="./app.js?v=16" defer></script>
 </head>
 <body>
-  <!-- Password Gate -->
-  <div id="gate" class="gate" role="dialog" aria-labelledby="gate-title">
+  <!-- Auth Loading / Error Overlay (verified via ddb login) -->
+  <div id="gate" class="gate" role="status" aria-labelledby="gate-title">
     <div class="gate-bg" aria-hidden="true"></div>
     <div class="gate-card">
-      <div class="gate-badge">私密课程空间</div>
+      <div class="gate-badge">内部课程空间</div>
       <h1 id="gate-title" class="gate-title">光羽的平行世界<br><span>2026 年 11 月</span></h1>
-      <p class="gate-desc">企业 AI 化改革与电商实战营 · 音画文同步学习页</p>
-      <form id="gate-form" class="gate-form" autocomplete="off">
-        <div class="gate-input-wrap">
-          <input id="gate-password" type="password" inputmode="text" placeholder="请输入访问密码" autocomplete="current-password" required autofocus>
-          <button type="button" id="gate-eye" class="gate-eye" aria-label="显示密码">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
-        <button type="submit" id="gate-submit" class="gate-submit">
-          <span>解锁进入课程</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </button>
-        <p id="gate-error" class="gate-error" role="alert" hidden></p>
-      </form>
-      <p class="gate-foot">内容采用端到端加密，仅限授权学员访问</p>
+      <p id="gate-status" class="gate-desc">正在校验登录状态并加载课程内容…</p>
+      <p id="gate-error" class="gate-error" role="alert" hidden></p>
+      <div id="gate-actions" class="gate-form" hidden>
+        <button type="button" id="gate-retry" class="gate-submit"><span>重新加载</span></button>
+        <a href="/login/?next=%2Fai-camp%2F" class="gate-foot" style="display:block;text-align:center;text-decoration:none;">重新登录 ddb 账号</a>
+      </div>
     </div>
   </div>
 
@@ -49,7 +40,7 @@
       </div>
       <div class="topbar-right">
         <span id="pilot-badge" class="pilot-badge" hidden></span>
-        <button type="button" id="lock-btn" class="icon-btn" title="锁定退出" aria-label="锁定退出">
+        <button type="button" id="lock-btn" class="icon-btn" title="退出登录" aria-label="退出登录">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         </button>
       </div>
