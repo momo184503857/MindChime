@@ -596,31 +596,50 @@
       },
       {
         "slug": "week2-tools-doubar",
-        "title": "第 2 周 · 发门禁配软件：连腾讯文档与邮箱，安全操作「抖动巴」",
+        "title": "第 2 周 · 把数据喂给它：本地文件、浏览器控制与 MCP/CLI",
         "kind": "html",
         "htmlFile": "ai-intern/week2-tools-doubar.html",
         "ppt": "/assets/course-decks/ai-intern/week2-tools-doubar.html",
         "audio": "",
+        "qa": [
+          {
+            "question": "给本地表格的时候，为什么不能直接复制内容粘贴进 Qoder，一定要给文件路径？",
+            "answer": "直接复制大表格或截长图，很容易超出聊天框长度被截断，或者列与列对齐错乱，算出来的销量趋势会有偏差。给文件路径（或者直接把文件拖进输入框）相当于告诉 Qoder 文件的门牌号，它自己上门读完整原表，一行不漏。"
+          },
+          {
+            "question": "重启电脑后 kimi-webbridge 连不上了，Qoder 自己开了别的浏览器怎么办？",
+            "answer": "把浏览器操作硬规矩写死进第 1 课建好的 AGENTS.md 里：要求所有浏览器控制必须使用 kimi-webbridge，未安装或未启动就先安装启动，并且固定只用同一个已登录的浏览器，写一次以后就不会再跑偏。"
+          },
+          {
+            "question": "我是零基础岗位，CLI 命令行一定要这周就学会吗？",
+            "answer": "完全不用。这周先把「本地文件路径」用顺，再完成 15 分钟小作业（在 Qoder 里连上腾讯文档 MCP 查一次公司菜单）就已经过关；CLI 先知道有这条路，以后需要批量拉抖音等平台数据时再让 Qoder 帮你敲命令即可。"
+          }
+        ],
         "sections": [
           {
-            "id": "connect-tools",
-            "title": "配齐腾讯文档与邮箱",
-            "media": [{ "file": "ai-intern/connect-tools-diagram.html", "diagram": "ai-intern/connect-tools" }]
+            "id": "intro",
+            "title": "开场与 3 条给数据路线",
+            "media": [{ "file": "ai-intern/intro-diagram.html", "diagram": "ai-intern/intro" }]
           },
           {
-            "id": "doubar-flow",
-            "title": "带实习生进「抖动巴」",
-            "media": [{ "file": "ai-intern/doubar-flow-diagram.html", "diagram": "ai-intern/doubar-flow" }]
+            "id": "local-file",
+            "title": "路线一：本地文件（抖动巴下表给路径）",
+            "media": [{ "file": "ai-intern/local-file-diagram.html", "diagram": "ai-intern/local-file" }]
           },
           {
-            "id": "doubar-checks",
-            "title": "后台防坑三检查",
-            "media": [{ "file": "ai-intern/doubar-checks-diagram.html", "diagram": "ai-intern/doubar-checks" }]
+            "id": "browser-control",
+            "title": "路线二：浏览器控制（kimi-webbridge 与防坑）",
+            "media": [{ "file": "ai-intern/browser-control-diagram.html", "diagram": "ai-intern/browser-control" }]
           },
           {
-            "id": "permission-tiers",
-            "title": "三道权限红线",
-            "media": [{ "file": "ai-intern/permission-tiers-diagram.html", "diagram": "ai-intern/permission-tiers" }]
+            "id": "mcp-cli",
+            "title": "路线三：MCP 与 CLI（腾讯文档查菜单 + 抖音）",
+            "media": [{ "file": "ai-intern/mcp-cli-diagram.html", "diagram": "ai-intern/mcp-cli" }]
+          },
+          {
+            "id": "wrap-up",
+            "title": "选型速查、三条铁律与 15 分钟小作业",
+            "media": [{ "file": "ai-intern/wrap-up-diagram.html", "diagram": "ai-intern/wrap-up" }]
           }
         ]
       },

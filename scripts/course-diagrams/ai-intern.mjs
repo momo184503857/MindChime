@@ -1,5 +1,6 @@
 import { createElement } from 'react';
 import { week1Slides } from '../ai-intern-week1-slides.mjs';
+import { week2Slides } from '../ai-intern-week2-slides.mjs';
 
 function InternDiagram({ cards, flow }) {
   return createElement('div', { className: flow ? 'diagram-stack' : 'diagram-metrics' }, cards.map(([title, detail], index) => {
@@ -134,30 +135,32 @@ const week1SyncedDiagrams = Object.fromEntries(
   }),
 );
 
+const indexedWeek2Slides = week2Slides.map((s, i) => ({ ...s, _index: i }));
+
+const week2SectionMeta = [
+  ['intro', '开场与 3 条路线图（PPT P01–P04）'],
+  ['local-file', '路线一：本地文件给路径（PPT P05–P09）'],
+  ['browser-control', '路线二：kimi-webbridge 与防坑（PPT P10–P16）'],
+  ['mcp-cli', '路线三：腾讯文档 MCP 与抖音 CLI（PPT P17–P23）'],
+  ['wrap-up', '选型速查、铁律与查公司菜单作业（PPT P24–P28）'],
+];
+
+const week2SyncedDiagrams = Object.fromEntries(
+  week2SectionMeta.map(([sectionId, title]) => {
+    const slides = indexedWeek2Slides.filter(s => s.section === sectionId);
+    return [
+      `ai-intern/${sectionId}`,
+      {
+        Component: SlideSyncDiagram,
+        title,
+        description: slides.map(s => s.title).join('；'),
+        props: { slides, totalSlides: indexedWeek2Slides.length },
+      },
+    ];
+  }),
+);
+
 const entries = {
-
-  // Week 2: 发门禁配软件
-  'connect-tools': ['给实习生配齐两件日常办公软件', false, [
-    ['腾讯文档', '直接读取在线表格/文档，整理后写入新页或草稿区'],
-    ['工作邮箱', '按主题/时间读取邮件附件，自动汇总并生成回复草稿'],
-  ]],
-  'doubar-flow': ['带实习生进「抖动巴」查数的 4 步', true, [
-    ['先报范围', '指定抖动巴目标页面、查询日期、筛选条件与下载目录'],
-    ['自动执行', '打开页面 → 设置筛选 → 翻页采集或导出文件'],
-    ['整理交付', '按约定字段清洗、汇总，写入本地新表或腾讯文档'],
-    ['留痕汇报', '报出查询条件、读到的页数、总条数和异常项'],
-  ]],
-  'doubar-checks': ['后台操作防坑三检查', false, [
-    ['查条件', '日期区间、店铺/部门筛选有没有选错'],
-    ['查翻页', '共几页、实际读了几页，防止只读第 1 页'],
-    ['查总数', '页面显示总条数与导出/整理行数是否一致'],
-  ]],
-  'permission-tiers': ['主管必守的三道权限红线', true, [
-    ['🟢 放手自动做', '只读查询、导出下载、本地生成新表、写回复草稿'],
-    ['🟡 先停下来问我', '修改共享腾讯文档、发送正式邮件、调整后台设置'],
-    ['🔴 严禁自动做', '删除正式数据、审批付款、直接上架或对外发布'],
-  ]],
-
   // Week 3: 带教立规矩（SOP + Skill）
   'sop-folder': ['别叫知识库，就建「岗位 SOP 文件夹」', true, [
     ['为什么老返工？', '每次口头说规矩，下回开新对话实习生全忘了'],
@@ -260,6 +263,7 @@ const entries = {
 
 export const aiInternDiagrams = {
   ...week1SyncedDiagrams,
+  ...week2SyncedDiagrams,
   ...Object.fromEntries(
     Object.entries(entries).map(([name, [title, flow, cards]]) => [
       `ai-intern/${name}`,

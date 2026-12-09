@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { week1Slides } from './ai-intern-week1-slides.mjs';
+import { week2Slides } from './ai-intern-week2-slides.mjs';
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -15,36 +16,9 @@ const decks = [
   {
     file: 'week2-tools-doubar.html',
     courseTitle: '养一个 AI 实习生 · 主修第 2 周',
-    title: '发门禁配软件：连腾讯文档与邮箱，安全操作「抖动巴」',
+    title: '把数据喂给它：本地文件、浏览器控制与 MCP/CLI',
     lessonHref: '/courses/ai-intern/week2-tools-doubar/',
-    slides: [
-      { kind: 'cover', eyebrow: 'WEEK 02 · 主修课（1 小时）', title: '发门禁配软件', lead: '连腾讯文档与邮箱，安全操作公司核心后台「抖动巴」' },
-      { eyebrow: '本周升级', title: '让实习生走出本地文件夹', cards: [
-        { title: '腾讯文档', body: '直接读部门在线表/文档，整理汇总后写新表或草稿，告别反复下载上传。' },
-        { title: '工作邮箱', body: '按主题/时间读取邮件与附件，提取待办并把回复存进草稿箱。' },
-        { title: '「抖动巴」业务后台', body: '操作浏览器按步骤筛选、查数、翻页与导出，替你干完最枯燥的机械活。' },
-      ] },
-      { kind: 'demo', eyebrow: '🎬 讲师实操演示（15 分钟）', title: '现场演示：连腾讯文档 / 邮箱 + 查「抖动巴」', list: [
-        '演示 1：读取腾讯文档在线表，自动汇总异常项生成本地草稿',
-        '演示 2：带实习生进入「抖动巴」查数、翻页、导出并核对总条数',
-        '重点观察：如何要求实习生先报范围、再执行、最后留痕汇报',
-      ] },
-      { eyebrow: '防坑指南', title: '后台操作防坑三检查', cards: [
-        { title: '1. 查条件', body: '日期区间、部门/店铺筛选有没有选错。' },
-        { title: '2. 查翻页', body: '列表一共几页？实际读了几页？严防只读第 1 页！' },
-        { title: '3. 查总数', body: '页面显示总条数与导出/整理行数是否一致。' },
-      ] },
-      { eyebrow: '安全红线', title: '主管必守的三道门禁红线', cards: [
-        { tone: 'green', title: '🟢 放手自动做', body: '只读查数、导出下载、本地生成新表、写回复草稿。' },
-        { tone: 'yellow', title: '🟡 先停下来问我', body: '修改多人共享腾讯文档、发送正式邮件、改后台配置。' },
-        { tone: 'red', title: '🔴 严禁自动做', body: '删除正式数据、审批付款、直接上架或对外发布。' },
-      ] },
-      { eyebrow: '课后带教作业', title: '本周课后打卡 + 下周预告', list: [
-        '在「腾讯文档 / 邮箱 / 抖动巴」中挑 1 个最常用的工具，跑通一次只读采集与整理',
-        '记下这周实习生「不按你心意发挥、需要你反复提醒」的 2–3 条规矩',
-        '下周预告：把这些规矩写成「岗位 SOP」，再固化成一键复用的 Skill！',
-      ] },
-    ],
+    slides: week2Slides,
   },
   {
     file: 'week3-sop-skill.html',
