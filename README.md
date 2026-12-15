@@ -29,13 +29,19 @@ slug: my-first-article
 title: 文章标题
 date: 2026-11-17
 kind: article
+category: Agent 工程
 summary: 可选摘要
 ---
 
-正文写在这里。
+正文（原文）写在这里。
+
+<!-- summary -->
+
+总结要点写在这里。
 ```
 
 `kind` 支持 `article`（文章）、`video`（视频教程）、`link`（单条外链）、`daily`（日报）、`weekly`（周报）。
+文章（`article` / `video`）支持 `category` 分类，允许值为 `Agent 工程`、`个人品牌与变现`、`心态`、`其他`（省略时默认归入 `其他`）；正文使用 `<!-- summary -->` 分隔「原文」与「总结」两块（桌面端左右双栏展示，移动端自动切换为 Tab）。
 草稿加 `draft: true`。外链加 `url: https://...` 和可选 `source`。视频教程加 `video: /assets/文件名.mp4`，文件放入 `public/assets/`。视频海报目前使用公共演示图。
 
 ```sh

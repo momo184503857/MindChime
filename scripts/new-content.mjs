@@ -47,9 +47,11 @@ let slug;
 for (;;) {
   slug = createContentId(used);
   file = path.resolve('content', `${slug}.md`);
-  const extra = kind === 'link' ? 'url: \nsource: \n' : kind === 'video' ? 'video: \n' : '';
+  const isArticle = ['article', 'video'].includes(kind);
+  const extra = (isArticle ? 'category: 其他\nsummary: \n' : '') + (kind === 'link' ? 'url: \nsource: \n' : kind === 'video' ? 'video: \n' : '');
+  const bodyTemplate = isArticle ? '\n<!-- summary -->\n\n' : '\n';
   try {
-    await writeFile(file, `---\nslug: ${slug}\ntitle: ${title}\ndate: ${date}\nkind: ${kind}\ndraft: true\n${extra}---\n\n`, { flag: 'wx' });
+    await writeFile(file, `---\nslug: ${slug}\ntitle: ${title}\ndate: ${date}\nkind: ${kind}\ndraft: true\n${extra}---\n${bodyTemplate}`, { flag: 'wx' });
     break;
   } catch (error) {
     if (error.code !== 'EEXIST') throw error;

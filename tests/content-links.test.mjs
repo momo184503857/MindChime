@@ -179,7 +179,34 @@ test('article and news creation share the same ID format and remain drafts', t =
     const content = readFileSync(path.join(w.root, 'content', `${route[2]}.md`), 'utf8');
     assert.ok(content.includes(`slug: ${route[2]}`));
     assert.ok(content.includes('draft: true'));
+    if (kind === 'article') {
+      assert.ok(content.includes('category: 其他'));
+      assert.ok(content.includes('<!-- summary -->'));
+    }
   }
   assert.notEqual(ids[0], ids[1]);
   w.build();
+});
+
+test('articles render categories on index and split original/summary panes on detail', t => {
+  const w = workspace(t);
+  w.build();
+  const home = readFileSync(path.join(w.root, 'dist/index.html'), 'utf8');
+  for (const cat of ['Agent 工程', '个人品牌与变现', '心态', '其他']) {
+    assert.ok(home.includes(`data-category="${cat}"`), `missing category tab: ${cat}`);
+  }
+  assert.ok(home.includes('data-article-category="Agent 工程"'));
+
+  const detail = readFileSync(path.join(w.root, 'dist/posts/20261206-803722b9/index.html'), 'utf8');
+  assert.ok(detail.includes('data-article-pane-tabs'));
+  assert.ok(detail.includes('data-pane-panel="original"'));
+  assert.ok(detail.includes('data-pane-panel="summary"'));
+  assert.ok(detail.includes('个人品牌与变现'));
+  assert.ok(detail.includes('核心结论'));
+
+  writeFileSync(
+    path.join(w.root, 'content/invalid-category.md'),
+    '---\nslug: invalid-category\ntitle: 非法分类测试\ndate: 2026-12-07\nkind: article\ncategory: 未定义分类\n---\n正文\n',
+  );
+  assert.match(w.build(false).stderr, /分类仅支持/);
 });

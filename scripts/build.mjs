@@ -27,7 +27,18 @@ const validUrl = (value) => { const u = new URL(value); if (!['http:', 'https:']
 const fullNumericDate = (date) => date.replaceAll('-', '.');
 const fullDate = (date) => `${date.slice(0, 4)} 年 ${Number(date.slice(5, 7))} 月 ${Number(date.slice(8))} 日`;
 const kindLabel = { daily: '日报', weekly: '周报' };
+const articleCategories = ['Agent 工程', '个人品牌与变现', '心态', '其他'];
+const summaryDivider = /^\s*<!--\s*summary\s*-->\s*$/m;
 const shareButton = (title, url, label = '分享') => `<button type="button" class="share-button" data-share-title="${escape(title)}" data-share-url="${escape(url)}" aria-label="${escape(label)}：${escape(title)}">${shareIcon}<span>分享</span></button>`;
+
+function splitArticleBody(body) {
+  const match = body.match(summaryDivider);
+  if (!match) return { originalBody: body.trim(), summaryBody: '' };
+  return {
+    originalBody: body.slice(0, match.index).trim(),
+    summaryBody: body.slice(match.index + match[0].length).trim(),
+  };
+}
 
 if (newsOnly) {
   await emitNews();
@@ -59,10 +70,16 @@ async function buildSite() {
     if (meta.kind === 'link') validUrl(meta.url);
     if (meta.kind === 'video' && !/^\/assets\/[a-z0-9./-]+$/.test(meta.video || '')) throw new Error(`${name}: 视频需指定 /assets/ 内的文件`);
     const news = ['link', 'daily', 'weekly'].includes(meta.kind);
+    let category = '';
+    if (!news) {
+      category = meta.category || '其他';
+      if (!articleCategories.includes(category)) throw new Error(`${name}: 分类仅支持 ${articleCategories.join(' / ')}`);
+    }
     const permalink = `/${news ? 'news' : 'posts'}/${slug}/`;
     if (routes.has(permalink)) throw new Error(`${name}: 链接重复 ${permalink}，请使用不同的 slug`);
     routes.add(permalink);
-    entries.push({ ...meta, body: match[2], slug, news, permalink });
+    const { originalBody, summaryBody } = news ? { originalBody: match[2], summaryBody: '' } : splitArticleBody(match[2]);
+    entries.push({ ...meta, category, body: match[2], originalBody, summaryBody, slug, news, permalink });
   }
   entries.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
@@ -111,6 +128,7 @@ function layout({
   body,
   description = '',
   detail = false,
+  articleSplit = false,
   wide = false,
   newsFeed = false,
   railExtra = '',
@@ -118,7 +136,7 @@ function layout({
   studioActions = '',
 }) {
   const head = `<!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · ${siteName}</title><meta name="description" content="${escape(description || title)}"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=8"><script src="/assets/site.js?v=6" defer></script>${newsFeed ? '<link rel="stylesheet" href="/assets/news-feed.css?v=8"><script src="/assets/news-feed.js?v=7" defer></script>' : ''}</head>`;
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · ${siteName}</title><meta name="description" content="${escape(description || title)}"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=9"><script src="/assets/site.js?v=7" defer></script>${newsFeed ? '<link rel="stylesheet" href="/assets/news-feed.css?v=8"><script src="/assets/news-feed.js?v=7" defer></script>' : ''}</head>`;
 
   if (wide) {
     return `${head}
@@ -126,11 +144,13 @@ function layout({
   }
 
   return `${head}
-<body><a class="skip" href="#main">跳到正文</a>${detail ? '<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" data-reading-progress></div></div>' : ''}<div class="app-frame"><aside class="side-rail"><a class="rail-brand" href="/" aria-label="${siteName}，首页">${brandMarkSvg}<span class="rail-brand-text"><span class="rail-name">思鸣</span><span class="rail-sub">墨墨手记</span></span></a><nav class="rail-nav" aria-label="主导航"><a href="/"${section === 'articles' ? ' aria-current="page"' : ''}>文章</a><a href="/courses/"${section === 'courses' ? ' aria-current="page"' : ''}>课程</a><a href="/news/"${section === 'news' ? ' aria-current="page"' : ''}>资讯</a></nav>${railExtra}<footer class="rail-foot">${accountWidgetHtml(false)}<button type="button" class="theme-switch" data-theme-toggle aria-label="切换浅色或深色模式" title="切换浅色或深色模式">${themeIcons}<span class="label-dark">深色模式</span><span class="label-light">浅色模式</span></button><a class="rail-icp" href="https://beian.miit.gov.cn/" rel="noopener">鄂ICP备2026052799号-2</a></footer></aside><main id="main" tabindex="-1" class="canvas"><div class="canvas-inner${detail ? ' is-detail' : ''}">${body}<div class="mobile-foot"><span>${siteName}</span><a href="https://beian.miit.gov.cn/" rel="noopener">鄂ICP备2026052799号-2</a></div></div></main></div></body></html>`;
+<body><a class="skip" href="#main">跳到正文</a>${detail ? '<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" data-reading-progress></div></div>' : ''}<div class="app-frame"><aside class="side-rail"><a class="rail-brand" href="/" aria-label="${siteName}，首页">${brandMarkSvg}<span class="rail-brand-text"><span class="rail-name">思鸣</span><span class="rail-sub">墨墨手记</span></span></a><nav class="rail-nav" aria-label="主导航"><a href="/"${section === 'articles' ? ' aria-current="page"' : ''}>文章</a><a href="/courses/"${section === 'courses' ? ' aria-current="page"' : ''}>课程</a><a href="/news/"${section === 'news' ? ' aria-current="page"' : ''}>资讯</a></nav>${railExtra}<footer class="rail-foot">${accountWidgetHtml(false)}<button type="button" class="theme-switch" data-theme-toggle aria-label="切换浅色或深色模式" title="切换浅色或深色模式">${themeIcons}<span class="label-dark">深色模式</span><span class="label-light">浅色模式</span></button><a class="rail-icp" href="https://beian.miit.gov.cn/" rel="noopener">鄂ICP备2026052799号-2</a></footer></aside><main id="main" tabindex="-1" class="canvas${articleSplit ? ' is-article-split-canvas' : ''}"><div class="canvas-inner${detail ? ' is-detail' : ''}${articleSplit ? ' is-article-split' : ''}">${body}<div class="mobile-foot"><span>${siteName}</span><a href="https://beian.miit.gov.cn/" rel="noopener">鄂ICP备2026052799号-2</a></div></div></main></div></body></html>`;
 }
 
 function homePage(articles) {
   const hasVideo = articles.some(e => e.kind === 'video');
+  const categoryCounts = new Map(articleCategories.map(cat => [cat, 0]));
+  for (const e of articles) categoryCounts.set(e.category, (categoryCounts.get(e.category) || 0) + 1);
 
   const opening = `<header class="opening">
     <h1>有所思，有所鸣<span class="dot">.</span></h1>
@@ -143,11 +163,17 @@ function homePage(articles) {
     <button type="button" class="quiet-filter" data-filter="video" aria-pressed="false">视频</button>
   </div>` : '';
 
-  const rows = articles.map(e => `<article class="index-row" data-article-kind="${escape(e.kind)}">
+  const categoryControls = `<nav class="article-categories" aria-label="按分类筛选文章" data-article-category-filters>
+    <button type="button" class="article-cat-tab" data-category="all" aria-pressed="true">全部<span class="cat-count">${articles.length}</span></button>
+    ${articleCategories.map(cat => `<button type="button" class="article-cat-tab" data-category="${escape(cat)}" aria-pressed="false">${escape(cat)}<span class="cat-count">${categoryCounts.get(cat) || 0}</span></button>`).join('')}
+  </nav>`;
+
+  const rows = articles.map(e => `<article class="index-row" data-article-kind="${escape(e.kind)}" data-article-category="${escape(e.category)}">
     <time class="index-date" datetime="${e.date}">${fullNumericDate(e.date)}</time>
     <div class="index-body">
       <h3 class="index-title"><a href="${escape(e.permalink)}">${escape(e.title)}${e.kind === 'video' ? `<span class="video-dot" aria-label="视频教程">${play}</span>` : ''}</a></h3>
       ${e.summary ? `<p class="index-summary">${escape(e.summary)}</p>` : ''}
+      <div class="index-meta"><span class="index-category">${escape(e.category)}</span></div>
     </div>
     <div class="index-end">
       ${shareButton(e.title, e.permalink, '分享文章')}
@@ -160,7 +186,8 @@ function homePage(articles) {
       <h2 class="band-label" id="articles-heading">文章</h2>
       ${filterControls}
     </div>
-    ${rows ? `<div class="index-list" data-article-grid>${rows}</div>` : '<p class="empty">暂时没有内容。</p>'}
+    ${categoryControls}
+    ${rows ? `<div class="index-list" data-article-grid>${rows}</div><p class="empty article-filter-empty" data-article-empty hidden>当前分类下暂时没有文章。</p>` : '<p class="empty">暂时没有内容。</p>'}
   </section>`;
 
   return layout({
@@ -197,7 +224,8 @@ async function emitNews() {
 }
 
 function detail(entry) {
-  const tokens = md.parse(entry.body, {});
+  const sourceBody = entry.news ? entry.body : entry.originalBody;
+  const tokens = md.parse(sourceBody, {});
   const headings = [];
   tokens.forEach((token, index) => {
     if (token.type === 'heading_open' && token.tag === 'h2') {
@@ -212,19 +240,38 @@ function detail(entry) {
   const linkContent = entry.kind === 'link' ? `${entry.summary ? `<p>${escape(entry.summary)}</p>` : ''}<p><a class="source-link" href="${escape(entry.url)}" rel="noopener">查看原文 ${arrow}</a></p>` : '';
   const lead = entry.kind !== 'link' && entry.summary ? `<p class="article-lead">${escape(entry.summary)}</p>` : '';
 
+  if (entry.news) {
+    return layout({
+      title: entry.title,
+      section: 'news',
+      description: entry.summary,
+      detail: true,
+      railExtra: toc,
+      body: `<div class="detail-top"><a class="back-link" href="/news/">${back}资讯</a>${shareButton(entry.title, entry.permalink, '分享资讯')}</div><article><header class="article-header"><h1>${escape(entry.title)}</h1>${lead}<div class="article-meta"><time datetime="${entry.date}">${fullDate(entry.date)}</time>${entry.kind === 'link' ? `<span>${escape(entry.source || new URL(entry.url).hostname)}</span>` : ''}${kindLabel[entry.kind] ? `<span>${kindLabel[entry.kind]}</span>` : ''}</div></header><div class="prose">${linkContent}${content}</div></article><div class="article-end"><a href="/news/">${back}返回资讯</a>${shareButton(entry.title, entry.permalink, '分享资讯')}</div>`,
+    });
+  }
+
+  const summaryHtml = entry.summaryBody
+    ? md.render(entry.summaryBody)
+    : entry.summary
+      ? `<p>${escape(entry.summary)}</p>`
+      : '<p class="article-summary-empty">本文暂未补充总结。</p>';
+  const categoryMeta = `<a class="article-category-link" href="/?category=${encodeURIComponent(entry.category)}">${escape(entry.category)}</a>`;
+
   return layout({
     title: entry.title,
-    section: entry.news ? 'news' : 'articles',
+    section: 'articles',
     description: entry.summary,
     detail: true,
+    articleSplit: true,
     railExtra: toc,
-    body: `<div class="detail-top"><a class="back-link" href="${entry.news ? '/news/' : '/'}">${back}${entry.news ? '资讯' : '文章'}</a>${shareButton(entry.title, entry.permalink, entry.news ? '分享资讯' : '分享文章')}</div><article><header class="article-header"><h1>${escape(entry.title)}</h1>${lead}<div class="article-meta"><time datetime="${entry.date}">${fullDate(entry.date)}</time>${entry.kind === 'link' ? `<span>${escape(entry.source || new URL(entry.url).hostname)}</span>` : ''}${kindLabel[entry.kind] ? `<span>${kindLabel[entry.kind]}</span>` : ''}${entry.kind === 'video' ? `<span class="video-label">${play}视频</span>` : ''}</div></header>${video}<div class="prose">${linkContent}${content}</div></article><div class="article-end"><a href="${entry.news ? '/news/' : '/'}">${back}返回${entry.news ? '资讯' : '文章'}</a>${shareButton(entry.title, entry.permalink, entry.news ? '分享资讯' : '分享文章')}</div>`,
+    body: `<div class="detail-top"><a class="back-link" href="/">${back}文章</a>${shareButton(entry.title, entry.permalink, '分享文章')}</div><article><header class="article-header"><h1>${escape(entry.title)}</h1>${lead}<div class="article-meta"><time datetime="${entry.date}">${fullDate(entry.date)}</time>${categoryMeta}${entry.kind === 'video' ? `<span class="video-label">${play}视频</span>` : ''}</div></header><div class="article-pane-tabs" role="tablist" aria-label="文章内容切换" data-article-pane-tabs><button type="button" class="article-pane-tab" role="tab" id="tab-original" aria-controls="panel-original" aria-selected="true" data-pane-tab="original">原文</button><button type="button" class="article-pane-tab" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="false" data-pane-tab="summary">总结</button></div><div class="article-split" data-article-split><section class="article-pane article-original-pane" id="panel-original" aria-labelledby="pane-heading-original" data-pane-panel="original"><div class="article-pane-head"><span class="article-pane-index" aria-hidden="true">01</span><h2 class="article-pane-label" id="pane-heading-original">原文</h2></div>${video}<div class="prose">${content}</div></section><aside class="article-pane article-summary-pane" id="panel-summary" aria-labelledby="pane-heading-summary" data-pane-panel="summary"><div class="article-summary-card"><div class="article-pane-head"><span class="article-pane-index" aria-hidden="true">02</span><h2 class="article-pane-label" id="pane-heading-summary">总结</h2></div><div class="prose article-summary-prose">${summaryHtml}</div></div></aside></div></article><div class="article-end"><a href="/">${back}返回文章</a>${shareButton(entry.title, entry.permalink, '分享文章')}</div>`,
   });
 }
 
 function loginPage() {
   return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 · ${siteName}</title><meta name="description" content="使用 ddb 账号登录思鸣；支持密码与手机验证码登录。"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=8"><script src="/assets/site.js?v=6" defer></script></head>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 · ${siteName}</title><meta name="description" content="使用 ddb 账号登录思鸣；支持密码与手机验证码登录。"><meta name="theme-color" content="#ffffff">${themeInitInline}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=9"><script src="/assets/site.js?v=7" defer></script></head>
 <body class="login-page">
   <header class="login-topbar">
     <a class="login-brand" href="/" aria-label="${siteName}，首页">${brandMarkSvg}<span class="rail-brand-text"><span class="rail-name">思鸣</span><span class="rail-sub">墨墨手记</span></span></a>

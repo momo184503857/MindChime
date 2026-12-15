@@ -62,27 +62,124 @@ if (progressBar) {
   updateProgress();
 }
 
-/* ---------- Homepage Article Filter Tabs ---------- */
-const articleFilters = document.querySelector('[data-article-filters]');
+/* ---------- Homepage Article Filter Tabs (Category + Kind) ---------- */
 const articleGrid = document.querySelector('[data-article-grid]');
-if (articleFilters && articleGrid) {
-  const buttons = [...articleFilters.querySelectorAll('[data-filter]')];
+if (articleGrid) {
+  const kindFilters = document.querySelector('[data-article-filters]');
+  const categoryFilters = document.querySelector('[data-article-category-filters]');
+  const kindButtons = kindFilters ? [...kindFilters.querySelectorAll('[data-filter]')] : [];
+  const categoryButtons = categoryFilters ? [...categoryFilters.querySelectorAll('[data-category]')] : [];
   const cards = [...articleGrid.querySelectorAll('[data-article-kind]')];
   const countBadge = document.querySelector('[data-article-count]');
+  const emptyState = document.querySelector('[data-article-empty]');
 
-  buttons.forEach(button => {
+  let activeKind = 'all';
+  let activeCategory = 'all';
+
+  if (categoryButtons.length) {
+    const initialCategory = new URLSearchParams(location.search).get('category');
+    if (initialCategory && categoryButtons.some(btn => btn.dataset.category === initialCategory)) {
+      activeCategory = initialCategory;
+    }
+  }
+
+  function applyArticleFilters(syncUrl = false) {
+    let visible = 0;
+    kindButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === activeKind)));
+    categoryButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.category === activeCategory)));
+
+    const kindMatchedCounts = new Map();
+    let kindTotal = 0;
+    cards.forEach(card => {
+      const kindMatch = activeKind === 'all' || card.dataset.articleKind === activeKind;
+      if (kindMatch) {
+        kindTotal += 1;
+        const cat = card.dataset.articleCategory || '其他';
+        kindMatchedCounts.set(cat, (kindMatchedCounts.get(cat) || 0) + 1);
+      }
+      const categoryMatch = activeCategory === 'all' || card.dataset.articleCategory === activeCategory;
+      const show = kindMatch && categoryMatch;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    categoryButtons.forEach(btn => {
+      const badge = btn.querySelector('.cat-count');
+      if (!badge) return;
+      const cat = btn.dataset.category;
+      badge.textContent = String(cat === 'all' ? kindTotal : (kindMatchedCounts.get(cat) || 0));
+    });
+
+    if (countBadge) countBadge.textContent = String(visible);
+    if (emptyState) emptyState.hidden = visible > 0;
+
+    if (syncUrl && categoryButtons.length) {
+      const url = new URL(location.href);
+      if (activeCategory === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', activeCategory);
+      history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+  }
+
+  kindButtons.forEach(button => {
     button.addEventListener('click', () => {
-      const filter = button.dataset.filter;
-      let visible = 0;
-      buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn === button)));
-      cards.forEach(card => {
-        const show = filter === 'all' || card.dataset.articleKind === filter;
-        card.hidden = !show;
-        if (show) visible += 1;
-      });
-      if (countBadge) countBadge.textContent = String(visible);
+      activeKind = button.dataset.filter;
+      applyArticleFilters(false);
     });
   });
+
+  categoryButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      activeCategory = button.dataset.category;
+      applyArticleFilters(true);
+    });
+  });
+
+  applyArticleFilters(false);
+}
+
+/* ---------- Article Detail Dual-Pane (Desktop) & Tab Switcher (Mobile) ---------- */
+const articleSplit = document.querySelector('[data-article-split]');
+const articlePaneTabs = document.querySelector('[data-article-pane-tabs]');
+if (articleSplit && articlePaneTabs) {
+  const tabs = [...articlePaneTabs.querySelectorAll('[data-pane-tab]')];
+  const panels = [...articleSplit.querySelectorAll('[data-pane-panel]')];
+  const mobileToc = document.querySelector('.article-toc');
+  const splitQuery = matchMedia('(min-width: 1180px)');
+  let activePane = 'original';
+
+  function syncArticlePanes() {
+    const isDesktopSplit = splitQuery.matches;
+    tabs.forEach(tab => {
+      const selected = tab.dataset.paneTab === activePane;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach(panel => {
+      panel.hidden = isDesktopSplit ? false : panel.dataset.panePanel !== activePane;
+    });
+    if (mobileToc) {
+      mobileToc.hidden = !isDesktopSplit && activePane !== 'original';
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      activePane = tab.dataset.paneTab;
+      syncArticlePanes();
+    });
+    tab.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      activePane = next.dataset.paneTab;
+      syncArticlePanes();
+      next.focus();
+    });
+  });
+
+  splitQuery.addEventListener('change', syncArticlePanes);
+  syncArticlePanes();
 }
 
 /* ---------- Code Block Copy Button ---------- */
