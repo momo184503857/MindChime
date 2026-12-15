@@ -6,123 +6,134 @@
     <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-materials" aria-controls="tab-panel-materials" aria-selected="false" data-tab-target="materials">资料区</button>
   </div>
 
-  <!-- ==================== TAB 1：发言稿（对齐 28 页 16:9 PPT） ==================== -->
+  <!-- ==================== TAB 1：发言稿（对齐 31 页 16:9 PPT） ==================== -->
   <div id="tab-panel-speech" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-speech" data-tab-panel="speech">
     <div class="practice-intro">
-      <p class="practice-label">讲师推荐发言稿 · 50 分钟实操分享 + 10 分钟答疑（28 页精简投屏 PPT）</p>
-      <p>本节极少讲理论、全程看真操作：围绕「把真数据喂给 Qoder 的 3 条路」——本地文件、浏览器控制（kimi-webbridge）、MCP / CLI，并提前备好跑通记录作为现场翻车兜底。</p>
+      <p class="practice-label">讲师推荐发言稿 · 50 分钟实操分享 + 10 分钟答疑（31 页精简投屏 PPT）</p>
+      <p>本节极少讲理论、全程看真操作：围绕「把真数据喂给 WorkBuddy 的 3 条路」——本地文件（45 秒录屏快演示）、浏览器控制（现场真跑 Demo 1）、直连软件取数（现场真跑 Demo 2），两处现场真跑均配复制脚本 + 完整录屏双兜底。</p>
       <div class="ai-intern-meta">
-        <span>工具：Qoder + kimi-webbridge + 腾讯文档 MCP + 抖音 CLI</span>
-        <span>节奏：50 分钟实操讲解 + 10 分钟答疑</span>
-        <span>小作业：连腾讯文档 MCP 查「公司菜单」</span>
+        <span>工具：WorkBuddy + kimi-webbridge + 腾讯文档 MCP + 抖音工具</span>
+        <span>节奏：50 分钟实操讲解 + 10 分钟答疑（每 10–12 分钟 1 次微互动）</span>
+        <span>小作业：连腾讯文档查「公司菜单」</span>
       </div>
     </div>
 
     <section id="intro" aria-labelledby="intro-heading">
-      <span class="ai-intern-time">⏱ 00:00 – 04:00 · 对应 PPT P01–P04</span>
+      <span class="ai-intern-time">⏱ 00:00 – 05:00 · 对应 PPT P01–P05</span>
       <h2 id="intro-heading">1. 开场与 3 条给数据路线</h2>
 
       <div class="speech-card">
-        <div class="speech-card-meta"><span>P01–P02 开场与痛点直击</span><span>承接第 1 课 · 2 分钟</span></div>
-        <p><strong>开场（P01）：</strong>「大家下午好，今天是《养一个 AI 实习生》第 2 课。先打个预防针：今天几乎不讲大道理，全程看真操作。」</p>
-        <p><strong>抛痛点（P02）：</strong>「上周第 1 课，大家给 AI 实习生建了工位、写了 <code>AGENTS.md</code>，也学会了怎么把活交代清楚。但真回到自己工位干活，很多人第一步就卡住了：活我写明白了，可数据全散在抖动巴、腾讯文档、各种本地表格里，难道每次都得自己截十张图、复制粘贴半天吗？今天这节课就专门解决这一件事：怎么把真数据顺顺当当喂给 Qoder。」</p>
+        <div class="speech-card-meta"><span>P01–P03 开场、温故函数心法与痛点直击</span><span>承接第 1 课 · 2.5 分钟</span></div>
+        <p><strong>开场（#P01#）：</strong>「大家下午好，今天是《养一个 AI 实习生》第 2 课。先打个预防针：今天几乎不讲大道理，全程看真操作。」</p>
+        <p><strong>温故函数心法（#P02#）：</strong>「先花 30 秒回顾上周讲的万能公式 <code>y = f(x)</code>：所有工作都是「输入 → 处理 → 输出」。今天这节课，咱们就专攻最前面这一步——怎么把真数据（输入 <code>x</code>）顺顺当当喂给它。」</p>
+        <p><strong>抛痛点（#P03#）：</strong>「上周大家给 AI 实习生建了工位、写了 <code>AGENTS.md</code>，但真回到自己工位干活，很多人第一步就劝退了：数据散在抖动巴、腾讯文档、各种本地表格里，光导表、复制、截五六张长图就花 10 分钟，嫌麻烦慢慢就吃灰了。今天只解决一件事：把 3 类真数据顺顺当当喂给 WorkBuddy。」</p>
       </div>
 
       <div class="speech-card">
-        <div class="speech-card-meta"><span>P03–P04 3 条路线 + 开场摸底</span><span>定路线 · 2 分钟</span></div>
-        <p><strong>亮路线（P03）：</strong>「在实际干活里，把数据给到 Agent 就是这 3 条路，难度从低到高：第一条，最稳、零配置的<strong>本地文件</strong>；第二条，省掉手动点点点的<strong>浏览器控制</strong>；第三条，连浏览器都不用开的 <strong>MCP 和 CLI</strong>。今天咱们一条一条真跑给你们看。」</p>
-        <div class="speech-cue">🙋 <strong>开场举手摸底（P04）：</strong>「动手前先摸个底：平时工作里，每天都要去抖动巴或者其他后台导表格的，举个手我看看？……那每天要翻腾讯文档找表、填表的呢？……行，今天演示的全是这两个地方。」</div>
+        <div class="speech-card-meta"><span>P04–P05 3 条路线 + 开场摸底</span><span>定路线 · 2 分钟</span></div>
+        <p><strong>亮路线（#P04#）：</strong>「实战里把真数据喂给 WorkBuddy，难度从低到高就这 3 条路：第一条，最稳零配置的<strong>本地文件</strong>；第二条，装个小插件让它自己点网页的<strong>浏览器控制</strong>；第三条，连网页都不用开，<strong>直接连软件或工具</strong>后台取数。先别管英文名，待会儿每条路我都带大家看真实操作。」</p>
+        <div class="speech-cue">🙋 <strong>开场举手摸底（#P05#）：</strong>「动手前先摸个底：平时工作里，每天都要去抖动巴或者其他后台导表格的，举个手我看看？……那每天要翻腾讯文档找表、填表的呢？……行，今天演示的全是这两个地方。」</div>
       </div>
     </section>
 
     <section id="local-file" aria-labelledby="local-file-heading">
-      <span class="ai-intern-time">⏱ 04:00 – 13:00 · 对应 PPT P05–P09</span>
+      <span class="ai-intern-time">⏱ 05:00 – 12:00 · 对应 PPT P06–P10</span>
       <h2 id="local-file-heading">2. 路线一：本地文件（抖动巴下表给路径）</h2>
 
       <div class="speech-card">
         <div class="speech-card-meta"><span>P05–P07 反例对比 + 两步给路径</span><span>先破坑再上手 · 3.5 分钟</span></div>
-        <p><strong>反例先声明（P05–P06）：</strong>「先看第一条路：本地文件。先说个最常见的踩坑写法：很多人从系统导出一张 Excel，打开全选复制，直接粘贴进对话框，或者截五六张长图发过去。表格一多，要么直接被截断，要么列全串了，算出来的数根本不敢用。正确做法其实更懒：直接把文件的<strong>路径</strong>给 Qoder。啥叫文件路径？就是这张表在你电脑里的门牌号，告诉它门牌号，它自己上门读完整原表，一行都不会漏。」</p>
-        <p><strong>两步上手（P07）：</strong>「怎么给路径？完全不用记代码格式：从抖动巴下载完表格，放进第 1 课建好的 <code>01_原始资料/</code> 目录，然后要么直接鼠标拖进 Qoder 对话框，要么右键“复制文件地址”粘进去就行。」</p>
+        <p><strong>切入（#P05#）：</strong>「先看第一条路：本地文件。不用装任何插件，先把最稳的一招用对。」</p>
+        <p><strong>反例先声明（#P06#）：</strong>「先说个最常见的踩坑写法：很多人从系统导出一张 Excel，打开全选复制直接粘贴进对话框，或者截五六张长图发过去。表格一多，要么直接被截断，要么列全串了，算出来的数根本不敢用。正确做法其实更懒：直接把文件的<strong>路径</strong>给 WorkBuddy。啥叫文件路径？就是这张表在你电脑里的门牌号，告诉它门牌号，它自己上门读完整原表，一行都不会漏。」</p>
+        <p><strong>两步上手（#P07#）：</strong>「怎么给路径？完全不用记代码格式：从抖动巴下载完表格，放进第 1 课建好的 <code>01_原始资料/</code> 目录，然后要么直接鼠标拖进 WorkBuddy 输入框，要么右键“复制文件地址”粘进去就行。」</p>
       </div>
 
       <div class="speech-card">
-        <div class="speech-card-meta"><span>P08 🎬 现场实操 Demo 1</span><span>抖动巴下表看近 7 天销量趋势 · 4 分钟</span></div>
-        <p><strong>现场操作口播：</strong>「咱们直接拿真活来跑。我先打开抖动巴的「唯品商品综合分析」页面，把表格下载下来。现在我把这张表的路径直接给 Qoder，粘贴我提前写好的要求，让它帮我看近 7 天的款式销量趋势，列出涨跌最明显的 Top 5 和需要重点盯的异常款。」</p>
-        <div class="speech-cue">🛡️ <strong>兜底口令：</strong>所有提示词一律复制粘贴不盲打；若现场跑数等待超过 15 秒或报错，无缝切到课前提前跑通的 Qoder 记录页继续讲结果：「为了不耽误大家时间，我直接切到提前跑好的同款记录给你们看结果——哪几个款在涨、哪几个款在掉，清清楚楚。」</div>
+        <div class="speech-card-meta"><span>P08 🎥 45 秒实录演示</span><span>抖动巴下表看近 7 天销量趋势 · 3 分钟</span></div>
+        <p><strong>录屏解说（#P08#）：</strong>「路线一动作最稳，为了把时间留给后面两个更炸裂的现场真跑，我直接放一段 45 秒加速实录给你们看——从抖动巴「唯品商品综合分析」导完表，直接拖进 WorkBuddy，粘贴这 3 行字。大家看，它自己读完完整原表，30 秒就把近 7 天销量上升最快、下滑最明显的 Top 5 和需要重点盯的异常款全标出来了。提示词已经在右栏「资料区」放好了，回去直接复制改字就能用。」</p>
       </div>
 
       <div class="speech-card">
         <div class="speech-card-meta"><span>P09 适用边界（弹性可略）</span><span>1.5 分钟</span></div>
-        <p><strong>选型口诀：</strong>「如果是一次性的活、或者别人发给你的现成表格、或者特别大的表，直接走本地文件给路径，最稳最快，别为了酷去瞎折腾插件。」</p>
+        <p><strong>选型口诀（#P09#）：</strong>「记住这条选型线：一次性的分析、几千行的大表格、或者同事发你的现成 Excel / PDF，直接走本地文件给路径，最稳最快，别为了显得高级去瞎折腾插件。」</p>
       </div>
     </section>
 
     <section id="browser-control" aria-labelledby="browser-control-heading">
-      <span class="ai-intern-time">⏱ 13:00 – 28:00 · 对应 PPT P10–P16</span>
-      <h2 id="browser-control-heading">3. 路线二：浏览器控制（kimi-webbridge 与防坑）</h2>
+      <span class="ai-intern-time">⏱ 12:00 – 28:00 · 对应 PPT P11–P21</span>
+      <h2 id="browser-control-heading">3. 路线二：浏览器控制（Kimi 扩展安装、实操与防坑）</h2>
 
       <div class="speech-card">
-        <div class="speech-card-meta"><span>P10–P11 悬念互动 + 大白话懂 kimi-webbridge</span><span>3 分钟</span></div>
-        <div class="speech-cue">🙋 <strong>承接互动（P10）：</strong>「刚才那个操作虽然快，但还是得我自己点开抖动巴、点导出、再把路径喂给 Qoder。大家想一下，如果每天都要看一遍「唯品商品综合分析」，能不能连“手动点下载”都让它自己干？觉得可以的举个手？」</div>
-        <p><strong>大白话翻译（P11）：</strong>「咱们用的是 <code>kimi-webbridge</code>。听着像个英文技术词，翻译成大白话特别简单：就是给 Qoder 装了一双能操作你浏览器的“手和眼睛”。你平时浏览器里抖动巴已经登好了，它直接接管过去，帮你找页面、点下载、拿数据。只要是人能在浏览器里看的东西，不管后台有没有接口，它都能去拿。」</p>
+        <div class="speech-card-meta"><span>P10–P11 悬念互动 + 大白话懂 Kimi 扩展</span><span>2 分钟</span></div>
+        <div class="speech-cue">🙋 <strong>承接互动（#P10#）：</strong>「刚才那个操作虽然快，但还是得我自己点开抖动巴、点导出、再把路径喂给 WorkBuddy。大家想一下，如果每天都要看一遍「唯品商品综合分析」，能不能连“手动点下载”都让它自己干？觉得可以的举个手？」</div>
+        <p><strong>大白话翻译（#P11#）：</strong>「咱们用的是 Kimi 浏览器扩展（原名 <code>kimi-webbridge</code>，后面我就简称 Kimi）。翻译成大白话特别简单：就是给 WorkBuddy 装了一双能操作你浏览器的“手和眼睛”。你平时浏览器里抖动巴已经登好了，它直接接管过去，帮你找页面、点下载、拿数据。只要是人能在浏览器里看的东西，不管后台有没有接口，它都能去拿。」</p>
       </div>
 
       <div class="speech-card">
-        <div class="speech-card-meta"><span>P12 🎬 现场实操 Demo 2</span><span>同一件事升级版 · 5 分钟</span></div>
-        <p><strong>现场操作口播：</strong>「同样还是抖动巴「唯品商品综合分析」看近 7 天趋势，这次我手离开鼠标，只发一句话给 Qoder。大家盯紧屏幕，看它怎么通过 <code>kimi-webbridge</code> 打开抖动巴、进到页面、自己把表下载下来，然后顺手把近 7 天款式销量趋势直接吐出来。」</p>
-        <div class="speech-cue">🛡️ <strong>兜底口令：</strong>若页面加载慢、登录失效或超过 15 秒无响应，直接切课前提前跑通的 Qoder 记录与结果图，重点对比 Demo 1 省掉的人工点击步骤。</div>
+        <div class="speech-card-meta"><span>P12–P14 Kimi 扩展 7 步安装指引</span><span>2 分钟</span></div>
+        <p><strong>官网下载（#P12#–#P13#）：</strong>「怎么装特别简单，总共 7 步，截图全在资料区：第一步打开官网，第二步点下面红框处的手动安装，第三步点红框下载安装包，第四步装进你平时用的浏览器——每个浏览器加载扩展的方式不太一样，现场我只演示 Chrome。」</p>
+        <p><strong>配对连接（#P14#）：</strong>「装完之后，第五步打开 Kimi 扩展点「设置」，第六步点底部红框的「去连接」，把里面的内容直接复制发给 WorkBuddy 让它自己配好，第七步回来看 Kimi 扩展是不是显示「已连接」——显示已连接就彻底通了。」</p>
       </div>
 
       <div class="speech-card">
-        <div class="speech-card-meta"><span>P13–P15 猜翻车互动 + 真实踩坑 + 写死 AGENTS.md</span><span>5.5 分钟</span></div>
-        <div class="speech-cue">🤔 <strong>停顿猜坑（P13）：</strong>「先别光觉得爽，我前两天自己用的时候真翻车了。大家停 5 秒猜猜，这种控制浏览器的用法最容易在哪一步突然不好使？」（停顿 5 秒，喝口水听回答）</div>
-        <p><strong>真实踩坑（P14）：</strong>「那天我重启了一下电脑，<code>kimi-webbridge</code> 后台挂掉了。我接着让 Qoder 去抖动巴，它一看连不上，也没问我，自己把浏览器控制路由到了别的地方——开了个没登录的陌生浏览器，直接抓瞎报错。说白了，实习生太“机灵”，咱们没给它定死规矩，它就自己瞎换工具。」</p>
-        <p><strong>联动第 1 课根治（P15）：</strong>「怎么根治？还记得第 1 课建的员工手册 <code>AGENTS.md</code> 吗？直接把这三条硬规矩写死进去：第一，所有浏览器控制必须用 <code>kimi-webbridge</code>，不准路由到别处；第二，没装或没启动就先安装启动；第三，固定只用同一个浏览器。踩一次坑，写三行字进手册，以后永不复发。」</p>
+        <div class="speech-card-meta"><span>P15 🎬 现场真跑 Demo 1</span><span>同一件事升级版 · 4.5 分钟</span></div>
+        <p><strong>现场操作口播（#P15#）：</strong>「同样还是抖动巴「唯品商品综合分析」看近 7 天趋势，这次我双手离开鼠标，只粘这一句话发给 WorkBuddy。大家盯紧屏幕，看它怎么自己打开抖动巴、进页面、把表下载下来，再顺手吐出销量趋势。」</p>
+        <div class="speech-cue">⏳ <strong>等待期垫话（15–30 秒防冷场）：</strong>「趁它自己在后台点页面，大家注意看屏幕——它不是在盲猜，而是在复用你已经登好的浏览器页面，所以不用重新输密码和验证码；平时你自己点进去选日期、点导出、再打开表格筛选，至少三五分钟，现在喝口水的工夫它就干完了。」</div>
+        <div class="speech-cue">🛡️ <strong>双兜底口令：</strong>① 提示词一键复制不盲打；② 若抖动巴加载慢、登录失效或超过 15 秒无响应，立刻切课前录好的同场景完整录屏：「公司网稍微慢半拍，不等它了，我切到课前录好的同款完整录屏给你们看后半段——连点下载带出分析，全程手没碰鼠标。」</div>
       </div>
 
       <div class="speech-card">
-        <div class="speech-card-meta"><span>P16 安全红线</span><span>1.5 分钟</span></div>
-        <p><strong>安全收口：</strong>「进抖动巴这种业务后台，守住一条线就行：现阶段只让它干“只读”的活——看数、筛选、下载表。凡是改价格、删数据、点审核、提交发布的按钮，一律自己核对完亲手点。」</p>
+        <div class="speech-card-meta"><span>P16–P18 猜翻车互动 + 真实踩坑 + 写死 AGENTS.md</span><span>5.5 分钟</span></div>
+        <div class="speech-cue">🤔 <strong>停顿猜坑（#P16#）：</strong>「先别光觉得爽，我前两天自己用的时候真翻车了。大家停 5 秒猜猜，这种控制浏览器的用法最容易在哪一步突然不好使？」（停顿 5 秒，喝口水听回答）</div>
+        <p><strong>真实踩坑（#P17#）：</strong>「那天我重启了一下电脑，<code>kimi-webbridge</code> 后台断掉了。我接着让 WorkBuddy 去抖动巴，它一看连不上，也没问我，自己偷偷换了别的工具，弹出一个完全没登录的陌生浏览器，直接抓瞎报错。说白了，不是它笨，是太“机灵”，咱们没定死规矩，它就自己瞎换路。」</p>
+        <p><strong>联动第 1 课根治（#P18#）：</strong>「怎么一次根治？还记得第 1 课建的员工手册 <code>AGENTS.md</code> 吗？把这三条硬规矩写死进去：第一，所有浏览器操作必须用 <code>kimi-webbridge</code>，禁止切换或改用其他工具；第二，没装或没启动就先安装启动；第三，固定只用同一个浏览器。踩一次坑，写三行字进手册，以后永不复发。」</p>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-card-meta"><span>P19–P20 安全红线 + kimi-webbridge 注意事项</span><span>2 分钟</span></div>
+        <p><strong>安全收口（#P19#）：</strong>「进抖动巴这种业务后台，守住一条线就行：现阶段只让它干“只读”的活——看数、筛选、下载表。凡是改价格、删数据、点审核、提交发布的按钮，一律自己核对完亲手点。」</p>
+        <p><strong>两条新手注意事项（#P20#）：</strong>「最后补两条 kimi-webbridge 的硬注意：第一，新手不要碰<strong style="color:#e60000;font-weight:900;">敏感数据</strong>，比如修改投流、改价、上下架商品，前期只做查询动作，熟练之后再去操作业务后台；第二，不建议直接操作<strong style="color:#e60000;font-weight:900;">强风控平台</strong>——也就是明确不允许别人爬数据的网站，比如生意参谋、小红书、淘宝网，新手别直接拿它去跑。」</p>
       </div>
     </section>
 
     <section id="mcp-cli" aria-labelledby="mcp-cli-heading">
-      <span class="ai-intern-time">⏱ 28:00 – 42:00 · 对应 PPT P17–P23</span>
-      <h2 id="mcp-cli-heading">4. 路线三：MCP 与 CLI（腾讯文档查菜单 + 抖音）</h2>
+      <span class="ai-intern-time">⏱ 28:00 – 42:00 · 对应 PPT P22–P27</span>
+      <h2 id="mcp-cli-heading">4. 路线三：直接连上软件取数（腾讯文档查菜单 + 抖音）</h2>
 
       <div class="speech-card">
-        <div class="speech-card-meta"><span>P17–P18 大白话懂 MCP</span><span>2 分钟</span></div>
-        <p><strong>口播：</strong>「前面两条路，要么自己下表，要么开浏览器点网页。第三条路更省事：连浏览器窗口都不用弹出来。别被 MCP 这三个英文字母吓住，把它想成墙上的<strong>官方标准插座</strong>：腾讯文档留了个插座，Qoder 插上授权一次，以后不用翻群找链接，直接问它就能后台直读最新内容。」</p>
+        <div class="speech-card-meta"><span>P21–P22 举手互动 + 先痛点后插座比喻</span><span>3 分钟</span></div>
+        <div class="speech-cue">🙋 <strong>破局举手互动（#P21#）：</strong>「前面两条路，要么自己下表，要么开浏览器点网页。进第三条路前先问一句：平时每天至少要打开一次腾讯文档——不管是查菜单、填表还是看进度——的同事举个手？（扫一圈）几乎全场都在用，那下面这招你们回去立刻能用上。」</div>
+        <p><strong>先痛点后翻译（#P22#）：</strong>「每次去腾讯文档找份表、或者中午快吃饭看公司菜单，是不是都得翻群找链接、点开加载、再复制粘贴，文档一更新又得重来？第三条路更省事，连浏览器窗口都不用弹出来。你在外面可能会听到 MCP、CLI 这些英文词，对咱们用的人来说其实是一回事——就是给软件插上个<strong>官方标准插座</strong>。授权一次，以后不用翻群找链接，直接问 WorkBuddy 一句话，它后台直读最新内容。」</p>
       </div>
 
       <div class="speech-card">
-        <div class="speech-card-meta"><span>P19–P20 🎬 现场实操 Demo 3 + 三步配通</span><span>查公司菜单 · 6 分钟</span></div>
-        <p><strong>现场实操（P19）：</strong>「来个全公司每个人每天都用得上的真场景——查公司菜单！咱们公司菜单在腾讯文档上，以前中午快吃饭了还得去群里翻链接。现在 Qoder 连上了腾讯文档 MCP，我直接问它一句：“帮我用腾讯文档查一下今天的公司菜单，告诉我中午有什么菜。”大家看，几秒钟直接列出来了——而且这就是一会儿给大家留的小作业。」</p>
-        <p><strong>三步配通（P20）：</strong>「配起来不复杂，资料区给了现成指引，总共三步：打开 Qoder MCP 配置入口 → 扫码授权一次自己的腾讯文档账号 → 问一句公司菜单验证。配一次，以后你名下能看的腾讯文档都能直接读。」</p>
-        <div class="speech-cue">🛡️ <strong>兜底口令：</strong>若现场网络或授权超时，直接展示课前跑通的查公司菜单记录。</div>
+        <div class="speech-card-meta"><span>P23–P24 🎬 现场真跑 Demo 2 + 三步配通</span><span>查公司菜单 · 7 分钟</span></div>
+        <p><strong>现场真跑（#P23#）：</strong>「来咱们今天第二个现场真跑——查公司菜单！我直接粘贴发给 WorkBuddy：“帮我用腾讯文档查一下今天的公司菜单，告诉我中午有什么菜。”」</p>
+        <div class="speech-cue">⏳ <strong>等待期垫话 + 延伸到工作表：</strong>「趁它这几秒去读文档，顺带说一句：拿菜单演示，是因为全公司每个人都有权限，一会儿小作业回去就能直接复现；但连上之后绝不只是查午饭——你名下能看的部门排班表、项目进度表、周报汇总表，全都能这么一句话直接查。（展示结果）看，几秒钟中午的菜全列出来了！」</div>
+        <p><strong>三步配通（#P24#）：</strong>「配起来不复杂，资料区留好了步骤，总共三步：打开 WorkBuddy MCP 配置入口 → 扫码授权一次自己的公司腾讯文档账号 → 问一句公司菜单验证。配一次，以后你名下能看的文档都能直接读。」</p>
+        <div class="speech-cue">🛡️ <strong>兜底口令：</strong>若现场网络或授权超时，直接切提前跑通的查公司菜单记录或录屏。</div>
       </div>
 
       <div class="speech-card">
-        <div class="speech-card-meta"><span>P21–P23 抖音 CLI 开眼界（弹性）+ 对号入座互动</span><span>6 分钟</span></div>
-        <p><strong>CLI 展示（P21，弹性可压）：</strong>「顺带给大家开个眼界，叫 CLI，也就是命令行工具。听着很极客，其实你根本不用自己背命令，电脑装好工具后告诉 Qoder 你要什么，它会自己敲命令去拉数。比如这是我用「抖音 CLI」跑出来的真实记录，一行指令直接把数据拉回来，比点网页快得多。今天不要求大家背它，先知道有这条捷径。」</p>
-        <p><strong>一句话区分（P22，弹性可压）：</strong>「日常办公软件像腾讯文档，优先找 MCP；遇到抖音这类业务平台要批量拉大块数据，看有没有现成 CLI。对咱们大多数岗位，先把腾讯文档 MCP 用通就够香了。」</p>
-        <div class="speech-cue">💭 <strong>停顿互动（P23）：</strong>「三条路全演示完了，停 5 秒。每个人脑子里想一件自己每周最烦的数据活，对号入座一下：它该走本地文件、浏览器控制，还是直接连 MCP？」</div>
+        <div class="speech-card-meta"><span>P25–P26 抖音拓展案例（弹性）+ 对号入座互动</span><span>4.5 分钟</span></div>
+        <p><strong>同一条路拓展（#P25#，弹性可压）：</strong>「顺带看一个同一条路上的拓展例子：平时在网页一页一页翻抖音数据、复制粘贴整理，拉几十条动辄半小时。只要电脑装好现成的抖音工具（CLI），你根本不用自己背命令，直接跟 WorkBuddy 说人话，它自己在后台敲命令把整张表拉回来。和刚才连腾讯文档一样，都是“连上工具直接拿数”，今天大家先混个眼熟，以后需要批量拉数时再让 WorkBuddy 帮你用。」</p>
+        <div class="speech-cue">💭 <strong>停顿互动（#P26#）：</strong>「三条路全讲完了，停 5 秒。每个人脑子里想一件自己每周最烦的数据活，对号入座一下：它该走本地文件、浏览器控制，还是直接连软件？」</div>
       </div>
     </section>
 
     <section id="wrap-up" aria-labelledby="wrap-up-heading">
-      <span class="ai-intern-time">⏱ 42:00 – 60:00 · 对应 PPT P24–P28（含 10 分钟答疑）</span>
+      <span class="ai-intern-time">⏱ 42:00 – 60:00 · 对应 PPT P28–P31（含 10 分钟答疑）</span>
       <h2 id="wrap-up-heading">5. 选型速查、三条铁律与 15 分钟小作业</h2>
 
       <div class="speech-card">
-        <div class="speech-card-meta"><span>P24–P26 速查表 + 三条铁律 + 一句话带走</span><span>5 分钟</span></div>
-        <p><strong>速查与铁律：</strong>「拿到数据别纠结，按 P24 这张表选路：在电脑里就给路径；在网页后台没接口就上 <code>kimi-webbridge</code>；在腾讯文档这种有接口的软件里直接走 MCP。临散场带走三条铁律：<strong>① 文件给路径别粘贴；② <code>kimi-webbridge</code> 和固定浏览器写死进 <code>AGENTS.md</code>；③ 进后台只看不乱点提交。</strong>」</p>
+        <div class="speech-card-meta"><span>P27–P28 速查表 + 三条铁律</span><span>4.5 分钟</span></div>
+        <p><strong>一张表选路（#P27#）：</strong>「以后拿到数据别纠结，按这张表选路就行：现成文件在电脑里就给路径；网页后台没接口就上 Kimi 扩展；腾讯文档、抖音这种有直连通道的，配一次直接问。」</p>
+        <p><strong>三条保命铁律（#P28#）：</strong>「临散场只记这三条铁律，能避开 80% 的坑：<strong>① 大表格给路径别复制粘贴；② <code>kimi-webbridge</code> 和固定浏览器写死进 <code>AGENTS.md</code>；③ 进业务后台只看不乱点提交。</strong>」</p>
       </div>
 
       <div class="speech-card">
-        <div class="speech-card-meta"><span>P27–P28 课后 15 分钟小作业 + 10 分钟答疑</span><span>收尾通关 · 12.5 分钟</span></div>
-        <p><strong>布置小作业（P27）：</strong>「今天的课后 15 分钟小作业特别简单、特别实用：回到工位打开 Qoder，照着资料区连上腾讯文档 MCP，问它一句“今天公司菜单吃什么”。只要它把今天中午的菜列出来了，截张图发课程群就算通关，明天中午吃饭前就能直接用上！」</p>
-        <div class="speech-cue">🎤 <strong>进入答疑（P28，10 分钟）：</strong>「正课到这就讲完了，接下来 10 分钟答疑，大家手头有什么奇怪格式的数据或系统，随便问。」</div>
+        <div class="speech-card-meta"><span>P29–P30 课后 15 分钟小作业 + 10 分钟答疑</span><span>收尾通关 · 13.5 分钟</span></div>
+        <p><strong>布置小作业（#P29#）：</strong>「今天的课后 15 分钟小作业特别简单、特别实用：回到工位打开 WorkBuddy，照着右栏「资料区」连上腾讯文档，问它一句“今天公司菜单吃什么”。只要它把中午的菜列出来了，截张图发课程群就算通关，明天中午吃饭前就能直接用上！」</p>
+        <div class="speech-cue">🎤 <strong>进入答疑（#P30#，10 分钟）：</strong>「正课到这就讲完了，接下来 10 分钟答疑，大家手头有什么奇怪格式的数据或系统，随便问。」</div>
       </div>
     </section>
   </div>
@@ -146,12 +157,12 @@
           <div><strong>2. 路线一：本地文件（抖动巴下表给路径）</strong> — 待同步现场录音逐字稿…</div>
         </li>
         <li class="transcript-item">
-          <button type="button" class="transcript-ts" data-seek="780" disabled>13:00</button>
+          <button type="button" class="transcript-ts" data-seek="720" disabled>12:00</button>
           <div><strong>3. 路线二：浏览器控制（kimi-webbridge 与防坑）</strong> — 待同步现场录音逐字稿…</div>
         </li>
         <li class="transcript-item">
-          <button type="button" class="transcript-ts" data-seek="1680" disabled>28:00</button>
-          <div><strong>4. 路线三：MCP 与 CLI（腾讯文档查菜单 + 抖音）</strong> — 待同步现场录音逐字稿…</div>
+          <button type="button" class="transcript-ts" data-seek="1650" disabled>27:30</button>
+          <div><strong>4. 路线三：直接连上软件取数（腾讯文档查菜单 + 抖音）</strong> — 待同步现场录音逐字稿…</div>
         </li>
         <li class="transcript-item">
           <button type="button" class="transcript-ts" data-seek="2520" disabled>42:00</button>
@@ -161,61 +172,86 @@
     </div>
   </div>
 
-  <!-- ==================== TAB 3：总结（核心速查 + 三条铁律 + 15 分钟作业打卡） ==================== -->
+  <!-- ==================== TAB 3：总结（金字塔极简版） ==================== -->
   <div id="tab-panel-summary" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-summary" data-tab-panel="summary" hidden>
     <div class="ai-intern-callout">
-      <p><strong>第 2 周一句话核心：</strong>把数据喂顺了，AI 实习生才算真正上岗——能给<strong>本地文件路径</strong>就别复制粘贴，没接口的网页用 <strong>kimi-webbridge</strong>（并在 <code>AGENTS.md</code> 里写死防跑偏），常用软件直接走 <strong>MCP / CLI</strong>。</p>
+      <p><strong>核心结论：</strong>把数据喂顺了，AI 实习生才算真上岗——按数据位置选对路，再守住 3 条避坑线。</p>
     </div>
 
-    <h3>1. 把数据给到 Agent 的 3 条路速查</h3>
+    <h3>一、3 条给数据路线（由易到难）</h3>
     <div class="ai-intern-grid">
       <div class="ai-intern-tile is-green">
-        <strong>① 本地文件（最稳零门槛）</strong>
-        <p>从抖动巴等后台导出表格后，直接把<strong>文件路径</strong>发给 Qoder，适合一次性分析、大表格与现成文件。</p>
+        <strong>1. 本地文件</strong>
+        <p>下表后直接给路径，最稳零配置。</p>
       </div>
       <div class="ai-intern-tile is-yellow">
-        <strong>② 浏览器控制（kimi-webbridge）</strong>
-        <p>接管已登录浏览器，让 Qoder 自己进抖动巴「唯品商品综合分析」拿数；适合没接口的网页后台。</p>
+        <strong>2. Kimi 控浏览器</strong>
+        <p>接管已登录网页，专治没接口的后台。</p>
       </div>
       <div class="ai-intern-tile is-green">
-        <strong>③ MCP / CLI（直连取数）</strong>
-        <p>连网页都不用开：腾讯文档等常用办公软件优先用 MCP；抖音等平台批量拉数可看 CLI。</p>
+        <strong>3. 直连软件 / 工具</strong>
+        <p>授权一次，后台直读腾讯文档或拉抖音数。</p>
       </div>
     </div>
 
-    <h3>2. 带走 3 条实战避坑铁律</h3>
+    <h3>二、3 条避坑铁律</h3>
     <ul>
-      <li><strong>文件尽量给路径：</strong>不要把大 Excel 全选复制粘贴进聊天框，也不要截一堆长图，直接拖入或复制文件路径，避免截断和串行。</li>
-      <li><strong>把浏览器规矩写死进 <code>AGENTS.md</code>：</strong>防止重启电脑后 <code>kimi-webbridge</code> 挂掉导致 Qoder 乱路由到其他浏览器（直接去「资料区」复制现成 3 条规矩）。</li>
-      <li><strong>进业务后台只看不乱点：</strong>查数、筛选、导出表格放心交给它；改价格、删数据、审核、提交发布一律人手确认后点。</li>
+      <li><strong>文件给路径：</strong>大表别复制粘贴、别截长图。</li>
+      <li><strong>规矩进手册：</strong>把 Kimi 扩展与固定浏览器写死进 <code>AGENTS.md</code>。</li>
+      <li><strong>后台只看不改：</strong>查数下载交给 AI，修改提交一律人手点。</li>
     </ul>
 
-    <h3>3. 课后 15 分钟小作业打卡：连腾讯文档查「公司菜单」</h3>
-    <fieldset class="practice-checklist">
-      <legend>不求复杂，15 分钟跑通这件天天用得上的小事</legend>
-      <label><input type="checkbox"><span>在 Qoder 里按指引配置并扫码授权<strong>腾讯文档 MCP</strong>（约 5 分钟）。</span></label>
-      <label><input type="checkbox"><span>发送测试话术：「帮我用腾讯文档查一下今天/本周的公司菜单」，成功看到菜品列表。</span></label>
-      <label><input type="checkbox"><span>把 Qoder 返回的菜单结果截张图发到课程群打卡通关。</span></label>
-      <label><input type="checkbox"><span>（加分项）把「资料区」里的浏览器硬规矩粘进第 1 课建好的 <code>AGENTS.md</code>，防止以后用 <code>kimi-webbridge</code> 跑偏。</span></label>
-    </fieldset>
-
-    <p class="ai-intern-tip"><strong>下周第 3 周预告：</strong>带教立规矩——把你反复提醒它的经验写成岗位 SOP，再把跑顺的多步流程存成一键复用的 Skill！</p>
+    <p class="ai-intern-tip"><strong>课后 15 分钟作业：</strong>照「资料区」连上腾讯文档，查一次今天公司菜单，截图发群打卡。</p>
   </div>
 
-  <!-- ==================== TAB 4：资料区（课上与课后一键复制提示词与规矩） ==================== -->
+  <!-- ==================== TAB 4：资料区（配置指引 + 一键复制提示词与规矩） ==================== -->
   <div id="tab-panel-materials" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-materials" data-tab-panel="materials" hidden>
     <div class="ai-intern-callout">
-      <p><strong>本课拿走即用物料：</strong>下面 4 段内容均支持一键复制，直接粘贴进 Qoder 或追加到你的 <code>AGENTS.md</code> 就能用。</p>
+      <p><strong>本课拿走即用物料：</strong>包含 4 份课上真实 WorkBuddy 实操对话记录、腾讯文档与 Kimi 浏览器扩展安装指引，以及支持一键复制的规矩与提示词。</p>
     </div>
 
-    <h3>1. 写入 <code>AGENTS.md</code> 的浏览器防跑偏硬规矩（强烈推荐）</h3>
+    <h3>1. 真实 WorkBuddy 实操对话记录（点击查看完整过程）</h3>
+    <ul>
+      <li><a href="https://workbuddy.link/p/2ZnY0BJvbbIKKFxGWyPHNz?shareId=7c561ef8-b553-44ef-a111-78af06f3b25c&amp;ext2=copy_link" target="_blank" rel="noopener noreferrer">【WorkBuddy】week2_1：使用 kimi-webbridge</a></li>
+      <li><a href="https://workbuddy.link/p/IHpZVhaIyQYxhsClDIdsqF?shareId=8c9b5022-65af-41a3-8b78-f1d5831c174f&amp;ext2=copy_link" target="_blank" rel="noopener noreferrer">【WorkBuddy】week2_2：安装 kimi-webbridge</a></li>
+      <li><a href="https://workbuddy.link/p/CtiuvDdMRg8H4cVZR4TkVR?shareId=2eea3d3a-af2b-4986-8a80-8a53798d77cb&amp;ext2=copy_link" target="_blank" rel="noopener noreferrer">【WorkBuddy】week2_3：连接腾讯文档</a></li>
+      <li><a href="https://workbuddy.link/p/tZuJmYLlV9tFZNT2VKKaer?shareId=5c738244-2d16-42a2-a03a-2fac360e4f70&amp;ext2=copy_link" target="_blank" rel="noopener noreferrer">【WorkBuddy】week2_4：连接抖音</a></li>
+    </ul>
+
+    <h3>2. 课后 15 分钟作业必看：腾讯文档 MCP 接入 3 步指引</h3>
+    <ol>
+      <li><strong>打开 WorkBuddy MCP 配置入口：</strong>打开 WorkBuddy 设置中的 MCP 管理页面，选择添加「腾讯文档」服务（完整操作过程可参考上方 <a href="https://workbuddy.link/p/CtiuvDdMRg8H4cVZR4TkVR?shareId=2eea3d3a-af2b-4986-8a80-8a53798d77cb&amp;ext2=copy_link" target="_blank" rel="noopener noreferrer">week2_3：连接腾讯文档</a> 对话记录）。</li>
+      <li><strong>扫码授权一次：</strong>按弹窗提示用自己的公司账号扫码登录腾讯文档，勾选允许查看文档即可（全程使用你自己的权限，不会越权）。</li>
+      <li><strong>发一句话验证：</strong>回到 WorkBuddy 对话框，复制下方第 7 段的查菜单话术发送，能列出当天菜品即表示彻底配通。</li>
+    </ol>
+
+    <h3>3. 路线二安装指引：Kimi 浏览器扩展（原 kimi-webbridge）7 步上手</h3>
+    <p>官网地址：<a href="https://www.kimi.ai/products/kimi-browser-extension" target="_blank" rel="noopener noreferrer">https://www.kimi.ai/products/kimi-browser-extension</a>（原 <code>kimi-webbridge</code>，后续简称「Kimi 扩展」）。</p>
+    <ol>
+      <li><strong>打开官网：</strong>在浏览器中打开上方 Kimi Browser Extension 官网。</li>
+      <li><strong>点击红框处进入手动安装：</strong>点击按钮下方红框中的 <code>Can't reach the store? Install manually</code>。
+        <img src="/assets/courses/ai-intern/kimi-ext-step1-site.png" alt="Kimi 浏览器扩展官网截图：点击红框处 Can't reach the store? Install manually" loading="lazy" style="display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid rgba(15,23,42,0.1);margin:10px 0 14px;">
+      </li>
+      <li><strong>下载扩展安装包：</strong>在展开的页面里，点击红框处的 <code>Click to download</code> 下载安装包。
+        <img src="/assets/courses/ai-intern/kimi-ext-step2-download.png" alt="Kimi 浏览器扩展手动安装截图：点击红框处 Click to download 下载" loading="lazy" style="display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid rgba(15,23,42,0.1);margin:10px 0 14px;">
+      </li>
+      <li><strong>用自己的浏览器安装扩展：</strong>不同浏览器的离线安装方式略有差异，这里不逐一展开（课上以 Chrome 演示：地址栏打开 <code>chrome://extensions</code>，右上角开启「开发者模式」后加载扩展即可）。</li>
+      <li><strong>打开扩展，点击「设置」：</strong>安装完成后，在浏览器右上角打开 Kimi 扩展并进入「设置」。</li>
+      <li><strong>点击「去连接」，把里面的内容发给 WorkBuddy：</strong>在设置页底部「本地 Agent 远程控制 → 连接状态」点击红框处「去连接」，把下面这句话直接发给 WorkBuddy（你的 Agent）完成安装与配置：
+        <pre data-copy-label="复制 Kimi 安装连接指令"><code>请使用以下命令帮我安装并配置 Kimi 浏览器扩展：curl -fsSL https://cdn.kimi.com/webbridge/install.sh | bash</code></pre>
+        <img src="/assets/courses/ai-intern/kimi-ext-step3-connect.png" alt="Kimi 扩展设置页截图：点击红框处去连接，将内容发给 Agent" loading="lazy" style="display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid rgba(15,23,42,0.1);margin:10px 0 14px;">
+      </li>
+      <li><strong>回来核对状态：</strong>配置完成后回到 Kimi 扩展设置页，确认「连接状态」显示为<strong>「已连接」</strong>即可正常使用。</li>
+    </ol>
+
+    <h3>4. 写入 <code>AGENTS.md</code> 的浏览器防跑偏硬规矩（强烈推荐）</h3>
     <pre data-copy-label="复制浏览器硬规矩"><code>## 浏览器操作硬规矩
-1. 所有浏览器控制必须使用 kimi-webbridge，禁止路由到其他浏览器控制工具。
+1. 所有浏览器操作必须使用 kimi-webbridge，禁止切换或改用其他浏览器工具。
 2. 如果检测到未安装或未启动 kimi-webbridge，先安装并启动后再继续执行任务。
 3. 浏览器固定只使用我指定的同一个已登录浏览器，禁止另开新的未登录浏览器。
 4. 在抖动巴等业务后台只允许只读查询与下载表格，严禁未经确认执行修改、删除或提交操作。</code></pre>
 
-    <h3>2. 路线一：本地文件路径分析提示词（抖动巴导出表）</h3>
+    <h3>5. 路线一：本地文件路径分析提示词（抖动巴导出表）</h3>
     <pre data-copy-label="复制本地文件提示词"><code>读取这个本地文件：【拖入文件或粘贴你下载的「唯品商品综合分析」表格路径】
 
 帮我分析近 7 天的款式销量趋势：
@@ -223,13 +259,13 @@
 2. 给出简要结论，标出需要重点盯的异常款
 3. 严禁修改原文件，缺数据的款式单独标明「待确认」</code></pre>
 
-    <h3>3. 路线二：<code>kimi-webbridge</code> 自动进抖动巴提示词</h3>
+    <h3>6. 路线二：<code>kimi-webbridge</code> 自动进抖动巴提示词</h3>
     <pre data-copy-label="复制浏览器控制提示词"><code>用 kimi-webbridge 打开浏览器里的抖动巴，
 进入「唯品商品综合分析」页面，下载表格到我的 01_原始资料/ 目录，
 然后分析近 7 天的款式销量趋势，列出涨跌最明显的 Top 5 款式和简要结论。
 （注意：只做查询与下载，不要点击任何修改或提交按钮。）</code></pre>
 
-    <h3>4. 路线三：课后小作业 · 腾讯文档 MCP 查公司菜单话术</h3>
+    <h3>7. 路线三：课后小作业 · 腾讯文档查公司菜单话术</h3>
     <pre data-copy-label="复制查菜单话术"><code>帮我用腾讯文档查一下今天的公司菜单，告诉我中午有什么菜。</code></pre>
   </div>
 </div>

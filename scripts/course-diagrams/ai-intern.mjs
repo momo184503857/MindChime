@@ -15,6 +15,15 @@ function InternDiagram({ cards, flow }) {
   }));
 }
 
+function renderRichNodes(text = '') {
+  const parts = String(text).split(/(==[^=]+==)/g);
+  return parts.map((part, i) =>
+    part.startsWith('==') && part.endsWith('==')
+      ? createElement('span', { key: i, className: 'ppt-sync-hl', style: { display: 'inline', color: '#e60000', fontWeight: 900 } }, part.slice(2, -2))
+      : part,
+  );
+}
+
 function SlideSyncDiagram({ slides, totalSlides }) {
   return createElement('div', { className: 'ppt-sync-stack', 'data-ppt-sync-group': 'true' }, slides.map((slide) => {
     const idx = slide._index;
@@ -40,14 +49,14 @@ function SlideSyncDiagram({ slides, totalSlides }) {
     }
     if (slide.list) {
       bodyChildren.push(createElement('ul', { key: 'list', className: 'ppt-sync-list' },
-        slide.list.map((item, i) => createElement('li', { key: i }, item)),
+        slide.list.map((item, i) => createElement('li', { key: i }, renderRichNodes(item))),
       ));
     }
     if (slide.cards) {
       bodyChildren.push(createElement('div', { key: 'cards', className: 'ppt-sync-cards' },
         slide.cards.map((c, i) => createElement('div', { key: i, className: `ppt-sync-card ${c.tone || ''}` },
-          createElement('strong', null, c.title),
-          createElement('p', null, c.body),
+          createElement('strong', null, renderRichNodes(c.title)),
+          createElement('p', null, renderRichNodes(c.body)),
         )),
       ));
     }
@@ -88,6 +97,11 @@ function SlideSyncDiagram({ slides, totalSlides }) {
     }
     if (slide.code) {
       bodyChildren.push(createElement('pre', { key: 'code', className: 'ppt-sync-code' }, createElement('code', null, slide.code)));
+    }
+    if (slide.image) {
+      bodyChildren.push(createElement('figure', { key: 'image', className: 'ppt-sync-figure' },
+        createElement('img', { src: slide.image.src, alt: slide.image.alt || slide.title, loading: 'lazy' }),
+      ));
     }
     if (slide.note) {
       bodyChildren.push(createElement('div', { key: 'note', className: 'ppt-sync-note' }, slide.note));
@@ -138,11 +152,11 @@ const week1SyncedDiagrams = Object.fromEntries(
 const indexedWeek2Slides = week2Slides.map((s, i) => ({ ...s, _index: i }));
 
 const week2SectionMeta = [
-  ['intro', '开场与 3 条路线图（PPT P01–P04）'],
-  ['local-file', '路线一：本地文件给路径（PPT P05–P09）'],
-  ['browser-control', '路线二：kimi-webbridge 与防坑（PPT P10–P16）'],
-  ['mcp-cli', '路线三：腾讯文档 MCP 与抖音 CLI（PPT P17–P23）'],
-  ['wrap-up', '选型速查、铁律与查公司菜单作业（PPT P24–P28）'],
+  ['intro', '开场与 3 条路线图（PPT P01–P05）'],
+  ['local-file', '路线一：本地文件给路径（PPT P06–P10）'],
+  ['browser-control', '路线二：Kimi 扩展安装、实操与防坑（PPT P11–P21）'],
+  ['mcp-cli', '路线三：直接连上软件取数（PPT P22–P27）'],
+  ['wrap-up', '选型速查、铁律与查公司菜单作业（PPT P28–P31）'],
 ];
 
 const week2SyncedDiagrams = Object.fromEntries(

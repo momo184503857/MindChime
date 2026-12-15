@@ -59,6 +59,7 @@ html, body {
 .slide.is-cover .slide-eyebrow { color: #ff7a63; }
 .slide-main {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -307,6 +308,30 @@ html, body {
 .slide.is-cover .slide-foot {
   border-top-color: rgba(255, 255, 255, 0.14);
   color: #71717a;
+}
+.slide .slide-hl {
+  display: inline;
+  color: #dc2626;
+  font-weight: 800;
+}
+.slide-figure {
+  margin: 0;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.slide-figure img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 .deck-hud {
   position: fixed;

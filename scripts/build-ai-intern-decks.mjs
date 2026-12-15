@@ -4,6 +4,7 @@ import { week1Slides } from './ai-intern-week1-slides.mjs';
 import { week2Slides } from './ai-intern-week2-slides.mjs';
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const renderRich = (s = '') => esc(s).replace(/==([^=]+)==/g, '<strong class="slide-hl" style="color:#e60000;font-weight:900;">$1</strong>');
 
 const decks = [
   {
@@ -192,9 +193,9 @@ function renderSlide(slide, idx, total, courseTitle) {
     if (slide.lead) parts.push(`<p class="slide-lead">${esc(slide.lead)}</p>`);
   }
   if (slide.quote) parts.push(`<div class="slide-quote">${esc(slide.quote)}</div>`);
-  if (slide.list) parts.push(`<ul class="slide-list">${slide.list.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`);
+  if (slide.list) parts.push(`<ul class="slide-list">${slide.list.map(i => `<li>${renderRich(i)}</li>`).join('')}</ul>`);
   if (slide.cards) {
-    parts.push(`<div class="slide-cards">${slide.cards.map(c => `<div class="slide-card ${c.tone || ''}"><h3>${esc(c.title)}</h3><p>${esc(c.body).replace(/\n/g, '<br>')}</p></div>`).join('')}</div>`);
+    parts.push(`<div class="slide-cards">${slide.cards.map(c => `<div class="slide-card ${c.tone || ''}"><h3>${renderRich(c.title)}</h3><p>${renderRich(c.body).replace(/\n/g, '<br>')}</p></div>`).join('')}</div>`);
   }
   if (slide.steps) {
     parts.push(`<div class="slide-steps">${slide.steps.map(st => `<div class="slide-step"><div class="slide-step-num">${esc(st.num)}</div><h3>${esc(st.title)}</h3><p>${esc(st.body)}</p></div>`).join('')}</div>`);
@@ -212,6 +213,9 @@ function renderSlide(slide, idx, total, courseTitle) {
   }
   if (slide.code) {
     parts.push(`<pre class="slide-code"><code>${esc(slide.code)}</code></pre>`);
+  }
+  if (slide.image) {
+    parts.push(`<figure class="slide-figure"><img src="${esc(slide.image.src)}" alt="${esc(slide.image.alt || slide.title)}" loading="lazy"></figure>`);
   }
   if (slide.note) {
     parts.push(`<div class="slide-note"><strong>讲师提示：</strong>${esc(slide.note)}</div>`);

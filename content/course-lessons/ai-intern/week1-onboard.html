@@ -175,79 +175,43 @@
     </div>
   </div>
 
-  <!-- ==================== TAB 3：总结（3 块核心总结 + 交互模板生成器 + 课后小尝试） ==================== -->
+  <!-- ==================== TAB 3：总结（金字塔极简版） ==================== -->
   <div id="tab-panel-summary" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-summary" data-tab-panel="summary" hidden>
     <div class="ai-intern-callout">
-      <p><strong>第 1 周 3 块核心总结：</strong>① <strong>搭工位</strong>（按输入→处理→输出建 <code>1+4</code> 目录，重点是 <code>AGENTS.md</code>）；② <strong>写准提示词</strong>（围绕「精准」写清目标与规则、输入资料、交付格式、禁止事项）；③ <strong>快进化</strong>（用 PDCA 循环精准反馈，让 AI 极速进化）。</p>
+      <p><strong>核心结论：</strong>把 AI 当实习生养——搭好工位、挑对活、说准要求，再靠反馈越用越顺手。</p>
     </div>
 
-    <h3>1. 挑活三标准 &amp; 红黄绿三区速查</h3>
-    <p>判断一件事适不适合交给 AI，看三个标准：<strong>规则明确（最重要）</strong> + <strong>高频重复</strong> + <strong>可验收</strong>。</p>
+    <h3>三步上手骨架</h3>
     <div class="ai-intern-grid">
       <div class="ai-intern-tile is-green">
-        <strong>🟢 绿灯区：规则很明确</strong>
-        <p>立刻交给 AI（选款初筛、合并退款表算退货率、洗水唛核对）。</p>
+        <strong>1. 搭工位</strong>
+        <p>建 <code>1+4</code> 目录，根目录放 <code>AGENTS.md</code>（模板见资料区）。</p>
       </div>
       <div class="ai-intern-tile is-yellow">
-        <strong>🟡 黄灯区：规则半明确</strong>
-        <p>暂时先放一放（写商品标题、过款复盘提纲）。</p>
+        <strong>2. 挑活派活</strong>
+        <p>选<strong>规则明确 + 高频重复</strong>的小活，按四要素写准提示词。</p>
       </div>
-      <div class="ai-intern-tile is-red">
-        <strong>🔴 红灯区：规则很不明确</strong>
-        <p>先沉淀规矩再交（后台改价/下架/投流节奏，写成 SOP 后也可变绿灯）。</p>
+      <div class="ai-intern-tile is-green">
+        <strong>3. PDCA 进化</strong>
+        <p>结果不对就精准指出差在哪，改一轮立刻变准。</p>
       </div>
     </div>
 
-    <h3>2. 建 1+4 工位并一键生成 <code>AGENTS.md</code></h3>
-    <p>下载注册 <a href="https://www.workbuddy.cn/" target="_blank" rel="noopener">WorkBuddy</a>，建专属文件夹（含 <code>01_原始资料/</code>、<code>02_方法与SOP/</code>、<code>03_成品输出/</code>、<code>04_交接记录/</code>），在根目录新建 <code>AGENTS.md</code>，填下面 3 行即可一键生成（或直接让 AI 帮你初始化）：</p>
-    <form data-intern-template="intern-profile" hidden>
-      <div class="finish-work-inputs">
-        <label>我的岗位 / 业务方向<input type="text" name="role" placeholder="例如：电商运营（日常负责选款初筛与过款看数据）" required></label>
-        <label>我最常处理的资料类型<input type="text" name="inputs" placeholder="例如：平台商品导出表、退货率表、已操作款号表" required></label>
-        <label>我希望它的汇报风格<input type="text" name="style" placeholder="例如：结论放最前、用表格分组、每条淘汰款写明原因" required></label>
-      </div>
-      <button type="submit" class="finish-work-button">生成 AGENTS.md 内容</button>
-    </form>
-    <p role="status" data-template-status></p>
-    <pre data-template-output data-copy-label="复制 AGENTS.md" hidden><code></code></pre>
-
-    <h3>3. 精准四要素派活指令生成器（目标 + 输入 + 格式 + 禁止事项）</h3>
-    <p>把原始表格放进 <code>01_原始资料/</code>，填下面 3 项生成可直接复制的派活指令（自动内置「禁止事项」）：</p>
-    <form data-intern-template="first-task" hidden>
-      <div class="finish-work-inputs">
-        <label>目标与规则（核心输出）：筛什么、淘汰线是什么？<input type="text" name="goal" placeholder="例如：筛出本周优先上新的高利润候选款，排除退货率>70%、老款库存<30且断码、已做过、不应季" required></label>
-        <label>资料（输入）：读 01_原始资料/ 里的哪几份表？<input type="text" name="files" placeholder="例如：01_原始资料/ 里的《商品综合表.xlsx》和《已做款号表.xlsx》" required></label>
-        <label>交付格式：在 03_成品输出/ 交出什么成品？<input type="text" name="output" placeholder="例如：03_成品输出/选款初筛_v1.xlsx（分优先候选 / 待确认新款 / 已淘汰及原因三页）" required></label>
-      </div>
-      <button type="submit" class="finish-work-button">生成派活指令</button>
-    </form>
-    <p role="status" data-template-status></p>
-    <pre data-template-output data-copy-label="复制派活指令" hidden><code></code></pre>
-    <p class="finish-work-note">💡 觉得自己老说不清楚需求？随时翻阅 <a href="../elective-prompt/">选修 1《怎么把话说到位》</a> 当随身手册。</p>
-
-    <h3>4. PDCA 快进化心法</h3>
-    <ul>
-      <li><strong>PDCA 循环：</strong>P 计划（写精准提示词） → D 执行（AI 交出 v1） → C 检查（对了就结束！） → A 反馈（精准指出 P 和 C 哪里对不上，回到 P 再跑一轮）。</li>
-      <li><strong>牢记两句话：</strong>大部分时候不是 AI 太蠢，而是需求没说精准；只要在电脑屏幕上能操作的事，AI 就能帮你做。</li>
-    </ul>
-
-    <h3>5. 课后小尝试打卡</h3>
-    <fieldset class="practice-checklist">
-      <legend>不求一次完美，先迈出第一步</legend>
-      <label><input type="checkbox"><span>从日常工作里挑出 1 件同时满足<strong>高频重复 + 规则明确 + 可验收</strong>的事。</span></label>
-      <label><input type="checkbox"><span>注册打开 WorkBuddy，建好 <code>1+4</code> 目录并初始化 <code>AGENTS.md</code>，试着让 AI 跑一次（做成最好，做不成也学到了新东西！）。</span></label>
-    </fieldset>
-
-    <p class="ai-intern-tip"><strong>下周第 2 周预告：</strong>给实习生「发门禁、配软件」——连上腾讯文档、工作邮箱，正式带它进「抖动巴」查数！</p>
+    <p class="ai-intern-tip"><strong>课后行动：</strong>打开 WorkBuddy 建好目录与 <code>AGENTS.md</code>，挑 1 件重复小活跑通一次。</p>
   </div>
 
   <!-- ==================== TAB 4：资料区（课后可直接复制使用的提示词） ==================== -->
   <div id="tab-panel-materials" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-materials" data-tab-panel="materials" hidden>
     <div class="ai-intern-callout">
-      <p><strong>本课拿走即用资料：</strong>第 1 周不需要复杂模板，直接复制下面两段提示词（把 <code>【】</code> 里的内容换成你自己的工作），发给 WorkBuddy 就能直接开工。</p>
+      <p><strong>本课拿走即用资料：</strong>包含课上真实 WorkBuddy 新建实习生对话记录，以及两段可直接复制改字的提示词，发给 WorkBuddy 就能直接开工。</p>
     </div>
 
-    <h3>1. 一键初始化 <code>AGENTS.md</code> 提示词（建好 1+4 文件夹后发给 AI）</h3>
+    <h3>1. 真实 WorkBuddy 实操对话记录（点击查看完整过程）</h3>
+    <ul>
+      <li><a href="https://workbuddy.link/p/YkFijFN0CUNCfFITszp942?shareId=d6f1f3ab-0b28-4e35-98e5-a2137f2047a4&amp;ext2=copy_link" target="_blank" rel="noopener noreferrer">【WorkBuddy】week1：新建实习生</a></li>
+    </ul>
+
+    <h3>2. 一键初始化 <code>AGENTS.md</code> 提示词（建好 1+4 文件夹后发给 AI）</h3>
     <pre data-copy-label="复制初始化提示词"><code>请按照以下要求，帮我初始化当前文件夹的 AGENTS.md：
 
 - 我的岗位：【例如：电商运营】，主要负责：【例如：选款初筛与过款看数据】
@@ -260,7 +224,7 @@
   - 04_交接记录/：换新窗口时只读最新 1 份
 - 核心红线：【例如：缺数据一律标「待确认」，绝不瞎编；禁止删除原始数据】</code></pre>
 
-    <h3>2. 精准四要素派活提示词模板（选款初筛示范，可按业务改字）</h3>
+    <h3>3. 精准四要素派活提示词模板（选款初筛示范，可按业务改字）</h3>
     <pre data-copy-label="复制派活提示词"><code>① 目标与规则：筛出本周可优先上新的高利润候选款，按销量与趋势排序。
    - 淘汰：退货率 &gt; 70% / 老款库存 &lt; 30 且断码 / 已做过 / 非主力类目或不应季
    - 待确认：销量 &lt; 30 件的新款单列，不误杀
