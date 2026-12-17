@@ -1,69 +1,194 @@
-<div class="practice-lesson finish-work-intro prose">
-  <div class="practice-intro">
-    <p class="practice-label">第 3 周目标 · 带教立规矩</p>
-    <p>解决「每次干活都要重新说规矩、AI 老乱发挥」的痛点：把你的岗位经验写成「岗位 SOP」，再把跑顺的多步流程固化成可复用的 Skill。</p>
+<div class="practice-lesson finish-work-intro prose" data-lesson-tabs>
+  <div class="lesson-tabs-nav" role="tablist" aria-label="课时内容切换">
+    <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-speech" aria-controls="tab-panel-speech" aria-selected="true" data-tab-target="speech">发言稿</button>
+    <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-transcript" aria-controls="tab-panel-transcript" aria-selected="false" data-tab-target="transcript">录音稿</button>
+    <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-summary" aria-controls="tab-panel-summary" aria-selected="false" data-tab-target="summary">总结</button>
+    <button type="button" class="lesson-tab-btn" role="tab" id="tab-btn-materials" aria-controls="tab-panel-materials" aria-selected="false" data-tab-target="materials">资料区</button>
   </div>
 
-  <section id="sop-folder" aria-labelledby="sop-folder-heading">
-    <h2 id="sop-folder-heading">1. 别叫知识库，就建「岗位 SOP 文件夹」</h2>
-    <p>很多同事说「AI 不懂我们公司规矩」。其实换真人实习生也一样——你只口头说过一次，下周他照样忘。解决办法不是每次写超长提示词，而是在工位里建一个 <code>SOP/</code> 文件夹，把规矩落成文字。</p>
-    <p>一份好用的岗位 SOP 不需要长篇大论，写清 4 件事就够了：<strong>适用范围、核心规则（带编号）、禁止事项（红线）、历史旧规矩标明「已归档」</strong>。填下面几行，生成你的第一份 SOP 卡：</p>
-    <form data-intern-template="sop-card" hidden>
-      <div class="finish-work-inputs">
-        <label>SOP 主题<input type="text" name="topic" placeholder="例如：日常标题审核规范 / 周报汇总口径 / 售后分级处理" required></label>
-        <label>适用范围<input type="text" name="scope" placeholder="例如：本部门日常工作（不含 618 / 双 11 大促特例）" required></label>
-        <label>维护人 / 更新日期<input type="text" name="owner" placeholder="例如：张主管 · 2026-12" required></label>
-        <label>核心规则 1<input type="text" name="rule1" placeholder="例如：所有数据必须标注统计起止日期和来源表" required></label>
-        <label>核心规则 2<input type="text" name="rule2" placeholder="例如：未确认的参数或卖点禁止写入对外文案" required></label>
-        <label>禁止事项（红线）<input type="text" name="redline" placeholder="例如：禁止套用已过期的活动话术，禁止编造缺失数字" required></label>
+  <!-- ==================== TAB 1：发言稿（对齐 23 页 16:9 PPT） ==================== -->
+  <div id="tab-panel-speech" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-speech" data-tab-panel="speech">
+    <div class="practice-intro">
+      <p class="practice-label">讲师推荐发言稿 · 50 分钟实操分享 + 10 分钟答疑（23 页精简投屏 PPT）</p>
+      <p>承接第 1 周的 1+4 工位与第 2 周的拿数路线，本节专攻中间的「处理（f）」：统一用 <strong>skills</strong> 称呼执行流程（人叫 SOP，AI 叫 skills，本质是同一套东西）。核心原则是<strong>不让人自己建目录手写，而是人给 AI 喂规矩或带它跑通 1 次，由 AI 自己总结成 skill</strong>，再新开窗口换数据复跑验证。两处现场真跑均配一键复制指令 + 录屏双兜底。</p>
+      <div class="ai-intern-meta">
+        <span>核心：人给规矩 / 带跑 1 次 → AI 自己总结成 skill</span>
+        <span>节奏：50 分钟讲解演示 + 10 分钟答疑（每 10–12 分钟 1 次微互动）</span>
+        <span>小作业：喂规矩或带跑 1 次，让 AI 自己存成 skill 并复跑</span>
       </div>
-      <button type="submit" class="finish-work-button">生成岗位 SOP 模板</button>
-    </form>
-    <p role="status" data-template-status></p>
-    <pre data-template-output data-copy-label="复制岗位 SOP" hidden><code></code></pre>
-  </section>
-
-  <section id="sop-audit" aria-labelledby="sop-audit-heading">
-    <h2 id="sop-audit-heading">2. 按 SOP 做判断：每条结论必带出处</h2>
-    <p>把 SOP 放进工位后，让实习生按 SOP 审文案、审表格或做分类时，一定要加上这句硬要求：<strong>「每条判断写明依据 SOP 哪一条；遇到新旧规则冲突或资料没写的，列为待主管确认。」</strong></p>
-    <details class="practice-disclosure">
-      <summary>复制「按 SOP 审核 + 溯源回查」指令</summary>
-      <pre data-copy-label="复制 SOP 审核指令"><code>请先阅读「SOP/」文件夹里适用本次任务的最新规则（忽略标为已归档的历史活动文档）。
-对照这些规则检查「输入/」里的待审材料：
-1. 每条修改建议或判断，必须在括号里注明依据的 SOP 文件名和条款号。
-2. 凡是事实材料里没写、或规则之间有冲突的地方，一律归入「待主管确认」，不要自行猜。</code></pre>
-    </details>
-  </section>
-
-  <section id="build-skill" aria-labelledby="build-skill-heading">
-    <h2 id="build-skill-heading">3. 把做熟的多步动作存成 Skill</h2>
-    <p><strong>SOP 管「判断标准」，Skill 管「干活步骤」</strong>。比如第 2 周你已经跑通了「去抖动巴查数 → 读腾讯文档 → 按 SOP 汇总」，下周还要做一模一样的事，就把它写成一份 <code>SKILL.md</code>。</p>
-    <div class="ai-intern-callout">
-      <p><strong>什么活值得做成 Skill？</strong> 同时满足 4 条：经常重复做 + 你已经亲手跑通过 1 次 + 步骤和口径相对稳定 + 结果能清楚验收。</p>
     </div>
-    <form data-intern-template="skill-card" hidden>
-      <div class="finish-work-inputs">
-        <label>Skill 英文短名（小写字母和连字符）<input type="text" name="slug" placeholder="例如：weekly-dept-report" required></label>
-        <label>Skill 中文名称<input type="text" name="title" placeholder="例如：部门周度数据采集与汇总" required></label>
-        <label>一句话用途说明<input type="text" name="desc" placeholder="例如：每周从抖动巴和腾讯文档汇总本部门数据并输出复核表" required></label>
-        <label>每次会变的参数<input type="text" name="params" placeholder="例如：统计起止日期、负责小组名单" required></label>
-        <label>固定执行步骤（用箭头串联）<input type="text" name="steps" placeholder="例如：读取抖动巴数据并核页数 → 按 SOP 去重汇总 → 输出新表并标出异常项" required></label>
-      </div>
-      <button type="submit" class="finish-work-button">生成 SKILL.md 模板</button>
-    </form>
-    <p role="status" data-template-status></p>
-    <pre data-template-output data-copy-label="复制 SKILL.md" hidden><code></code></pre>
-  </section>
 
-  <section id="rerun-skill" aria-labelledby="rerun-skill-heading">
-    <h2 id="rerun-skill-heading">4. 换材料复跑与本周作业</h2>
-    <p>Skill 写完不算完，<strong>换一份新数据或换一个日期再跑一遍</strong>，才算真正定型。复跑时重点看：是不是只改参数就能跑通？有没有漏掉某个隐藏步骤？</p>
+    <section id="sop-folder" aria-labelledby="sop-folder-heading">
+      <span class="ai-intern-time">⏱ 00:00 – 14:00 · 对应 PPT P01–P07</span>
+      <h2 id="sop-folder-heading">1. 别自己建，让 AI 总结成 skills</h2>
+
+      <div class="speech-card">
+        <div class="speech-card-meta"><span>P01–P03 开场、温故知新与痛点直击</span><span>承接前两周 · 4.5 分钟</span></div>
+        <p><strong>开场（#P01#）：</strong>「大家下午好，今天是《养一个 AI 实习生》第 3 课：带教立规矩。前两周咱们把工位建好了、数据也喂进去了，今天解决一个大家最常吐槽的问题。」</p>
+        <p><strong>温故串联（#P02#）：</strong>「还记得万能公式 <code>y = f(x)</code> 吗？第 1 周解决了实习生“住哪”、基本规矩怎么写；第 2 周专攻“输入（x）”，讲了本地路径、Kimi 控浏览器和直连腾讯文档。今天这节课，咱们专攻中间这个 <code>f</code>——把你教给它的规矩和做法，让它自己沉淀成 skills。」</p>
+        <p><strong>痛点对比（#P03#）：</strong>「很多人跟我反馈：上周刚把 AI 调教好，这周新开一个对话窗口，它全忘了，又得把退货率红线、周报口径重新贴一遍；少说一句，它就按网上通用套路自由发挥。其实换真人实习生也一样——你只口头说过一次，下周他照样忘。解决办法就是让 AI 把你的经验总结成固定文件存下来，以后开多少个新窗口都能直接调用。」</p>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-card-meta"><span>P04–P05 摸底互动 + 统一叫 skills</span><span>3 分钟</span></div>
+        <div class="speech-cue">🙋 <strong>开场摸底（#P04#）：</strong>「动手前大家心里想 3 秒：你平时工作里，有没有哪套流程或规矩给同事或 AI 重复讲过 3 遍以上？比如周报统计口径、某个红线不能写？有的举个手……对，今天我们就让 AI 把这套你讲过 3 遍的流程彻底记住。」</div>
+        <p><strong>统一概念（#P05#）：</strong>「先给大家减负：外面文章动不动分什么 SOP、Workflow、Skill，听着头大。其实<strong>平时给真人同事看的执行流程大家叫 SOP，给 AI 实习生用的执行流程叫 skills，本质是同一套东西</strong>。今天咱们不再拆两套东西折腾，统一叫 <strong>skills</strong>。」</p>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-card-meta"><span>P06–P07 核心纠偏：人负责教，AI 自己总结</span><span>6.5 分钟</span></div>
+        <p><strong>关键纠偏（#P06#）：</strong>「这里要纠正一个特别常见的误区：一听要做 skills，很多同学以为得自己去建个 <code>skills/</code> 文件夹、自己啃 Markdown 或英文格式、对着空白文档一条条硬写。<strong>千万别自己硬写！</strong>就像带真人实习生，你把做法讲给他听、或者把公司文档甩给他，难道还要老板亲自帮实习生写笔记本吗？应该是<strong>人负责给规矩或带他做一遍，让 AI 自己去建目录、自己总结成 skill 记下来</strong>，人只看它总结得对不对。」</p>
+        <p><strong>两条零门槛路径（#P07#）：</strong>「具体到咱们平时干活，把工作变成 skills 就两条路：<strong>路径 A</strong>，你手头已经有现成的业务规矩、文档或表格模板，直接丢给 WorkBuddy，让它自己总结成 skill；<strong>路径 B</strong>，手头没文档，但你本来就会做，那就带它跑通 1 次真实任务，哪里不对指出来改一轮，跑顺后一句话让它把刚才的做法总结成 skill。」</p>
+      </div>
+    </section>
+
+    <section id="sop-audit" aria-labelledby="sop-audit-heading">
+      <span class="ai-intern-time">⏱ 14:00 – 26:00 · 对应 PPT P08–P12</span>
+      <h2 id="sop-audit-heading">2. 怎么教它才不瞎发挥（拿不准就问人）</h2>
+
+      <div class="speech-card">
+        <div class="speech-card-meta"><span>P08–P09 保命规矩：拿不准就标「待确认」</span><span>4 分钟</span></div>
+        <p><strong>转折切入（#P08#）：</strong>「不过在让 AI 总结成 skill 之前，咱们得先立一条保命规矩：<strong>不知道就说不知道，拿不准就问人，绝对不能自己瞎编。</strong>」</p>
+        <p><strong>对比说明（#P09#）：</strong>「看这组对比：如果不提醒它边界，表格里缺了个数字，AI 经常自己估一个填上去；规矩没写到的边缘情况，它也自己编理由淘汰。表面看全干完了，其实悄悄藏着错。只要加上一句“缺数或拿不准的统一标成「待确认」问我”，正常部分它直接干完，有疑问的集中列给你，你花 2 分钟看一遍就行。」</p>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-card-meta"><span>P10 🎬 现场真跑 Demo 1</span><span>喂规矩跑出带「待确认」的结果 · 5.5 分钟</span></div>
+        <p><strong>现场操作口播（#P10#）：</strong>「来看今天第一个现场真跑：我手头有一份《选款初筛口径》，现在直接把规矩喂给 WorkBuddy，让它按规矩筛本周商品表，并且明确要求：缺数据或规矩没写到的款，单独列到「待确认」页，不要自己猜。」</p>
+        <div class="speech-cue">⏳ <strong>等待期垫话（15–20 秒防冷场）：</strong>「趁它读表和筛选的十几秒，大家注意看屏幕——如果文件夹里以前留过过期旧规矩，记得把旧文件移走或删掉，只留最新那一份给它，省得它读混。平时人工对着规则表筛几十个款至少十几分钟，现在喝口水的工夫就出结果。」</div>
+        <div class="speech-cue">🛡️ <strong>双兜底口令：</strong>① 右栏「资料区」已放好一键复制指令；② 若网络或模型响应超过 15 秒，立刻切课前录好的同场景完整输出表对比讲解：「网速稍微慢半拍，我直接切提前跑好的结果表给大家看——符合条件的直接标明原因，缺字段的自动归进「待确认」页。」</div>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-card-meta"><span>P11–P12 猜一猜互动 + 黄金原则</span><span>2.5 分钟</span></div>
+        <div class="speech-cue">🤔 <strong>停顿猜一猜（#P11#）：</strong>「问大家一个实战里一定会遇到的问题：如果两条业务规矩不小心写打架了，或者新活动刚改了口径还没补进去，你希望 AI 自己挑一条执行，还是停下来放进「待确认」问你？停 5 秒想想。」（停顿 5 秒，接台下回答）</div>
+        <p><strong>黄金原则（#P12#）：</strong>「对，好实习生从不替你拍板。凡是资料没写的、规矩打架的，一律标「待确认」举手问人；你拍完板，顺手让它把你的决定补进 skill 里，下次它就彻底会了。」</p>
+      </div>
+    </section>
+
+    <section id="build-skill" aria-labelledby="build-skill-heading">
+      <span class="ai-intern-time">⏱ 26:00 – 40:00 · 对应 PPT P13–P17</span>
+      <h2 id="build-skill-heading">3. 一句话让 AI 自己总结成 skill</h2>
+
+      <div class="speech-card">
+        <div class="speech-card-meta"><span>P13–P15 呼应第 1 课三标准与 AI 自动整理的 4 块内容</span><span>6 分钟</span></div>
+        <p><strong>过渡切入（#P13#）：</strong>「活跑通了、结果你也满意了，怎么把它变成以后随时能用的 skill 呢？不用你建文件夹，也不用你写代码，一句话让 AI 自己总结。」</p>
+        <p><strong>呼应第 1 课三标准（#P14#）：</strong>「不过先呼应一下第 1 课讲过的“挑活三标准”，不是什么活都要存成 skill，依然看这 3 条：<strong>规则明确</strong>（最好已经带它跑通 1 次）、<strong>高频重复</strong>（每周或每天都要干）、<strong>可验收</strong>（结果一眼能核对对错）。一次性临时任务别存。」</p>
+        <p><strong>AI 会帮你整理什么（#P15#）：</strong>「你只要发一句话，WorkBuddy 会自己建好 <code>skills/</code> 目录和 <code>SKILL.md</code>，自动帮你把 4 样东西整理进去：什么时候用（触发条件）、每次变什么（自动把日期和文件路径抽成可变参数）、怎么跑和按什么标准判断、以及遇到登录失效/缺页什么时候停下来，缺数标「待确认」问人。」</p>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-card-meta"><span>P16–P17 🎬 现场真跑 Demo 2 + 人只审 3 件事</span><span>8 分钟</span></div>
+        <p><strong>现场操作口播（#P16#）：</strong>「来看第二个现场真跑：就在刚才跑通选款的这个窗口里，我直接粘资料区这段话发给 WorkBuddy，让它自己总结成一个 skill 并安装到当前 Agent 里，写完后用大白话告诉我记了哪些步骤、以后怎么调用。」</p>
+        <div class="speech-cue">⏳ <strong>等待期垫话 + 🛡️ 双兜底：</strong>「大家看它自己总结、安装进 Agent 的过程——它不仅会把日期和文件抽成每次运行前问你的参数，还会直接告诉你下次新开窗口怎么叫它（比如直接说“跑一下选款 skill”或输入对应指令）。如果现场等待超过 15 秒，我直接切提前生成好的成品给大家看。」</div>
+        <p><strong>人只审 3 件事（#P17#）：</strong>「AI 总结完后，人根本不用管格式好不好看，只盯这 3 件事：第一，确认它已经安装进当前 Agent，且告诉了你以后怎么调用；第二，日期和文件名有没有被抽成每次现问的参数；第三，你最在意的业务规矩、缺数标「待确认」和停止条件有没有漏。发现哪里不对，直接回一句让它改，不用自己动手编辑文件。」</p>
+      </div>
+    </section>
+
+    <section id="rerun-skill" aria-labelledby="rerun-skill-heading">
+      <span class="ai-intern-time">⏱ 40:00 – 60:00 · 对应 PPT P18–P23（含 10 分钟答疑）</span>
+      <h2 id="rerun-skill-heading">4. 换材料复跑验证与小作业</h2>
+
+      <div class="speech-card">
+        <div class="speech-card-meta"><span>P18–P21 复跑 3 步检查、3 周串联与 3 条铁律</span><span>7 分钟</span></div>
+        <p><strong>为什么要新开窗口复跑（#P18#）：</strong>「AI 总结完千万别以为万事大吉。在刚才那个窗口里，它脑子里还记着你刚刚说过的话；只有<strong>新开一个空白对话窗口</strong>，换一个新日期或换一份新表格，它还能只问你要参数就跑出一样稳的结果，才算真正定型。」</p>
+        <p><strong>复跑就干 3 件事（#P19#）：</strong>「复跑特别简单，就三步：第一，新开一个窗口，按刚才 AI 告诉你的方式<strong>直接调用</strong>，把新日期或新文件发给它；第二，像平时验收同事交上来的东西一样，<strong>看结果对不对</strong>；第三，如果发现哪里不对或不够顺手，直接跟它说“把这条改进 skill 里”，让它自己更新好，下次就不会再犯。」</p>
+        <p><strong>3 周串联 + 3 条铁律（#P20#–#P21#）：</strong>「走到第 3 周，你电脑里已经攒下三件硬资产：第 1 周的工位与手册、第 2 周的拿数通道、第 3 周由 AI 自己总结沉淀下来的 <code>skills/*/SKILL.md</code>。散场只记三条铁律：人教规矩、AI 写 skill；拿不准就问人、别瞎猜；新窗口换数据复跑 1 次才算完。」</p>
+      </div>
+
+      <div class="speech-card">
+        <div class="speech-card-meta"><span>P22–P23 课后 15 分钟小作业 + 10 分钟答疑</span><span>收尾通关 · 13 分钟</span></div>
+        <p><strong>布置 15 分钟小作业（#P22#）：</strong>「今天回去的 15 分钟最小行动特别简单：选 1 件你常做的活——要么拿 1 份现成的业务规矩，要么打开第 2 周刚跑顺的那个对话窗口——直接复制右栏「资料区」对应的指令发给 WorkBuddy，让它自己总结成 1 个 skill 并列出核对清单；你确认完后，新开一个空白窗口、换组新数据让它按这个 skill 跑 1 次，不用重讲规矩就算通关！」</p>
+        <div class="speech-cue">🎤 <strong>进入答疑（#P23#，10 分钟）：</strong>「正课到这就讲完了，接下来 10 分钟答疑，关于怎么给 AI 喂规矩、怎么让它自己改 skill、或你的活适不适合存成 skill，随便问。」</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 2：录音稿（待课后上传 MP3 与逐字稿） ==================== -->
+  <div id="tab-panel-transcript" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-transcript" data-tab-panel="transcript" hidden>
+    <div class="lesson-audio-slot">
+      <strong>🎙️ 课程录音（待上传）：</strong>本节线下分享完成后，将把完整 MP3 录音挂载至此处，支持点击下方时间戳直接跳转播放。
+    </div>
+
+    <div class="transcript-placeholder">
+      <h3>🎙️ 现场录音时间戳稿（待上传）</h3>
+      <p>本区用于沉淀线下分享的<strong>真实课堂录音与现场发挥逐字稿</strong>。课后上传 MP3 和时间戳文稿后，将按 4 个章节在此展示：</p>
+      <ul class="transcript-list">
+        <li class="transcript-item">
+          <button type="button" class="transcript-ts" data-seek="0" disabled>00:00</button>
+          <div><strong>1. 别自己建，让 AI 总结成 skills</strong> — 待同步现场录音逐字稿…</div>
+        </li>
+        <li class="transcript-item">
+          <button type="button" class="transcript-ts" data-seek="840" disabled>14:00</button>
+          <div><strong>2. 怎么教它才不瞎发挥（拿不准就问人）</strong> — 待同步现场录音逐字稿…</div>
+        </li>
+        <li class="transcript-item">
+          <button type="button" class="transcript-ts" data-seek="1560" disabled>26:00</button>
+          <div><strong>3. 一句话让 AI 自己总结成 skill</strong> — 待同步现场录音逐字稿…</div>
+        </li>
+        <li class="transcript-item">
+          <button type="button" class="transcript-ts" data-seek="2400" disabled>40:00</button>
+          <div><strong>4. 换材料复跑验证与小作业</strong> — 待同步现场录音逐字稿…</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3：总结（金字塔极简版） ==================== -->
+  <div id="tab-panel-summary" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-summary" data-tab-panel="summary" hidden>
+    <div class="ai-intern-callout">
+      <p><strong>核心结论：</strong>人叫 SOP，AI 叫 skills，本质是同一套执行流程。<strong>skills 不是让人去建目录、手写文件，而是人把现成规矩喂给 AI，或带它跑通 1 次后，让 AI 自己总结成 skill</strong>，再新开窗口换数据复跑定型。</p>
+    </div>
+
+    <h3>一、让 AI 沉淀 skills 的两条路径</h3>
+    <div class="ai-intern-grid">
+      <div class="ai-intern-tile is-green">
+        <strong>路径 A：喂现成规矩</strong>
+        <p>手头已有业务规矩、文档或表格模板，直接丢给 WorkBuddy，让它自己总结成 skill 存好。</p>
+      </div>
+      <div class="ai-intern-tile is-yellow">
+        <strong>路径 B：带跑 1 次再总结</strong>
+        <p>没现成文档就手把手带它跑通 1 次真活（不对就指出来改），跑顺后一句话让它总结成 skill。</p>
+      </div>
+    </div>
+
+    <h3>二、3 条带教避坑铁律</h3>
+    <ul>
+      <li><strong>人教规矩，AI 写 skill：</strong>别自己对着空白文件硬憋格式，AI 写完后人只核对参数、口径和停止条件。</li>
+      <li><strong>拿不准就问人，别瞎猜：</strong>缺数据或规矩没写到的，一律标「待确认」交给人定夺。</li>
+      <li><strong>新窗口换数据复跑：</strong>总结完必须新开空白窗口、换组新数据跑 1 次，跑偏了直接让 AI 自己修改 skill。</li>
+    </ul>
+
     <fieldset class="practice-checklist">
-      <legend>本周课后打卡清单</legend>
-      <label><input type="checkbox"><span>在工位 <code>SOP/</code> 目录里写好 1 份本岗位最常用的 1 页纸 SOP（含规则、适用范围、红线）。</span></label>
-      <label><input type="checkbox"><span>用 SOP 跑一次真实审核/整理任务，核对每条结论是否都带上了条款出处。</span></label>
-      <label><input type="checkbox"><span>把前两周跑顺的任务固化成 1 份 <code>SKILL.md</code>，并换一组新数据复跑验证通过。</span></label>
+      <legend>本周课后 15 分钟打卡清单</legend>
+      <label><input type="checkbox"><span>选 1 份现成业务规矩，或打开第 2 周跑顺的对话，发指令让 WorkBuddy 自己总结成 1 份 skill。</span></label>
+      <label><input type="checkbox"><span>核对 AI 列出的清单：可变参数、业务口径、缺数标「待确认」、停止条件是否齐全。</span></label>
+      <label><input type="checkbox"><span>新开一个空白对话窗口、换一组新数据或新日期复跑验证通过。</span></label>
     </fieldset>
-  </section>
+  </div>
+
+  <!-- ==================== TAB 4：资料区（直接发给 AI 的 3 段一键复制指令） ==================== -->
+  <div id="tab-panel-materials" class="lesson-tab-panel" role="tabpanel" aria-labelledby="tab-btn-materials" data-tab-panel="materials" hidden>
+    <div class="ai-intern-callout">
+      <p><strong>本课拿走即用指令：</strong>不需要自己建文件夹或手写格式，按你的情况复制下面对应指令，直接发给 WorkBuddy，让它自己总结、自己建目录、自己改。</p>
+    </div>
+
+    <h3>1. 路径 A：把现成业务规矩 / 文档喂给 AI，让它自己总结并安装成 skill</h3>
+    <pre data-copy-label="复制喂规矩生成 skill 指令"><code>下面是我平时干活的规矩（或直接拖入文档）：
+【这里贴上你的规矩，或者直接拖入现有的文档 / 表格模板】
+
+你帮我把这套规矩总结存成一个 skill，并安装到我这个 Agent 里，以后按这个帮我干活。
+每次开始前先问我这次的日期和文件，遇到拿不准或资料没写的地方标「待确认」问我，别自己猜。
+弄好后用大白话列给我看一遍，并告诉我以后怎么调用这个 skill。</code></pre>
+
+    <h3>2. 路径 B：刚带 AI 跑通 1 次真活，一句话让它自己总结并安装成 skill</h3>
+    <pre data-copy-label="复制带跑后总结 skill 指令"><code>我们刚才这套做法效果不错，你帮我总结存成一个 skill，安装到我这个 Agent 里，以后我每周都要用。
+每次干活前先问我这次的日期和文件就行，遇到缺数或拿不准的地方记得标「待确认」问我。
+弄好后用大白话跟我说一声你记了哪些步骤，以及我以后怎么调用这个 skill。</code></pre>
+
+    <h3>3. 复跑与纠偏指令（新开空白窗口验证，不对就让 AI 自己改）</h3>
+    <pre data-copy-label="复制复跑与纠偏指令"><code>按我们之前存好的那个 skill 帮我跑一下这次的活（先问我这次的日期和文件）。
+如果跑完我指出哪里不对，你顺手把这条改进刚才那个 skill 里，免得下次再犯。</code></pre>
+  </div>
 </div>
 <script type="module" src="/assets/ai-intern-practice.js"></script>

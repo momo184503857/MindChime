@@ -1,6 +1,7 @@
 import { createElement } from 'react';
 import { week1Slides } from '../ai-intern-week1-slides.mjs';
 import { week2Slides } from '../ai-intern-week2-slides.mjs';
+import { week3Slides } from '../ai-intern-week3-slides.mjs';
 
 function InternDiagram({ cards, flow }) {
   return createElement('div', { className: flow ? 'diagram-stack' : 'diagram-metrics' }, cards.map(([title, detail], index) => {
@@ -174,27 +175,31 @@ const week2SyncedDiagrams = Object.fromEntries(
   }),
 );
 
+const indexedWeek3Slides = week3Slides.map((s, i) => ({ ...s, _index: i }));
+
+const week3SectionMeta = [
+  ['sop-folder', '1. 别自己建，让 AI 总结成 skills（PPT P01–P07）'],
+  ['sop-audit', '2. 怎么教它才不瞎发挥（PPT P08–P12）'],
+  ['build-skill', '3. 一句话让 AI 自己总结成 skill（PPT P13–P17）'],
+  ['rerun-skill', '4. 换材料复跑验证与小作业（PPT P18–P23）'],
+];
+
+const week3SyncedDiagrams = Object.fromEntries(
+  week3SectionMeta.map(([sectionId, title]) => {
+    const slides = indexedWeek3Slides.filter(s => s.section === sectionId);
+    return [
+      `ai-intern/${sectionId}`,
+      {
+        Component: SlideSyncDiagram,
+        title,
+        description: slides.map(s => s.title).join('；'),
+        props: { slides, totalSlides: indexedWeek3Slides.length },
+      },
+    ];
+  }),
+);
+
 const entries = {
-  // Week 3: 带教立规矩（SOP + Skill）
-  'sop-folder': ['别叫知识库，就建「岗位 SOP 文件夹」', true, [
-    ['为什么老返工？', '每次口头说规矩，下回开新对话实习生全忘了'],
-    ['把经验存成 SOP 文件', '按「规则 + 出处 + 适用范围 + 反例」写进岗位 SOP 文件夹'],
-    ['新旧冲突先标明', '历史活动规则标「已归档/仅限某活动」，避免误用'],
-  ]],
-  'sop-audit': ['按 SOP 干活：每条判断都要能回查出处', false, [
-    ['没有 SOP', 'AI 按网上通用说法自由发挥，经常踩公司红线'],
-    ['挂上岗位 SOP', '每条结论写清「依据 SOP 第几条」，拿不准的列为待确认'],
-  ]],
-  'build-skill': ['把做熟的多步动作存成 Skill', true, [
-    ['触发条件', '什么时候用这个 Skill（例如每周一整理部门周报）'],
-    ['可变参数', '每次会变的项：日期区间、负责小组、目标文件'],
-    ['固定步骤', '查抖动巴/腾讯文档 → 按 SOP 清洗判断 → 生成交付物'],
-    ['验收与停止条件', '缺页或登录失效立刻停，报清阶段数量和输出位置'],
-  ]],
-  'rerun-skill': ['换材料复跑：检验 Skill 真本事', false, [
-    ['第一次跑通', '用本周数据走通流程，修正踩过的坑'],
-    ['换参复跑', '只换日期或换另一个小组的数据，看结果是否同样稳定'],
-  ]],
 
   // Week 4: 转正值班
   'end-to-end': ['把前 3 周串成一条端到端闭环', true, [
@@ -278,6 +283,7 @@ const entries = {
 export const aiInternDiagrams = {
   ...week1SyncedDiagrams,
   ...week2SyncedDiagrams,
+  ...week3SyncedDiagrams,
   ...Object.fromEntries(
     Object.entries(entries).map(([name, [title, flow, cards]]) => [
       `ai-intern/${name}`,

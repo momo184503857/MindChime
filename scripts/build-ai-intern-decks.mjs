@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { week1Slides } from './ai-intern-week1-slides.mjs';
 import { week2Slides } from './ai-intern-week2-slides.mjs';
+import { week3Slides } from './ai-intern-week3-slides.mjs';
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const renderRich = (s = '') => esc(s).replace(/==([^=]+)==/g, '<strong class="slide-hl" style="color:#e60000;font-weight:900;">$1</strong>');
@@ -24,30 +25,9 @@ const decks = [
   {
     file: 'week3-sop-skill.html',
     courseTitle: '养一个 AI 实习生 · 主修第 3 周',
-    title: '带教立规矩：把你的经验写成 SOP，沉淀成 Skill',
+    title: '带教立规矩：把经验写成 SOP，沉淀成 Skill',
     lessonHref: '/courses/ai-intern/week3-sop-skill/',
-    slides: [
-      { kind: 'cover', eyebrow: 'WEEK 03 · 主修课（1 小时）', title: '带教立规矩', lead: '把你的经验写成岗位 SOP，把跑顺的动作沉淀成 Skill' },
-      { eyebrow: '直击痛点', title: '为什么上周总觉得 AI「记不住规矩」？', quote: '换真人实习生也一样——你只口头说过一次，下周他照样忘。核心解法：立书面 SOP（管标准），存标准 Skill（管步骤）。' },
-      { eyebrow: '岗位 SOP', title: '不叫「知识库」，就建「SOP 文件夹」', list: [
-        '一份好用的 SOP 只要 1 页纸：适用范围 + 编号规则 + 禁止红线',
-        '历史过期的活动规则标「已归档」，防止实习生错用旧规矩',
-        '硬要求：每条判断必须写明「依据 SOP 第几条」，没写的列为待确认',
-      ] },
-      { eyebrow: '标准动作包', title: '把跑顺的多步流程存成 Skill', cards: [
-        { title: '什么活值得存？', body: '经常重复 + 亲手跑通过 1 次 + 规则稳定 + 结果好验收。' },
-        { title: 'SKILL.md 写什么？', body: '可变参数（日期/小组）+ 固定步骤 + 停止条件 + 验收方式。' },
-      ] },
-      { kind: 'demo', eyebrow: '🎬 讲师实操演示（15 分钟）', title: '现场演示：挂 SOP 审核 + 写 Skill 换数据复跑', list: [
-        '1. 用 SOP 审核一份真实材料，演示每条结论自动带出条款出处',
-        '2. 把第 2 周的「查工具 + 按 SOP 汇总」写进 SKILL.md',
-        '3. 换一组新数据/新日期复跑，验证只需改参数就能稳定出结果',
-      ] },
-      { eyebrow: '课后带教作业', title: '本周课后打卡', list: [
-        '用网页课件里的模板，写出 1 份本岗位 1 页纸 SOP 放进 SOP/ 目录',
-        '把前两周跑顺的任务固化成 1 份 SKILL.md，换新数据复跑验证 1 次',
-      ] },
-    ],
+    slides: week3Slides,
   },
   {
     file: 'week4-autopilot.html',
