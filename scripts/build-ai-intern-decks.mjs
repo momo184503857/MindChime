@@ -25,7 +25,7 @@ const decks = [
   {
     file: 'week3-sop-skill.html',
     courseTitle: '养一个 AI 实习生 · 主修第 3 周',
-    title: '带教立规矩：把经验写成 SOP，沉淀成 Skill',
+    title: '带教立规矩：让 AI 把你的做法沉淀成 skills',
     lessonHref: '/courses/ai-intern/week3-sop-skill/',
     slides: week3Slides,
   },

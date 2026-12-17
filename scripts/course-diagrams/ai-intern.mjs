@@ -180,8 +180,8 @@ const indexedWeek3Slides = week3Slides.map((s, i) => ({ ...s, _index: i }));
 const week3SectionMeta = [
   ['sop-folder', '1. 别自己建，让 AI 总结成 skills（PPT P01–P07）'],
   ['sop-audit', '2. 怎么教它才不瞎发挥（PPT P08–P12）'],
-  ['build-skill', '3. 一句话让 AI 自己总结成 skill（PPT P13–P17）'],
-  ['rerun-skill', '4. 换材料复跑验证与小作业（PPT P18–P23）'],
+  ['build-skill', '3. 一句话让 AI 自己总结成 skill（PPT P13–P18）'],
+  ['rerun-skill', '4. 换材料复跑验证与小作业（PPT P19–P24）'],
 ];
 
 const week3SyncedDiagrams = Object.fromEntries(

@@ -645,7 +645,7 @@
       },
       {
         "slug": "week3-sop-skill",
-        "title": "第 3 周 · 带教立规矩：把经验写成 SOP，沉淀成 Skill",
+        "title": "第 3 周 · 带教立规矩：让 AI 把你的做法沉淀成 skills",
         "kind": "html",
         "htmlFile": "ai-intern/week3-sop-skill.html",
         "ppt": "/assets/course-decks/ai-intern/week3-sop-skill.html",
@@ -663,22 +663,22 @@
         "sections": [
           {
             "id": "sop-folder",
-            "title": "建岗位 SOP 文件夹",
+            "title": "别自己建，让 AI 总结成 skills",
             "media": [{ "file": "ai-intern/sop-folder-diagram.html", "diagram": "ai-intern/sop-folder" }]
           },
           {
             "id": "sop-audit",
-            "title": "按 SOP 判断并回查出处",
+            "title": "怎么教它才不瞎发挥",
             "media": [{ "file": "ai-intern/sop-audit-diagram.html", "diagram": "ai-intern/sop-audit" }]
           },
           {
             "id": "build-skill",
-            "title": "把动作存成 Skill",
+            "title": "一句话让 AI 自己总结成 skill",
             "media": [{ "file": "ai-intern/build-skill-diagram.html", "diagram": "ai-intern/build-skill" }]
           },
           {
             "id": "rerun-skill",
-            "title": "换材料复跑验证",
+            "title": "换材料复跑验证与小作业",
             "media": [{ "file": "ai-intern/rerun-skill-diagram.html", "diagram": "ai-intern/rerun-skill" }]
           }
         ]
