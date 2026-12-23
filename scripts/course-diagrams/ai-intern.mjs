@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { week1Slides } from '../ai-intern-week1-slides.mjs';
 import { week2Slides } from '../ai-intern-week2-slides.mjs';
 import { week3Slides } from '../ai-intern-week3-slides.mjs';
+import { week4Slides } from '../ai-intern-week4-slides.mjs';
 
 function InternDiagram({ cards, flow }) {
   return createElement('div', { className: flow ? 'diagram-stack' : 'diagram-metrics' }, cards.map(([title, detail], index) => {
@@ -199,29 +200,32 @@ const week3SyncedDiagrams = Object.fromEntries(
   }),
 );
 
+const indexedWeek4Slides = week4Slides.map((s, i) => ({ ...s, _index: i }));
+
+const week4SectionMeta = [
+  ['week4-intro', '1. 开场与 4 周收官全景（PPT P01–P04）'],
+  ['output-upgrade', '2. 补齐输出 y：把丑表格做成交互网页（PPT P05–P11）'],
+  ['schedule-guard', '3. 转正定时值班：定闹钟与停机红线（PPT P12–P18）'],
+  ['team-share', '4. 分享 skills 给同事：先安装、测调用、查路径（PPT P19–P24）'],
+  ['week4-wrap-up', '5. 毕业收官、三选一作业与选修预告（PPT P25–P28）'],
+];
+
+const week4SyncedDiagrams = Object.fromEntries(
+  week4SectionMeta.map(([sectionId, title]) => {
+    const slides = indexedWeek4Slides.filter(s => s.section === sectionId);
+    return [
+      `ai-intern/${sectionId}`,
+      {
+        Component: SlideSyncDiagram,
+        title,
+        description: slides.map(s => s.title).join('；'),
+        props: { slides, totalSlides: indexedWeek4Slides.length },
+      },
+    ];
+  }),
+);
+
 const entries = {
-
-  // Week 4: 转正值班
-  'end-to-end': ['把前 3 周串成一条端到端闭环', true, [
-    ['采集层（第 2 周）', '从抖动巴 / 邮箱 / 腾讯文档拿到最新原始数据'],
-    ['大脑层（第 3 周）', '调用岗位 SOP 与 Skill 完成清洗、判断与校验'],
-    ['交付层（第 1 周）', '生成结构化文件或草稿，并输出交接摘要给主管'],
-  ]],
-  'schedule-guard': ['转正值班：4 类异常的红线处理', false, [
-    ['必须停下来报警', '抖动巴登录失效 / 漏读整页 / 后台页面或业务规则改版'],
-    ['可出待补齐草稿', '仅少数条目缺非核心字段，标注「待补齐」供主管复核'],
-  ]],
-  'team-copy': ['主管复制法：一人养熟，全组复用', true, [
-    ['打包标准工位', '把脱敏后的 SOP 文件夹 + SKILL.md + 验收清单打包'],
-    ['组员 10 分钟入职', '组员解压到自己电脑，用 WorkBuddy 打开并替换个人参数'],
-    ['统一验收口径', '全组产出格式一致，主管抽查效率直接翻倍'],
-  ]],
-  'multi-intern': ['进阶视野：多实习生分工接力', true, [
-    ['采集实习生', '专职去抖动巴、邮箱和腾讯文档拿原始数据并核总数'],
-    ['整理实习生', '专职按岗位 SOP 与 Skill 清洗分析、产出初稿'],
-    ['质检实习生', '独立对照原件与红线清单挑错，不自己查自己'],
-  ]],
-
   // Electives
   'e1-four-questions': ['派活不返工：任务四问', true, [
     ['1. 要做什么', '一句话说清目标和阅读对象'],
@@ -284,6 +288,7 @@ export const aiInternDiagrams = {
   ...week1SyncedDiagrams,
   ...week2SyncedDiagrams,
   ...week3SyncedDiagrams,
+  ...week4SyncedDiagrams,
   ...Object.fromEntries(
     Object.entries(entries).map(([name, [title, flow, cards]]) => [
       `ai-intern/${name}`,

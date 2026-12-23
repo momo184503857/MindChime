@@ -693,31 +693,54 @@
       },
       {
         "slug": "week4-autopilot",
-        "title": "第 4 周 · 转正值班：串成闭环、定时跑，再复制给团队",
+        "title": "第 4 周 · 做出彩与转正值班：交互网页、定时跑与分享给同事",
         "kind": "html",
         "htmlFile": "ai-intern/week4-autopilot.html",
         "ppt": "/assets/course-decks/ai-intern/week4-autopilot.html",
         "audio": "",
+        "qa": [
+          {
+            "question": "把表格做成单页交互 HTML 网页需要懂代码吗？做完后怎么发给同事看最稳妥？",
+            "answer": "完全不需要懂代码。单页 HTML 网页就只有一个文件，像发 Excel 一样直接发给同事或内部群，对方双击就能用浏览器打开、点按钮筛选和搜索。注意：带底价成本、客户隐私或内部数据的网页严禁随便传到外部公开托管平台，内部传单文件最安全。"
+          },
+          {
+            "question": "为什么新做好的 skill 不能直接开定时任务，一定要先手动跑稳 2 次？",
+            "answer": "刚写完的 skill 常常还藏着口径细节或边缘情况，直接开定时只会每天准点吐错表。先按第 3 课的 PDCA 换两组真实数据手动跑稳至少 2 次、把固定计算固化成脚本，再交给 WorkBuddy 定时值班，同时立死「登录失效或漏读立刻停机喊人、结果带日期另存不覆盖旧版」两条红线，才真正省心。"
+          },
+          {
+            "question": "同事把跑顺的 skill 发给我，我打开后怎么要么叫不动、要么一跑就报错？",
+            "answer": "90% 栽在「安装错」和「路径错」两个坑里。收到别人的 skill 第一次打开必做 3 步：① 发给 WorkBuddy 让它安装到你当前的 Agent（别自己随手丢桌面）；② 新开空白窗口试着调用一次，确认 AI 认得出来；③ 让 AI 扫出里面写死的原主人电脑路径、表格位置和个人姓名，全替换成你的后再开跑。"
+          },
+          {
+            "question": "4 周主修课学完了，如果想把复杂大活拆成多步串联、或者遇到聊久了 AI 变傻怎么办？",
+            "answer": "这些进阶场景都安排在后续选修课里，比如多步骤串联加独立质检挑错、踩坑急救与工具搬家、以及定时防重跑与网页发链接。先把这 4 周的 1+4 工位、真数据通道、skills、交互网页和定时/分享在自己岗位用顺，再按需挑对应的选修补齐就行。"
+          }
+        ],
         "sections": [
           {
-            "id": "end-to-end",
-            "title": "串成端到端闭环",
-            "media": [{ "file": "ai-intern/end-to-end-diagram.html", "diagram": "ai-intern/end-to-end" }]
+            "id": "week4-intro",
+            "title": "开场与 4 周收官全景",
+            "media": [{ "file": "ai-intern/week4-intro-diagram.html", "diagram": "ai-intern/week4-intro" }]
+          },
+          {
+            "id": "output-upgrade",
+            "title": "补齐输出 y：把丑表格做成交互网页",
+            "media": [{ "file": "ai-intern/output-upgrade-diagram.html", "diagram": "ai-intern/output-upgrade" }]
           },
           {
             "id": "schedule-guard",
-            "title": "定时值班与异常红线",
+            "title": "转正定时值班：定闹钟与停机红线",
             "media": [{ "file": "ai-intern/schedule-guard-diagram.html", "diagram": "ai-intern/schedule-guard" }]
           },
           {
-            "id": "team-copy",
-            "title": "主管打包复制给全组",
-            "media": [{ "file": "ai-intern/team-copy-diagram.html", "diagram": "ai-intern/team-copy" }]
+            "id": "team-share",
+            "title": "分享 skills 给同事：先安装、测调用、查路径",
+            "media": [{ "file": "ai-intern/team-share-diagram.html", "diagram": "ai-intern/team-share" }]
           },
           {
-            "id": "multi-intern",
-            "title": "彩蛋：多实习生分工接力",
-            "media": [{ "file": "ai-intern/multi-intern-diagram.html", "diagram": "ai-intern/multi-intern" }]
+            "id": "week4-wrap-up",
+            "title": "毕业收官、三选一作业与选修预告",
+            "media": [{ "file": "ai-intern/week4-wrap-up-diagram.html", "diagram": "ai-intern/week4-wrap-up" }]
           }
         ]
       },

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { week1Slides } from './ai-intern-week1-slides.mjs';
 import { week2Slides } from './ai-intern-week2-slides.mjs';
 import { week3Slides } from './ai-intern-week3-slides.mjs';
+import { week4Slides } from './ai-intern-week4-slides.mjs';
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const renderRich = (s = '') => esc(s).replace(/==([^=]+)==/g, '<strong class="slide-hl" style="color:#e60000;font-weight:900;">$1</strong>');
@@ -32,39 +33,9 @@ const decks = [
   {
     file: 'week4-autopilot.html',
     courseTitle: '养一个 AI 实习生 · 主修第 4 周',
-    title: '转正值班：串成闭环、定时跑，再复制给团队',
+    title: '做出彩与转正值班：交互网页、定时跑与分享给同事',
     lessonHref: '/courses/ai-intern/week4-autopilot/',
-    slides: [
-      { kind: 'cover', eyebrow: 'WEEK 04 · 主修课（1 小时）', title: '转正值班', lead: '串成端到端闭环、定好异常红线，再把实习生复制给全组' },
-      { eyebrow: '三周合体', title: '一条完整的端到端闭环', cards: [
-        { title: '采集层（第 2 周）', body: '从抖动巴 / 邮箱 / 腾讯文档拿到最新原始数据。' },
-        { title: '大脑层（第 3 周）', body: '调用岗位 SOP 与 Skill 完成清洗、判断与校验。' },
-        { title: '交付层（第 1 周）', body: '输出成品或草稿，并给主管发简短交接摘要。' },
-      ] },
-      { eyebrow: '异常红线', title: '定时值班最怕「悄悄算错还提示成功」', cards: [
-        { tone: 'red', title: '🛑 必须停下来报警', body: '抖动巴登录失效 / 漏读整页 / 后台页面或业务规则改版。' },
-        { tone: 'yellow', title: '⚠️ 可出待补齐草稿', body: '仅少数条目缺非核心字段，保留原记录并高亮标「待补齐」。' },
-      ] },
-      { kind: 'demo', eyebrow: '🎬 讲师实操演示（15 分钟）', title: '现场演示：闭环跑通 + 异常演练 + 团队打包复制', list: [
-        '演示 1：端到端跑通一次周度任务，查看归档目录与交接记录',
-        '演示 2：模拟登录失效与漏页时的熔断报警',
-        '演示 3：把 SOP/ + SKILL.md 打包发给组员，10 分钟复用',
-      ] },
-      { eyebrow: '主管复制法', title: '一人养熟，全组提效', list: [
-        '主管负责把关 SOP 与 Skill，打包脱敏后发给组员',
-        '组员解压打开 WorkBuddy，只需替换自己的姓名/小组参数即可开工',
-        '业务规矩变了，主管改一版 SOP 同步全组，所有人的实习生一起升级',
-      ] },
-      { eyebrow: '进阶视野（5 分钟彩蛋）', title: '下一步：带一队专职 AI 实习生', cards: [
-        { title: '采集实习生', body: '专职进后台和工具拿数，核对页数与条数。' },
-        { title: '整理实习生', body: '专职按 SOP 和 Skill 清洗分析、写初稿。' },
-        { title: '质检实习生', body: '独立对照原件专门挑错，不自己查自己。' },
-      ] },
-      { eyebrow: '结课毕业', title: '结课作业与选修推荐', list: [
-        '为本部门挑 1 项每周例行工作，填写《例行值班卡》并手动跑通 2 次再开定时',
-        '按需选学 5 节选修课：提示词优化 / 交互网页汇报 / 零代码部署 / 定时进阶 / 引擎搬家',
-      ] },
-    ],
+    slides: week4Slides,
   },
   {
     file: 'elective-prompt.html',
