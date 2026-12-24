@@ -52,7 +52,7 @@ export const week4Slides = [
       good: {
         title: '✅ 专属业务工作台',
         lines: [
-          '• 选款、文案、知识库、skills 全聚一屏',
+          '• 选款、文案、业务资料、skills 全聚一屏',
           '• 局域网输入密码即看，跑完 skill 自动更新',
         ],
       },
@@ -140,7 +140,7 @@ export const week4Slides = [
     title: '不止运营：各岗位都能把自己的项目做成专属工作台',
     cards: [
       { tone: 'green', title: '运营 / 销售', body: '选款看板 + 过款复核 + 种草文案 + 技能成果中心。' },
-      { tone: 'green', title: '客服 / 行政', body: '客诉汇总看板 + 话术知识库 + 排班与活动速查。' },
+      { tone: 'green', title: '客服 / 行政', body: '客诉汇总看板 + 话术模板 + 排班与活动速查。' },
       { tone: 'green', title: '财务 / 综合', body: '异常费用汇总 + 历史报告归档 + 团队进度看板。' },
     ],
   },
