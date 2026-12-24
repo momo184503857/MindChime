@@ -693,16 +693,12 @@
       },
       {
         "slug": "week4-autopilot",
-        "title": "第 4 周 · 做出彩与转正值班：做工作台、定时跑与分享给同事",
+        "title": "第 4 周 · 做出彩与转正值班：定时跑、分享同事与做工作台",
         "kind": "html",
         "htmlFile": "ai-intern/week4-autopilot.html",
         "ppt": "/assets/course-decks/ai-intern/week4-autopilot.html",
         "audio": "",
         "qa": [
-          {
-            "question": "把整个项目做成专属工作台需要懂代码吗？怎么给同组同事安全访问？",
-            "answer": "完全不需要懂代码，也不用硬憋排版提示词：找一张顺眼的参考网站截图，一句话让 WorkBuddy 把项目里的表格、文案、业务资料和 skills 全整理成工作台；接着再发一句话改成同局域网可访问并加账号密码，最后让项目里的 skills 跑完自动同步进工作台就行。注意：含底价、库存或内部数据的工作台仅限公司局域网访问并设置强密码，严禁传到外部公开网址。"
-          },
           {
             "question": "为什么新做好的 skill 不能直接开定时任务，一定要先手动跑稳 2 次？",
             "answer": "刚写完的 skill 常常还藏着口径细节或边缘情况，直接去 WorkBuddy「定时任务」菜单开闹钟，只会每天准点吐错表。先按第 3 课的 PDCA 换两组真实数据手动跑稳至少 2 次、把固定计算固化成脚本，再去定时菜单填好时间与指令，写死「登录失效或漏读立刻停机喊人、结果带日期另存不覆盖旧版」两条红线，才真正省心。"
@@ -712,8 +708,12 @@
             "answer": "90% 栽在「装错了位置」和「路径与人名写死了」两个坑里。收到 skill 压缩包第一次打开必做 3 步：① 直接拖进 WorkBuddy 对话框让它帮你装好（别随手丢桌面或乱解压）；② 新开一个空白窗口试着调用一次，确认 AI 认得出来；③ 让 AI 扫出里面写死的原主人电脑路径、表格位置和个人姓名，全替换成你的后再开跑。"
           },
           {
+            "question": "把整个项目做成专属工作台需要懂代码吗？怎么给同组同事安全访问？",
+            "answer": "完全不需要懂代码，也不用硬憋排版提示词：找一张顺眼的参考网站截图，一句话让 WorkBuddy 把项目里的表格、文案、业务资料和 skills 全整理成工作台；接着再发一句话改成同局域网可访问并加账号密码，最后让项目里的 skills 跑完自动同步进工作台就行。注意：含底价、库存或内部数据的工作台仅限公司局域网访问并设置强密码，严禁传到外部公开网址。"
+          },
+          {
             "question": "4 周主修课学完了，还想把网页发成可分享链接、做补跑防重或换电脑搬家怎么办？",
-            "answer": "这些进阶场景都已经安排在左侧目录的选修课里，包括「发个链接就能看」「定时执行进阶」「实习生搬家指南」，以及随时可翻阅的「怎么把话说到位」和「交互网页模板进阶」。先把这 4 周的 1+4 工位、真数据通道、skills、交互网页和定时/打包分享在自己岗位用顺，再按需挑对应选修补齐就行。"
+            "answer": "这些进阶场景都已经安排在左侧目录的选修课里，包括「发个链接就能看」「定时执行进阶」「实习生搬家指南」，以及随时可翻阅的「怎么把话说到位」和「交互网页模板进阶」。先把这 4 周的 1+4 工位、真数据通道、skills、定时/打包分享和专属工作台在自己岗位用顺，再按需挑对应选修补齐就行。"
           }
         ],
         "sections": [
@@ -721,11 +721,6 @@
             "id": "week4-intro",
             "title": "开场与 4 周收官全景",
             "media": [{ "file": "ai-intern/week4-intro-diagram.html", "diagram": "ai-intern/week4-intro" }]
-          },
-          {
-            "id": "output-upgrade",
-            "title": "补齐输出 y：把项目做成专属工作台",
-            "media": [{ "file": "ai-intern/output-upgrade-diagram.html", "diagram": "ai-intern/output-upgrade" }]
           },
           {
             "id": "schedule-guard",
@@ -736,6 +731,11 @@
             "id": "team-share",
             "title": "分享 skills 给同事：先安装、测调用、查路径",
             "media": [{ "file": "ai-intern/team-share-diagram.html", "diagram": "ai-intern/team-share" }]
+          },
+          {
+            "id": "output-upgrade",
+            "title": "补齐输出 y：把项目做成专属工作台",
+            "media": [{ "file": "ai-intern/output-upgrade-diagram.html", "diagram": "ai-intern/output-upgrade" }]
           },
           {
             "id": "week4-wrap-up",

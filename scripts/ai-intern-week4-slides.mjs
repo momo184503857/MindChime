@@ -9,7 +9,7 @@ export const week4Slides = [
     eyebrow: 'WEEK 04 · 毕业收官课',
     time: '00:00 – 00:30',
     title: '养一个 AI 实习生 · 第 4 课',
-    lead: '做专属工作台 · 定时值班 · 分享给同事',
+    lead: '定时值班 · 分享同事 · 做专属工作台',
   },
   {
     section: 'week4-intro',
@@ -20,7 +20,7 @@ export const week4Slides = [
       { num: 'WEEK 01 · 工位', title: '搭工位与规矩', body: '1+4 目录 + AGENTS.md' },
       { num: 'WEEK 02 · 输入 x', title: '喂进真数据', body: '本地路径 / 浏览器 / 腾讯文档' },
       { num: 'WEEK 03 · 处理 f', title: '做法存成 skills', body: 'AI 总结 + 固化脚本' },
-      { num: 'WEEK 04 · 输出 y', title: '做出彩并转正', body: '专属工作台 + 定时跑 + 分享同事' },
+      { num: 'WEEK 04 · 输出 y', title: '转正并做出彩', body: '定时跑 + 分享同事 + 专属工作台' },
     ],
   },
   {
@@ -29,144 +29,24 @@ export const week4Slides = [
     time: '01:45 – 03:00',
     title: '今天带走 3 件立刻能用上的本事',
     list: [
-      '小红书 / 抖音搜工作台截张图，4 句话把项目做成专属工作台',
-      '在 WorkBuddy「定时任务」菜单给熟活定闹钟',
+      '在 WorkBuddy「定时任务」菜单给熟活定闹钟、加红线',
       '收到同事 skill 压缩包，3 步排掉报错坑',
+      '小红书 / 抖音搜工作台截张图，4 句话把项目做成专属工作台',
     ],
   },
 
-  // ==================== 02 补齐输出 y：把项目做成专属工作台（03:00 – 19:00 · P04–P12） ====================
-  {
-    section: 'output-upgrade',
-    eyebrow: '02 补齐输出 y',
-    time: '03:00 – 04:30',
-    title: '活越攒越多，资料散在文件夹和 Excel 里根本没人爱看',
-    compare: {
-      bad: {
-        title: '❌ 散落的表格与文件夹',
-        lines: [
-          '• 选款表、文案、报告散在十几个文件里',
-          '• 同事要查数据，得翻半天表自己筛选',
-        ],
-      },
-      good: {
-        title: '✅ 专属业务工作台',
-        lines: [
-          '• 选款、文案、业务资料、skills 全聚一屏',
-          '• 局域网输入密码即看，跑完 skill 自动更新',
-        ],
-      },
-    },
-  },
-  {
-    section: 'output-upgrade',
-    eyebrow: '02 补齐输出 y',
-    time: '04:30 – 06:00',
-    title: '不用懂代码：专属工作台 = 把整套业务装进一个网页里',
-    cards: [
-      { tone: 'green', title: '1. 一屏装下全项目', body: '选款看板、过款复核、文案库、技能中心全在一起。' },
-      { tone: 'green', title: '2. 同局域网输密码就能看', body: '同组电脑和手机浏览器直接打开，不用装软件。' },
-      { tone: 'yellow', title: '3. 搜张参考截图照着做', body: '小红书 / 抖音搜「AI 电商工作台」，挑喜欢的截图直接用。' },
-    ],
-  },
-  {
-    section: 'output-upgrade',
-    eyebrow: '02 补齐输出 y · 找参考图',
-    time: '06:00 – 07:45',
-    title: '去小红书 / 抖音搜「电商工作台」或「AI 电商工作台」，不同风格随便挑',
-    image: {
-      src: '/assets/courses/ai-intern/week4-workbench-styles.jpg',
-      alt: '4 种不同风格的工作台参考图：清爽深绿看板风、商务科技蓝大盘风、极简列表筛选风、轻快手绘治愈店铺风',
-    },
-  },
-  {
-    section: 'output-upgrade',
-    eyebrow: '02 补齐输出 y · 视觉对比',
-    time: '07:45 – 09:30',
-    title: '给一张参考截图，WorkBuddy 直接做出同款可操作工作台',
-    image: {
-      src: '/assets/courses/ai-intern/week4-workbench-compare.jpg',
-      alt: '左图 UI 参考截图对比右图 WorkBuddy 实跑生成的 AI 电商运营工作台首页',
-    },
-    links: [
-      { label: '打开在线工作台演示（mindchime.cn/ops-1225）↗', href: WORKBENCH_DEMO_URL, primary: true },
-    ],
-  },
-  {
-    section: 'output-upgrade',
-    eyebrow: '02 补齐输出 y · 成品实景',
-    time: '09:30 – 11:15',
-    title: '点进「唯品选款」：告别丑表格，79 款带图筛选排序',
-    image: {
-      src: '/assets/courses/ai-intern/week4-workbench-select.jpg',
-      alt: 'AI 电商运营工作台唯品选款页实景：带模特主图、类目筛选、7日销量排序与退货率待确认标记',
-    },
-    links: [
-      { label: '在线体验工作台 ↗', href: WORKBENCH_DEMO_URL, primary: true },
-      { label: '查看 WorkBuddy 制作对话 ↗', href: WORKBENCH_CHAT_URL },
-    ],
-  },
-  {
-    section: 'output-upgrade',
-    eyebrow: '02 补齐输出 y',
-    time: '11:15 – 13:00',
-    title: '真实实战：4 句大白话，从 0 做出可共享工作台',
-    steps: [
-      { num: '第 1 句', title: '给参考图做雏形', body: '发参考网站截图，把项目内容整理成工作台。' },
-      { num: '第 2 句', title: '开局域网 + 加密码', body: '支持同局域网其他电脑访问，加上账号密码。' },
-      { num: '第 3 句', title: '打通 skills 自动同步', body: '所有 skills 跑完自动把最新数据同步进工作台。' },
-      { num: '第 4 句', title: 'PDCA 一句话修 Bug', body: '试用发现菜单点不动，直接指出来让 AI 秒修。' },
-    ],
-  },
-  {
-    section: 'output-upgrade',
-    kind: 'demo',
-    eyebrow: '02 补齐输出 y · 演示 1',
-    time: '13:00 – 16:30',
-    title: '现场演示：4 句大白话做出「AI 运营工作台」',
-    code: `① 做雏形：帮我把项目里面的内容全部整理成一个工作台，UI参考截图：【拖入截图】
-② 能共享：修改工作台架构，让同局域网下其他电脑也能访问，加上账号密码
-③ 自动更：本项目制作的 skills，运行完之后，要自动把数据同步到工作台里面
-④ 修毛病：左边的菜单只有第一个可以点击，修复一下这个 bug`,
-    links: [
-      { label: '打开在线工作台演示 ↗', href: WORKBENCH_DEMO_URL, primary: true },
-      { label: '查看 week4-1 完整对话 ↗', href: WORKBENCH_CHAT_URL },
-    ],
-  },
-  {
-    section: 'output-upgrade',
-    eyebrow: '02 补齐输出 y',
-    time: '16:30 – 17:45',
-    title: '不止运营：各岗位都能把自己的项目做成专属工作台',
-    cards: [
-      { tone: 'green', title: '运营 / 销售', body: '选款看板 + 过款复核 + 种草文案 + 技能成果中心。' },
-      { tone: 'green', title: '客服 / 行政', body: '客诉汇总看板 + 话术模板 + 排班与活动速查。' },
-      { tone: 'green', title: '财务 / 综合', body: '异常费用汇总 + 历史报告归档 + 团队进度看板。' },
-    ],
-  },
-  {
-    section: 'output-upgrade',
-    eyebrow: '02 补齐输出 y',
-    time: '17:45 – 19:00',
-    title: '工作台给同事看之前，守住 2 条安全红线',
-    cards: [
-      { tone: 'red', title: '🔴 敏感数据限局域网、必设强密码', body: '含底价、库存或内部业务的工作台，严禁传公开网址，切勿用弱密码。' },
-      { tone: 'green', title: '🟢 同组内网共享、随时可启停', body: '电脑开机双击启动即可访问，不暴露外网，安全可控。' },
-    ],
-  },
-
-  // ==================== 03 转正定时值班：定闹钟与停机红线（19:00 – 31:30 · P13–P18） ====================
+  // ==================== 02 转正定时值班：定闹钟与停机红线（03:00 – 15:30 · P04–P09） ====================
   {
     section: 'schedule-guard',
     kind: 'cover',
-    eyebrow: '03 转正定时值班',
-    time: '19:00 – 20:00',
-    title: '第 2 块：让跑稳的 skill 转正，到点自己干活',
+    eyebrow: '02 转正定时值班',
+    time: '03:00 – 04:00',
+    title: '第 1 块：让跑稳的 skill 转正，到点自己干活',
   },
   {
     section: 'schedule-guard',
-    eyebrow: '03 转正定时值班',
-    time: '20:00 – 22:00',
+    eyebrow: '02 转正定时值班',
+    time: '04:00 – 06:00',
     title: '先手动跑稳 2 次，再开定时任务',
     compare: {
       bad: {
@@ -187,8 +67,8 @@ export const week4Slides = [
   },
   {
     section: 'schedule-guard',
-    eyebrow: '03 转正定时值班',
-    time: '22:00 – 24:00',
+    eyebrow: '02 转正定时值班',
+    time: '06:00 – 08:00',
     title: '打开 WorkBuddy「定时任务」菜单，填清 3 项',
     steps: [
       { num: '01 · 选时间', title: '执行周期', body: '如每个工作日 11:00 / 每周一 09:00。' },
@@ -199,8 +79,8 @@ export const week4Slides = [
   {
     section: 'schedule-guard',
     kind: 'demo',
-    eyebrow: '03 转正定时值班 · 演示 2',
-    time: '24:00 – 27:30',
+    eyebrow: '02 转正定时值班 · 演示 1',
+    time: '08:00 – 11:30',
     title: '现场演示：点开「定时任务」菜单，配好查公司菜单',
     code: `任务名称：工作日定时查公司菜单
 执行时间：每个工作日 11:00
@@ -210,8 +90,8 @@ export const week4Slides = [
   },
   {
     section: 'schedule-guard',
-    eyebrow: '03 转正定时值班',
-    time: '27:30 – 29:30',
+    eyebrow: '02 转正定时值班',
+    time: '11:30 – 13:30',
     title: '防「悄悄算错还报成功」，立死 2 条红线',
     cards: [
       { tone: 'red', title: '🛑 硬伤立刻停机喊人', body: '登录失效、漏读整页、缺文件 → 马上停机报原因，绝不硬凑。' },
@@ -220,8 +100,8 @@ export const week4Slides = [
   },
   {
     section: 'schedule-guard',
-    eyebrow: '03 转正定时值班',
-    time: '29:30 – 31:30',
+    eyebrow: '02 转正定时值班',
+    time: '13:30 – 15:30',
     title: '开定时前，守住 3 个运行前提',
     list: [
       '==电脑开机在线==：到点时电脑别休眠、WorkBuddy 保持开启',
@@ -230,18 +110,18 @@ export const week4Slides = [
     ],
   },
 
-  // ==================== 04 分享 skills 给同事：先安装、测调用、查路径（31:30 – 42:30 · P19–P23） ====================
+  // ==================== 03 分享 skills 给同事：先安装、测调用、查路径（15:30 – 26:30 · P10–P14） ====================
   {
     section: 'team-share',
     kind: 'cover',
-    eyebrow: '04 分享 skills 给同事',
-    time: '31:30 – 32:30',
-    title: '第 3 块：一人养熟，打包分享给同事',
+    eyebrow: '03 分享 skills 给同事',
+    time: '15:30 – 16:30',
+    title: '第 2 块：一人养熟，打包分享给同事',
   },
   {
     section: 'team-share',
-    eyebrow: '04 分享 skills 给同事',
-    time: '32:30 – 34:30',
+    eyebrow: '03 分享 skills 给同事',
+    time: '16:30 – 18:30',
     title: '同事收到压缩包跑不通，90% 栽在这 2 个坑',
     cards: [
       { tone: 'red', title: '🔴 坑 1 · 装错了位置', body: '随手放桌面或自己乱解压，没装进 WorkBuddy，喊它没反应。' },
@@ -250,8 +130,8 @@ export const week4Slides = [
   },
   {
     section: 'team-share',
-    eyebrow: '04 分享 skills 给同事',
-    time: '34:30 – 36:30',
+    eyebrow: '03 分享 skills 给同事',
+    time: '18:30 – 20:30',
     title: '收到同事发来的 skill 压缩包，必做 3 步',
     steps: [
       { num: 'STEP 01', title: '拖包安装', body: '压缩包拖进 WorkBuddy 让它装好。' },
@@ -262,8 +142,8 @@ export const week4Slides = [
   {
     section: 'team-share',
     kind: 'demo',
-    eyebrow: '04 分享 skills 给同事 · 演示 3',
-    time: '36:30 – 40:45',
+    eyebrow: '03 分享 skills 给同事 · 演示 2',
+    time: '20:30 – 24:45',
     title: '现场演示：拖入 skill 压缩包，两步走完排坑',
     code: `【当前窗口 · 拖入压缩包，安装并扫坑】
 这是同事发的 skill 压缩包（已拖入），请帮我安装好。
@@ -275,12 +155,132 @@ export const week4Slides = [
   },
   {
     section: 'team-share',
-    eyebrow: '04 分享 skills 给同事',
-    time: '40:45 – 42:30',
+    eyebrow: '03 分享 skills 给同事',
+    time: '24:45 – 26:30',
     title: '打包发同事前顺手做 2 件事，对方 5 分钟跑通',
     cards: [
       { tone: 'green', title: '1. 打包前先去个人化', body: '清掉私人路径、姓名与敏感数据，标成待替换。' },
       { tone: 'green', title: '2. 附两行使用说明', body: '写清怎么调用、提前准备哪张表。' },
+    ],
+  },
+
+  // ==================== 04 补齐输出 y：把项目做成专属工作台（26:30 – 42:30 · P15–P23） ====================
+  {
+    section: 'output-upgrade',
+    eyebrow: '04 压轴补齐输出 y · 专属工作台',
+    time: '26:30 – 28:00',
+    title: '第 3 块：资料散在文件夹里没人爱看，做成专属工作台',
+    compare: {
+      bad: {
+        title: '❌ 散落的表格与文件夹',
+        lines: [
+          '• 选款表、文案、报告散在十几个文件里',
+          '• 同事要查数据，得翻半天表自己筛选',
+        ],
+      },
+      good: {
+        title: '✅ 专属业务工作台',
+        lines: [
+          '• 选款、文案、业务资料、skills 全聚一屏',
+          '• 局域网输入密码即看，跑完 skill 自动更新',
+        ],
+      },
+    },
+  },
+  {
+    section: 'output-upgrade',
+    eyebrow: '04 补齐输出 y · 专属工作台',
+    time: '28:00 – 29:30',
+    title: '不用懂代码：专属工作台 = 把整套业务装进一个网页里',
+    cards: [
+      { tone: 'green', title: '1. 一屏装下全项目', body: '选款看板、过款复核、文案库、技能中心全在一起。' },
+      { tone: 'green', title: '2. 同局域网输密码就能看', body: '同组电脑和手机浏览器直接打开，不用装软件。' },
+      { tone: 'yellow', title: '3. 搜张参考截图照着做', body: '小红书 / 抖音搜「AI 电商工作台」，挑喜欢的截图直接用。' },
+    ],
+  },
+  {
+    section: 'output-upgrade',
+    eyebrow: '04 补齐输出 y · 找参考图',
+    time: '29:30 – 31:15',
+    title: '去小红书 / 抖音搜「电商工作台」或「AI 电商工作台」，不同风格随便挑',
+    image: {
+      src: '/assets/courses/ai-intern/week4-workbench-styles.jpg',
+      alt: '4 种不同风格的工作台参考图：清爽深绿看板风、商务科技蓝大盘风、极简列表筛选风、轻快手绘治愈店铺风',
+    },
+  },
+  {
+    section: 'output-upgrade',
+    eyebrow: '04 补齐输出 y · 视觉对比',
+    time: '31:15 – 33:00',
+    title: '给一张参考截图，WorkBuddy 直接做出同款可操作工作台',
+    image: {
+      src: '/assets/courses/ai-intern/week4-workbench-compare.jpg',
+      alt: '左图 UI 参考截图对比右图 WorkBuddy 实跑生成的 AI 电商运营工作台首页',
+    },
+    links: [
+      { label: '打开在线工作台演示（mindchime.cn/ops-1225）↗', href: WORKBENCH_DEMO_URL, primary: true },
+    ],
+  },
+  {
+    section: 'output-upgrade',
+    eyebrow: '04 补齐输出 y · 成品实景',
+    time: '33:00 – 34:45',
+    title: '点进「唯品选款」：告别丑表格，79 款带图筛选排序',
+    image: {
+      src: '/assets/courses/ai-intern/week4-workbench-select.jpg',
+      alt: 'AI 电商运营工作台唯品选款页实景：带模特主图、类目筛选、7日销量排序与退货率待确认标记',
+    },
+    links: [
+      { label: '在线体验工作台 ↗', href: WORKBENCH_DEMO_URL, primary: true },
+      { label: '查看 WorkBuddy 制作对话 ↗', href: WORKBENCH_CHAT_URL },
+    ],
+  },
+  {
+    section: 'output-upgrade',
+    eyebrow: '04 补齐输出 y · 专属工作台',
+    time: '34:45 – 36:30',
+    title: '真实实战：4 句大白话，从 0 做出可共享工作台',
+    steps: [
+      { num: '第 1 句', title: '给参考图做雏形', body: '发参考网站截图，把项目内容整理成工作台。' },
+      { num: '第 2 句', title: '开局域网 + 加密码', body: '支持同局域网其他电脑访问，加上账号密码。' },
+      { num: '第 3 句', title: '打通 skills 自动同步', body: '所有 skills 跑完自动把最新数据同步进工作台。' },
+      { num: '第 4 句', title: 'PDCA 一句话修 Bug', body: '试用发现菜单点不动，直接指出来让 AI 秒修。' },
+    ],
+  },
+  {
+    section: 'output-upgrade',
+    kind: 'demo',
+    eyebrow: '04 补齐输出 y · 演示 3',
+    time: '36:30 – 40:00',
+    title: '现场演示：4 句大白话做出「AI 运营工作台」',
+    code: `① 做雏形：帮我把项目里面的内容全部整理成一个工作台，UI参考截图：【拖入截图】
+② 能共享：修改工作台架构，让同局域网下其他电脑也能访问，加上账号密码
+③ 自动更：本项目制作的 skills，运行完之后，要自动把数据同步到工作台里面
+④ 修毛病：左边的菜单只有第一个可以点击，修复一下这个 bug`,
+    links: [
+      { label: '打开在线工作台演示 ↗', href: WORKBENCH_DEMO_URL, primary: true },
+      { label: '查看 week4-1 完整对话 ↗', href: WORKBENCH_CHAT_URL },
+    ],
+  },
+  {
+    section: 'output-upgrade',
+    eyebrow: '04 补齐输出 y · 专属工作台',
+    time: '40:00 – 41:15',
+    title: '不止运营：各岗位都能把自己的项目做成专属工作台',
+    cards: [
+      { tone: 'green', title: '运营 / 销售', body: '选款看板 + 过款复核 + 种草文案 + 技能成果中心。' },
+      { tone: 'green', title: '客服 / 行政', body: '客诉汇总看板 + 话术模板 + 排班与活动速查。' },
+      { tone: 'green', title: '财务 / 综合', body: '异常费用汇总 + 历史报告归档 + 团队进度看板。' },
+    ],
+  },
+  {
+    section: 'output-upgrade',
+    eyebrow: '04 补齐输出 y · 专属工作台',
+    time: '41:15 – 42:30',
+    title: '工作台给同事看之前，守住 2 条安全红线',
+    cards: [
+      { tone: 'red', title: '🔴 敏感数据限局域网、必设强密码', body: '含底价、库存或内部业务的工作台，严禁传公开网址，切勿用弱密码。' },
+      { tone: 'green', title: '🟢 同组内网共享、随时可启停', body: '电脑开机双击启动即可访问，不暴露外网，安全可控。' },
     ],
   },
 
@@ -296,7 +296,7 @@ export const week4Slides = [
         ['第 1 周 · 入职', '搭工位 + 四要素 + PDCA', '1+4 目录 + AGENTS.md'],
         ['第 2 周 · 输入 x', '路径 / 浏览器 / 腾讯文档', '3 条真数据通道'],
         ['第 3 周 · 处理 f', '教规矩，总结成 skills', '跑顺并固化脚本的 skills'],
-        ['第 4 周 · 输出 y', '工作台 + 定时 + 分享', '工作台 + 定时任务 + 共享包'],
+        ['第 4 周 · 输出 y', '定时 + 分享 + 工作台', '定时任务 + 共享包 + 工作台'],
       ],
     },
   },
@@ -327,7 +327,7 @@ export const week4Slides = [
       { num: 'STEP 01 · 挑对活', title: '看挑活三标准', body: '规则明确 + 高频重复 + 可验收，先挑绿灯区。' },
       { num: 'STEP 02 · 喂真数', title: '选对拿数通道', body: '大表给路径、网页用 Kimi、在线表连腾讯文档。' },
       { num: 'STEP 03 · 存 skills', title: 'AI 总结固化脚本', body: '先反问再跑通，让 AI 总结并新窗复跑。' },
-      { num: 'STEP 04 · 放大用', title: '工作台 / 定时 / 分享', body: '项目变工作台、跑稳 2 次设定时、压缩包共享。' },
+      { num: 'STEP 04 · 放大用', title: '定时 / 分享 / 工作台', body: '跑稳 2 次设定时、压缩包共享、项目变工作台。' },
     ],
   },
   {
@@ -348,9 +348,9 @@ export const week4Slides = [
     time: '47:30 – 48:45',
     title: '结课 15 分钟小作业：三选一打卡',
     steps: [
-      { num: '选项 1', title: '做专属工作台', body: '小红书 / 抖音搜工作台截张图 + 项目资料照着做。' },
-      { num: '选项 2', title: '菜单设定时', body: '配工作日 11 点查菜单并加红线。' },
-      { num: '选项 3', title: '互发压缩包', body: '走完安装 → 测调用 → 改路径。' },
+      { num: '选项 1', title: '菜单设定时', body: '配工作日 11 点查菜单并加红线。' },
+      { num: '选项 2', title: '互发压缩包', body: '走完安装 → 测调用 → 改路径。' },
+      { num: '选项 3', title: '做专属工作台', body: '小红书 / 抖音搜工作台截张图 + 项目资料照着做。' },
     ],
   },
   {

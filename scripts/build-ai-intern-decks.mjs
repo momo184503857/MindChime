@@ -33,7 +33,7 @@ const decks = [
   {
     file: 'week4-autopilot.html',
     courseTitle: '养一个 AI 实习生 · 主修第 4 周',
-    title: '做出彩与转正值班：做工作台、定时跑与分享给同事',
+    title: '做出彩与转正值班：定时跑、分享同事与做工作台',
     lessonHref: '/courses/ai-intern/week4-autopilot/',
     slides: week4Slides,
   },
