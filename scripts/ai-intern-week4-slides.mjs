@@ -1,5 +1,8 @@
 const WORKBENCH_DEMO_URL = 'https://mindchime.cn/ops-1225/';
-const WORKBENCH_CHAT_URL = 'https://workbuddy.link/p/OovWYsBMDwqOsZzR1qXx8S?shareId=05787a45-02b3-4de2-a6cc-df3a101200fc&ext2=copy_link';
+const WEEK4_0_URL = 'https://workbuddy.link/p/eg7sOZv9lB7NDPEbzFsXn5?shareId=86c4b792-d353-4f0c-abf7-a5511e674ca5&ext2=copy_link';
+const WEEK4_1_URL = 'https://workbuddy.link/p/YF5Pblbd6gkPgq44CIMuJO?shareId=f5ecfa71-6ac3-4595-b984-6b2e1f5ce60f&ext2=copy_link';
+const WEEK4_2_URL = 'https://workbuddy.link/p/BAABFT8ds9MpBivbjbVTzN?shareId=935bbc00-f663-47e3-96c0-0842376176e9&ext2=copy_link';
+const WEEK4_3_URL = 'https://workbuddy.link/p/lwPzWvdVUOgGsW6rXmZUgV?shareId=593c95b3-aa22-4813-b86a-fc8ebf4f1b18&ext2=copy_link';
 
 export const week4Slides = [
   // ==================== 01 开场与 4 周收官全景（00:00 – 03:00 · P01–P03） ====================
@@ -29,13 +32,13 @@ export const week4Slides = [
     time: '01:45 – 03:00',
     title: '今天带走 3 件立刻能用上的本事',
     list: [
-      '在 WorkBuddy「定时任务」菜单 5 步给熟活定闹钟',
-      '收到同事 skill 压缩包，3 步排掉报错坑',
+      'WorkBuddy「定时任务」5 步定闹钟，遇到改版让 AI 自己修到底',
+      '收到同事发来的 skill，2 步完成「安装改路径 → 重开测调用」',
       '小红书 / 抖音搜工作台截张图，4 句话把项目做成专属工作台',
     ],
   },
 
-  // ==================== 02 转正定时值班：定闹钟与停机红线（03:00 – 15:30 · P04–P09） ====================
+  // ==================== 02 转正定时值班：5 步定闹钟与改版自修（03:00 – 15:30 · P04–P09） ====================
   {
     section: 'schedule-guard',
     kind: 'cover',
@@ -79,7 +82,7 @@ export const week4Slides = [
     section: 'schedule-guard',
     kind: 'demo',
     eyebrow: '02 转正定时值班 · 演示 1',
-    time: '08:30 – 12:30',
+    time: '08:30 – 11:30',
     title: '现场演示：5 步配好「每日唯品选款」定时任务',
     code: `① 任务名称：每日唯品选款（填个好认的名字即可）
 ② 选中 skills：务必点选 [ops-vip-pick]，后面简写「帮我选款」
@@ -90,7 +93,7 @@ export const week4Slides = [
   {
     section: 'schedule-guard',
     eyebrow: '02 转正定时值班',
-    time: '12:30 – 15:30',
+    time: '11:30 – 13:15',
     title: '开定时前，守住 3 个运行前提',
     list: [
       '==电脑开机在线==：到点时电脑别休眠、WorkBuddy 保持开启',
@@ -98,8 +101,21 @@ export const week4Slides = [
       '==前 3 次抽查==：刚转正先抽查 3 次，稳了再彻底放手',
     ],
   },
+  {
+    section: 'schedule-guard',
+    kind: 'demo',
+    eyebrow: '02 转正定时值班 · 真实维护案例',
+    time: '13:15 – 15:30',
+    title: '后台改版导致 skill 报错？3 句大白话让 AI 自己修到底',
+    code: `① 定位改版：这个页面修改了，你修复一下 skills 的脚本
+② 修到跑通：再次修复这个 skills，遇到问题你先解决，直到流程全部完成，不要直接来报错
+③ 固化脚本：把以上内容固化成 skills 里面的脚本`,
+    links: [
+      { label: '查看 week4-0：修改skills（实战跑通 121 款）↗', href: WEEK4_0_URL, primary: true },
+    ],
+  },
 
-  // ==================== 03 分享 skills 给同事：先安装、测调用、查路径（15:30 – 26:30 · P10–P14） ====================
+  // ==================== 03 分享 skills 给同事：安装改路径与新窗测调用（15:30 – 26:30 · P10–P14） ====================
   {
     section: 'team-share',
     kind: 'cover',
@@ -111,21 +127,20 @@ export const week4Slides = [
     section: 'team-share',
     eyebrow: '03 分享 skills 给同事',
     time: '16:30 – 18:30',
-    title: '同事收到压缩包跑不通，90% 栽在这 2 个坑',
+    title: '同事收到 skill 跑不通，90% 栽在这 2 个坑',
     cards: [
-      { tone: 'red', title: '🔴 坑 1 · 装错了位置', body: '随手放桌面或自己乱解压，没装进 WorkBuddy，喊它没反应。' },
-      { tone: 'red', title: '🔴 坑 2 · 路径和人名写死了', body: '还留着原主人的目录路径和姓名，换台电脑一跑报错。' },
+      { tone: 'red', title: '🔴 坑 1 · 装错了位置', body: '随手放桌面或下载目录，没装进本项目让 WorkBuddy 加载，喊它没反应。' },
+      { tone: 'red', title: '🔴 坑 2 · 路径和人名写死了', body: '还留着原主人的电脑路径和姓名，换台电脑找不到文件夹，一跑报错。' },
     ],
   },
   {
     section: 'team-share',
     eyebrow: '03 分享 skills 给同事',
     time: '18:30 – 20:30',
-    title: '收到同事发来的 skill 压缩包，必做 3 步',
+    title: '收到同事发来的 skill，必做这 2 步',
     steps: [
-      { num: 'STEP 01', title: '拖包安装', body: '压缩包拖进 WorkBuddy 让它装好。' },
-      { num: 'STEP 02', title: '测调用', body: '新开空白窗口喊一声，确认认得出。' },
-      { num: 'STEP 03', title: '查改路径', body: '扫出旧路径与姓名，全换成你的。' },
+      { num: 'STEP 01', title: '安装并改成本项目路径', body: '交给 WorkBuddy 装进本项目、适配加载，并把里面的旧路径全改成你的。' },
+      { num: 'STEP 02', title: '重开窗口测调用', body: '重新打开项目或新开空白窗口，直接发真任务试跑 1 次验收。' },
     ],
   },
   {
@@ -133,14 +148,17 @@ export const week4Slides = [
     kind: 'demo',
     eyebrow: '03 分享 skills 给同事 · 演示 2',
     time: '20:30 – 24:45',
-    title: '现场演示：拖入 skill 压缩包，两步走完排坑',
-    code: `【当前窗口 · 拖入压缩包，安装并扫坑】
-这是同事发的 skill 压缩包（已拖入），请帮我安装好。
-扫出里面写死的原主人路径、表位置和姓名，问我替换。
+    title: '现场演示：2 步装好「女装详情页 skill」并丢图出 9 张成品',
+    code: `【第 1 步 · 安装并改路径（当前窗口）】
+这是一个 skills：【拖入文件夹或压缩包】；帮我安装到本项目里面。
+要求：1、skills 放在本项目  2、本软件可以加载  3、有文件路径请改成本项目路径
 
-【新开空白窗口 · 测调用核对路径】
-调用「选款 skill」，先别跑，告诉我从哪读数、存到哪，
-我确认无误你再开始。`,
+【第 2 步 · 重开窗口测调用（发 1 张商品图试跑）】
+直接丢 1 张商品图 → 回复「C」选详情页 → 审完回复「确认出图」→ 交付 9 张图！`,
+    links: [
+      { label: '查看 week4-1：安装skills ↗', href: WEEK4_1_URL, primary: true },
+      { label: '查看 week4-2：使用skills（丢图出图）↗', href: WEEK4_2_URL },
+    ],
   },
   {
     section: 'team-share',
@@ -149,7 +167,7 @@ export const week4Slides = [
     title: '打包发同事前顺手做 2 件事，对方 5 分钟跑通',
     cards: [
       { tone: 'green', title: '1. 打包前先去个人化', body: '清掉私人路径、姓名与敏感数据，标成待替换。' },
-      { tone: 'green', title: '2. 附两行使用说明', body: '写清怎么调用、提前准备哪张表。' },
+      { tone: 'green', title: '2. 附两行使用说明', body: '写清怎么调用、提前准备哪张表或哪张图。' },
     ],
   },
 
@@ -221,7 +239,7 @@ export const week4Slides = [
     },
     links: [
       { label: '在线体验工作台 ↗', href: WORKBENCH_DEMO_URL, primary: true },
-      { label: '查看 WorkBuddy 制作对话 ↗', href: WORKBENCH_CHAT_URL },
+      { label: '查看 week4-3：制作工作台 ↗', href: WEEK4_3_URL },
     ],
   },
   {
@@ -248,7 +266,7 @@ export const week4Slides = [
 ④ 修毛病：左边的菜单只有第一个可以点击，修复一下这个 bug`,
     links: [
       { label: '打开在线工作台演示 ↗', href: WORKBENCH_DEMO_URL, primary: true },
-      { label: '查看 week4-1 完整对话 ↗', href: WORKBENCH_CHAT_URL },
+      { label: '查看 week4-3：制作工作台 ↗', href: WEEK4_3_URL },
     ],
   },
   {
@@ -303,7 +321,7 @@ export const week4Slides = [
       {
         tone: 'green',
         title: '心法 2 · PDCA 迭代循环',
-        body: '别指望一次完美：派活 → 跑完 → 核对 → 精准改。第 1 周改结果、第 3 周改 skill、第 4 周改工作台。',
+        body: '别指望一次完美：派活 → 跑完 → 核对 → 精准改。第 1 周改结果、第 3 周改 skill、第 4 周修脚本与工作台。',
       },
     ],
   },
@@ -316,7 +334,7 @@ export const week4Slides = [
       { num: 'STEP 01 · 挑对活', title: '看挑活三标准', body: '规则明确 + 高频重复 + 可验收，先挑绿灯区。' },
       { num: 'STEP 02 · 喂真数', title: '选对拿数通道', body: '大表给路径、网页用 Kimi、在线表连腾讯文档。' },
       { num: 'STEP 03 · 存 skills', title: 'AI 总结固化脚本', body: '先反问再跑通，让 AI 总结并新窗复跑。' },
-      { num: 'STEP 04 · 放大用', title: '定时 / 分享 / 工作台', body: '跑稳 2 次设定时、压缩包共享、项目变工作台。' },
+      { num: 'STEP 04 · 放大用', title: '定时 / 分享 / 工作台', body: '跑稳 2 次设定时、2 步共享同事、项目变工作台。' },
     ],
   },
   {
@@ -327,7 +345,7 @@ export const week4Slides = [
     list: [
       '==不改原表，缺数标待确认==：原始资料只读，拿不准绝不瞎编',
       '==后台只看不乱点提交==：查数下载交给 AI，改删发布一律人手点',
-      '==跑稳 2 次再定时，电脑不休眠==：开完全访问、登录过期及时重登、前 3 次抽查',
+      '==跑稳 2 次再定时，电脑不休眠==：开完全访问、改版让 AI 修到底并固化脚本',
       '==敏感数据绝不传公开网址==：工作台限局域网设强密码，发压缩包先去个人化',
     ],
   },
@@ -338,7 +356,7 @@ export const week4Slides = [
     title: '结课 15 分钟小作业：三选一打卡',
     steps: [
       { num: '选项 1', title: '菜单设定时', body: '5 步配好每天定时跑 skill 或查菜单。' },
-      { num: '选项 2', title: '互发压缩包', body: '走完安装 → 测调用 → 改路径。' },
+      { num: '选项 2', title: '互发 skill 试跑', body: '走完「安装改路径 → 重开测调用」2 步。' },
       { num: '选项 3', title: '做专属工作台', body: '小红书 / 抖音搜工作台截张图 + 项目资料照着做。' },
     ],
   },
