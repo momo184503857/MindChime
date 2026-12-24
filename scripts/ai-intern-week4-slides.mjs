@@ -1,5 +1,5 @@
 export const week4Slides = [
-  // ==================== 01 开场与 4 周收官全景（00:00 – 03:30 · P01–P03） ====================
+  // ==================== 01 开场与 4 周收官全景（00:00 – 03:00 · P01–P03） ====================
   {
     section: 'week4-intro',
     kind: 'cover',
@@ -11,7 +11,7 @@ export const week4Slides = [
   {
     section: 'week4-intro',
     eyebrow: '01 开场与收官全景',
-    time: '00:30 – 02:00',
+    time: '00:30 – 01:45',
     title: '凑齐 y = f(x) 最后一块拼图，今天正式转正',
     steps: [
       { num: 'WEEK 01 · 工位', title: '搭工位与规矩', body: '1+4 目录 + AGENTS.md' },
@@ -23,7 +23,7 @@ export const week4Slides = [
   {
     section: 'week4-intro',
     eyebrow: '01 开场与收官全景',
-    time: '02:00 – 03:30',
+    time: '01:45 – 03:00',
     title: '今天带走 3 件立刻能用上的本事',
     list: [
       '两轮大白话，把表格做成单页交互网页',
@@ -32,11 +32,11 @@ export const week4Slides = [
     ],
   },
 
-  // ==================== 02 补齐输出 y：把丑表格做成交互网页（03:30 – 18:30 · P04–P09） ====================
+  // ==================== 02 补齐输出 y：把丑表格做成交互网页（03:00 – 17:00 · P04–P09） ====================
   {
     section: 'output-upgrade',
     eyebrow: '02 补齐输出 y',
-    time: '03:30 – 05:30',
+    time: '03:00 – 05:00',
     title: '算得再准，甩出一张密密麻麻的原表也没人爱看',
     compare: {
       bad: {
@@ -58,7 +58,7 @@ export const week4Slides = [
   {
     section: 'output-upgrade',
     eyebrow: '02 补齐输出 y',
-    time: '05:30 – 07:30',
+    time: '05:00 – 07:00',
     title: '不用懂代码：单页 HTML 网页 = 会动的高级文档',
     cards: [
       { tone: 'green', title: '1. 只有一个文件', body: '像发 Excel 一样发同事，双击浏览器直接打开。' },
@@ -69,7 +69,7 @@ export const week4Slides = [
   {
     section: 'output-upgrade',
     eyebrow: '02 补齐输出 y',
-    time: '07:30 – 10:30',
+    time: '07:00 – 09:30',
     title: '两轮大白话，把表格做成清爽网页',
     steps: [
       { num: '第 1 轮', title: '搭骨架', body: '拖入表格，说清顶部数字和筛选条件。' },
@@ -81,7 +81,7 @@ export const week4Slides = [
     section: 'output-upgrade',
     kind: 'demo',
     eyebrow: '02 补齐输出 y · 演示 1',
-    time: '10:30 – 15:30',
+    time: '09:30 – 14:30',
     title: '现场演示：拖入选款表，两轮口令变成可筛选看板',
     code: `【第 1 轮 · 搭骨架】
 读取 03_成品输出/ 选款结果表（已拖入），做单页交互网页：
@@ -95,7 +95,7 @@ export const week4Slides = [
   {
     section: 'output-upgrade',
     eyebrow: '02 补齐输出 y',
-    time: '15:30 – 17:00',
+    time: '14:30 – 15:45',
     title: '不止选款：常见表格都能 3 分钟变交互网页',
     cards: [
       { tone: 'green', title: '运营 / 销售', body: '选款看板、活动复盘、销量红黑榜。' },
@@ -106,7 +106,7 @@ export const week4Slides = [
   {
     section: 'output-upgrade',
     eyebrow: '02 补齐输出 y',
-    time: '17:00 – 18:30',
+    time: '15:45 – 17:00',
     title: '发给别人前，守住 2 条安全红线',
     cards: [
       { tone: 'red', title: '🔴 敏感数据绝不传公开网址', body: '含底价、客户隐私或内部数据，严禁传免费建站/公开网址。' },
@@ -114,18 +114,18 @@ export const week4Slides = [
     ],
   },
 
-  // ==================== 03 转正定时值班：定闹钟与停机红线（18:30 – 32:30 · P10–P15） ====================
+  // ==================== 03 转正定时值班：定闹钟与停机红线（17:00 – 30:30 · P10–P15） ====================
   {
     section: 'schedule-guard',
     kind: 'cover',
     eyebrow: '03 转正定时值班',
-    time: '18:30 – 19:30',
+    time: '17:00 – 18:00',
     title: '第 2 块：让跑稳的 skill 转正，到点自己干活',
   },
   {
     section: 'schedule-guard',
     eyebrow: '03 转正定时值班',
-    time: '19:30 – 21:30',
+    time: '18:00 – 20:00',
     title: '先手动跑稳 2 次，再开定时任务',
     compare: {
       bad: {
@@ -147,7 +147,7 @@ export const week4Slides = [
   {
     section: 'schedule-guard',
     eyebrow: '03 转正定时值班',
-    time: '21:30 – 23:30',
+    time: '20:00 – 22:00',
     title: '打开 WorkBuddy「定时任务」菜单，填清 3 项',
     steps: [
       { num: '01 · 选时间', title: '执行周期', body: '如每个工作日 11:00 / 每周一 09:00。' },
@@ -159,7 +159,7 @@ export const week4Slides = [
     section: 'schedule-guard',
     kind: 'demo',
     eyebrow: '03 转正定时值班 · 演示 2',
-    time: '23:30 – 27:30',
+    time: '22:00 – 26:00',
     title: '现场演示：点开「定时任务」菜单，配好查公司菜单',
     code: `任务名称：工作日定时查公司菜单
 执行时间：每个工作日 11:00
@@ -170,7 +170,7 @@ export const week4Slides = [
   {
     section: 'schedule-guard',
     eyebrow: '03 转正定时值班',
-    time: '27:30 – 30:30',
+    time: '26:00 – 28:30',
     title: '防「悄悄算错还报成功」，立死 2 条红线',
     cards: [
       { tone: 'red', title: '🛑 硬伤立刻停机喊人', body: '登录失效、漏读整页、缺文件 → 马上停机报原因，绝不硬凑。' },
@@ -180,7 +180,7 @@ export const week4Slides = [
   {
     section: 'schedule-guard',
     eyebrow: '03 转正定时值班',
-    time: '30:30 – 32:30',
+    time: '28:30 – 30:30',
     title: '开定时前，守住 3 个运行前提',
     list: [
       '==电脑开机在线==：到点时电脑别休眠、WorkBuddy 保持开启',
@@ -189,18 +189,18 @@ export const week4Slides = [
     ],
   },
 
-  // ==================== 04 分享 skills 给同事：先安装、测调用、查路径（32:30 – 45:00 · P16–P20） ====================
+  // ==================== 04 分享 skills 给同事：先安装、测调用、查路径（30:30 – 42:30 · P16–P20） ====================
   {
     section: 'team-share',
     kind: 'cover',
     eyebrow: '04 分享 skills 给同事',
-    time: '32:30 – 33:30',
+    time: '30:30 – 31:30',
     title: '第 3 块：一人养熟，打包分享给同事',
   },
   {
     section: 'team-share',
     eyebrow: '04 分享 skills 给同事',
-    time: '33:30 – 36:00',
+    time: '31:30 – 33:45',
     title: '同事收到压缩包跑不通，90% 栽在这 2 个坑',
     cards: [
       { tone: 'red', title: '🔴 坑 1 · 装错了位置', body: '随手放桌面或自己乱解压，没装进 WorkBuddy，喊它没反应。' },
@@ -210,7 +210,7 @@ export const week4Slides = [
   {
     section: 'team-share',
     eyebrow: '04 分享 skills 给同事',
-    time: '36:00 – 38:30',
+    time: '33:45 – 36:00',
     title: '收到同事发来的 skill 压缩包，必做 3 步',
     steps: [
       { num: 'STEP 01', title: '拖包安装', body: '压缩包拖进 WorkBuddy 让它装好。' },
@@ -222,7 +222,7 @@ export const week4Slides = [
     section: 'team-share',
     kind: 'demo',
     eyebrow: '04 分享 skills 给同事 · 演示 3',
-    time: '38:30 – 43:00',
+    time: '36:00 – 40:45',
     title: '现场演示：拖入 skill 压缩包，两步走完排坑',
     code: `【当前窗口 · 拖入压缩包，安装并扫坑】
 这是同事发的 skill 压缩包（已拖入），请帮我安装好。
@@ -235,7 +235,7 @@ export const week4Slides = [
   {
     section: 'team-share',
     eyebrow: '04 分享 skills 给同事',
-    time: '43:00 – 45:00',
+    time: '40:45 – 42:30',
     title: '打包发同事前顺手做 2 件事，对方 5 分钟跑通',
     cards: [
       { tone: 'green', title: '1. 打包前先去个人化', body: '清掉私人路径、姓名与敏感数据，标成待替换。' },
@@ -243,12 +243,12 @@ export const week4Slides = [
     ],
   },
 
-  // ==================== 05 毕业收官、三选一作业与选修目录（45:00 – 60:00 · P21–P24） ====================
+  // ==================== 05 4 课总复盘、结课作业与选修目录（42:30 – 60:00 · P21–P27） ====================
   {
     section: 'week4-wrap-up',
-    eyebrow: '05 毕业收官',
-    time: '45:00 – 46:30',
-    title: '4 周走完，你的 AI 实习生正式转正',
+    eyebrow: '05 4 课总复盘（1/4）',
+    time: '42:30 – 43:45',
+    title: '一张表看完 4 节课：从建工位到正式转正',
     table: {
       headers: ['课程进度', '搞定什么', '电脑里的硬资产'],
       rows: [
@@ -261,8 +261,50 @@ export const week4Slides = [
   },
   {
     section: 'week4-wrap-up',
-    eyebrow: '05 毕业收官',
-    time: '46:30 – 48:15',
+    eyebrow: '05 4 课总复盘（2/4）',
+    time: '43:45 – 45:00',
+    title: '4 节课贯通到底的 2 套心法，换什么工具都管用',
+    cards: [
+      {
+        tone: 'green',
+        title: '心法 1 · 函数思维 y = f(x)',
+        body: '所有活 = 输入 x → 处理 f → 输出 y。接好真数据、存好 skills、做出漂亮结果。',
+      },
+      {
+        tone: 'green',
+        title: '心法 2 · PDCA 迭代循环',
+        body: '别指望一次完美：派活 → 跑完 → 核对 → 精准改。第 1 周改结果、第 3 周改 skill、第 4 周改网页。',
+      },
+    ],
+  },
+  {
+    section: 'week4-wrap-up',
+    eyebrow: '05 4 课总复盘（3/4）',
+    time: '45:00 – 46:15',
+    title: '以后遇到任何新活想交给 AI，照这 4 步套',
+    steps: [
+      { num: 'STEP 01 · 挑对活', title: '看挑活三标准', body: '规则明确 + 高频重复 + 可验收，先挑绿灯区。' },
+      { num: 'STEP 02 · 喂真数', title: '选对拿数通道', body: '大表给路径、网页用 Kimi、在线表连腾讯文档。' },
+      { num: 'STEP 03 · 存 skills', title: 'AI 总结固化脚本', body: '先反问再跑通，让 AI 总结并新窗复跑。' },
+      { num: 'STEP 04 · 放大用', title: '网页 / 定时 / 分享', body: '表格变网页、跑稳 2 次设定时、压缩包共享。' },
+    ],
+  },
+  {
+    section: 'week4-wrap-up',
+    eyebrow: '05 4 课总复盘（4/4）',
+    time: '46:15 – 47:30',
+    title: '4 节课攒下的 4 条保命红线',
+    list: [
+      '==不改原表，缺数标待确认==：原始资料只读，拿不准绝不瞎编',
+      '==后台只看不乱点提交==：查数下载交给 AI，改删发布一律人手点',
+      '==跑稳 2 次再定时，硬伤即停机==：按日期另存，绝不悄悄算错',
+      '==敏感数据绝不传公开网址==：内部发单文件网页，发压缩包先去个人化',
+    ],
+  },
+  {
+    section: 'week4-wrap-up',
+    eyebrow: '05 结课小作业',
+    time: '47:30 – 48:45',
     title: '结课 15 分钟小作业：三选一打卡',
     steps: [
       { num: '选项 1', title: '做交互网页', body: '手头 Excel 两轮变网页，截图发群。' },
@@ -272,8 +314,8 @@ export const week4Slides = [
   },
   {
     section: 'week4-wrap-up',
-    eyebrow: '05 毕业收官',
-    time: '48:15 – 50:00',
+    eyebrow: '05 进阶选修目录',
+    time: '48:45 – 50:00',
     title: '主修毕业后：3 门进阶选修已备好',
     cards: [
       { tone: 'green', title: '发个链接就能看', body: '单页网页变可分享网址，讲清公网与内网边界。' },
