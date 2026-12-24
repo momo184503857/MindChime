@@ -165,6 +165,38 @@ function renderSlide(slide, idx, total, courseTitle) {
   if (slide.code) {
     parts.push(`<pre class="slide-code"><code>${esc(slide.code)}</code></pre>`);
   }
+  if (slide.systemFlow) {
+    const sf = slide.systemFlow;
+    const arrowSvg = `<svg class="sysflow-arrow-svg" viewBox="0 0 56 36" aria-hidden="true"><path d="M4 18 H42" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M33 8 L46 18 L33 28" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const nodesHtml = sf.nodes.map((n, i) => {
+      const arrow = i > 0 ? `<div class="sysflow-arrow" data-reveal-step="${n.step}">${arrowSvg}</div>` : '';
+      return `${arrow}<div class="sysflow-node is-${esc(n.tone)}" data-reveal-step="${n.step}">
+        <div class="sysflow-sym">${esc(n.sym)}</div>
+        <div class="sysflow-wk">${esc(n.week)}</div>
+        <div class="sysflow-name">${esc(n.title)}</div>
+        ${n.tag ? `<div class="sysflow-tag">${esc(n.tag)}</div>` : ''}
+      </div>`;
+    }).join('');
+    parts.push(`<div class="sysflow" data-reveal-total="4" data-reveal-current="1">
+      <div class="sysflow-shell" data-reveal-step="1">
+        <div class="sysflow-base">
+          <span class="sysflow-base-badge">${esc(sf.base.badge)}</span>
+          <span class="sysflow-base-title">${esc(sf.base.title)}</span>
+        </div>
+        <div class="sysflow-pipe">${nodesHtml}</div>
+        <div class="sysflow-loop" data-reveal-step="4">
+          <svg class="sysflow-loop-svg" viewBox="0 0 1200 58" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M1020 4 L1020 30 Q1020 44 1004 44 L196 44 Q180 44 180 30 L180 10" fill="none" stroke="#d97706" stroke-width="3.5" stroke-dasharray="10 7"/>
+            <path d="M168 22 L180 6 L192 22" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="sysflow-loop-pill">${esc(sf.loop)}</span>
+        </div>
+      </div>
+      <div class="sysflow-dots" aria-hidden="true">
+        <span data-reveal-dot="1"></span><span data-reveal-dot="2"></span><span data-reveal-dot="3"></span><span data-reveal-dot="4"></span>
+      </div>
+    </div>`);
+  }
   if (slide.image) {
     parts.push(`<figure class="slide-figure"><img src="${esc(slide.image.src)}" alt="${esc(slide.image.alt || slide.title)}" loading="lazy"></figure>`);
   }

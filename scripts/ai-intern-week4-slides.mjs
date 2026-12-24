@@ -18,10 +18,15 @@ export const week4Slides = [
     section: 'week4-intro',
     eyebrow: '01 开场与收官全景',
     time: '00:30 – 01:45',
-    title: '4 节课合成一套运转系统：工位底座 + y = f(x) + PDCA',
-    image: {
-      src: '/assets/courses/ai-intern/week4-system-diagram.jpg',
-      alt: 'AI 实习生一体化系统架构图：第1周工位底座包住整个系统，内部从第2周输入x流向第3-4周核心引擎f(x)（skills、定时跑与分享）再到第4周最终输出y（专属业务工作台），底部由PDCA迭代回路闭环反馈',
+    title: '4 节课拼成一套完整系统',
+    systemFlow: {
+      base: { badge: '第 1 课', title: '搭工位' },
+      nodes: [
+        { step: 2, sym: 'x', week: '第 2 课', title: '喂数据', tone: 'input' },
+        { step: 3, sym: 'f(x)', week: '第 3 课', title: '立 skills', tone: 'process' },
+        { step: 4, sym: 'y', week: '第 4 课', title: '转正出彩', tag: '定时 · 分享 · 工作台', tone: 'output' },
+      ],
+      loop: '↻ PDCA 持续迭代',
     },
   },
   {

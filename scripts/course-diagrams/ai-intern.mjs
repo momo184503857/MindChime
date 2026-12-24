@@ -100,6 +100,37 @@ function SlideSyncDiagram({ slides, totalSlides }) {
     if (slide.code) {
       bodyChildren.push(createElement('pre', { key: 'code', className: 'ppt-sync-code' }, createElement('code', null, slide.code)));
     }
+    if (slide.systemFlow) {
+      const sf = slide.systemFlow;
+      const pipeItems = [];
+      sf.nodes.forEach((n, i) => {
+        if (i > 0) {
+          pipeItems.push(createElement('div', { key: `a-${i}`, className: 'ppt-sysflow-arrow', 'data-reveal-step': String(n.step) }, '→'));
+        }
+        pipeItems.push(createElement('div', { key: `n-${i}`, className: `ppt-sysflow-node is-${n.tone}`, 'data-reveal-step': String(n.step) },
+          createElement('div', { className: 'ppt-sysflow-sym' }, n.sym),
+          createElement('div', { className: 'ppt-sysflow-wk' }, n.week),
+          createElement('div', { className: 'ppt-sysflow-name' }, n.title),
+          n.tag ? createElement('div', { className: 'ppt-sysflow-tag' }, n.tag) : null,
+        ));
+      });
+      bodyChildren.push(createElement('div', { key: 'sysflow', className: 'ppt-sysflow', 'data-reveal-total': '4', 'data-reveal-current': '4' },
+        createElement('div', { className: 'ppt-sysflow-shell', 'data-reveal-step': '1' },
+          createElement('div', { className: 'ppt-sysflow-base' },
+            createElement('span', { className: 'ppt-sysflow-base-badge' }, sf.base.badge),
+            createElement('span', { className: 'ppt-sysflow-base-title' }, sf.base.title),
+          ),
+          createElement('div', { className: 'ppt-sysflow-pipe' }, pipeItems),
+          createElement('div', { className: 'ppt-sysflow-loop', 'data-reveal-step': '4' },
+            createElement('span', { className: 'ppt-sysflow-loop-line', 'aria-hidden': true }),
+            createElement('span', { className: 'ppt-sysflow-loop-pill' }, sf.loop),
+          ),
+        ),
+        createElement('div', { className: 'ppt-sysflow-dots', 'aria-hidden': true },
+          [1, 2, 3, 4].map(d => createElement('span', { key: d, 'data-reveal-dot': String(d), className: 'is-on' })),
+        ),
+      ));
+    }
     if (slide.image) {
       bodyChildren.push(createElement('figure', { key: 'image', className: 'ppt-sync-figure' },
         createElement('img', { src: slide.image.src, alt: slide.image.alt || slide.title, loading: 'lazy' }),

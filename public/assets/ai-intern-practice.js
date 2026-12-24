@@ -265,7 +265,25 @@ if (pptSlides.length) {
   const closeBtn = lightbox.querySelector('[data-lb-close]');
   let current = 0;
 
-  function renderLightbox(index) {
+  function applyLightboxReveal(step) {
+    const host = stage.querySelector('[data-reveal-total]');
+    if (!host) return;
+    const total = Number(host.dataset.revealTotal || 1);
+    const clamped = Math.max(1, Math.min(total, step));
+    host.dataset.revealCurrent = String(clamped);
+    host.querySelectorAll('[data-reveal-step]').forEach(el => {
+      const need = Number(el.dataset.revealStep || 1);
+      el.classList.toggle('is-pending', need > clamped);
+    });
+    host.querySelectorAll('[data-reveal-dot]').forEach(dot => {
+      const d = Number(dot.dataset.revealDot || 1);
+      dot.classList.toggle('is-on', d <= clamped);
+    });
+    prevBtn.disabled = current === 0 && clamped === 1;
+    nextBtn.disabled = current === pptSlides.length - 1 && clamped === total;
+  }
+
+  function renderLightbox(index, revealAtEnd = false) {
     current = Math.max(0, Math.min(pptSlides.length - 1, index));
     stage.innerHTML = '';
     const clone = pptSlides[current].cloneNode(true);
@@ -273,12 +291,43 @@ if (pptSlides.length) {
     clone.removeAttribute('tabindex');
     stage.append(clone);
     counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(pptSlides.length).padStart(2, '0')}`;
-    prevBtn.disabled = current === 0;
-    nextBtn.disabled = current === pptSlides.length - 1;
+    const host = stage.querySelector('[data-reveal-total]');
+    if (host) {
+      const total = Number(host.dataset.revealTotal || 1);
+      applyLightboxReveal(revealAtEnd ? total : 1);
+    } else {
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === pptSlides.length - 1;
+    }
+  }
+
+  function stepLightboxForward() {
+    const host = stage.querySelector('[data-reveal-total]');
+    if (host) {
+      const cur = Number(host.dataset.revealCurrent || 1);
+      const total = Number(host.dataset.revealTotal || 1);
+      if (cur < total) {
+        applyLightboxReveal(cur + 1);
+        return;
+      }
+    }
+    renderLightbox(current + 1, false);
+  }
+
+  function stepLightboxBackward() {
+    const host = stage.querySelector('[data-reveal-total]');
+    if (host) {
+      const cur = Number(host.dataset.revealCurrent || 1);
+      if (cur > 1) {
+        applyLightboxReveal(cur - 1);
+        return;
+      }
+    }
+    renderLightbox(current - 1, true);
   }
 
   function openLightbox(index) {
-    renderLightbox(index);
+    renderLightbox(index, false);
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
     if (!document.fullscreenElement && lightbox.requestFullscreen) {
@@ -316,8 +365,8 @@ if (pptSlides.length) {
     });
   });
 
-  prevBtn.addEventListener('click', () => renderLightbox(current - 1));
-  nextBtn.addEventListener('click', () => renderLightbox(current + 1));
+  prevBtn.addEventListener('click', stepLightboxBackward);
+  nextBtn.addEventListener('click', stepLightboxForward);
   fsBtn.addEventListener('click', toggleFullscreen);
   closeBtn.addEventListener('click', closeLightbox);
 
@@ -332,10 +381,10 @@ if (pptSlides.length) {
       closeLightbox();
     } else if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
       e.preventDefault();
-      renderLightbox(current + 1);
+      stepLightboxForward();
     } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
       e.preventDefault();
-      renderLightbox(current - 1);
+      stepLightboxBackward();
     } else if (e.key === 'f' || e.key === 'F') {
       e.preventDefault();
       toggleFullscreen();
