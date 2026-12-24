@@ -18,13 +18,11 @@ export const week4Slides = [
     section: 'week4-intro',
     eyebrow: '01 开场与收官全景',
     time: '00:30 – 01:45',
-    title: '凑齐 y = f(x) 最后一块拼图，今天正式转正',
-    steps: [
-      { num: 'WEEK 01 · 工位', title: '搭工位与规矩', body: '1+4 目录 + AGENTS.md' },
-      { num: 'WEEK 02 · 输入 x', title: '喂进真数据', body: '本地路径 / 浏览器 / 腾讯文档' },
-      { num: 'WEEK 03 · 处理 f', title: '做法存成 skills', body: 'AI 总结 + 固化脚本' },
-      { num: 'WEEK 04 · 输出 y', title: '转正并做出彩', body: '定时跑 + 分享同事 + 专属工作台' },
-    ],
+    title: '4 节课合成一套运转系统：工位底座 + y = f(x) + PDCA',
+    image: {
+      src: '/assets/courses/ai-intern/week4-system-diagram.jpg',
+      alt: 'AI 实习生一体化系统架构图：第1周工位底座包住整个系统，内部从第2周输入x流向第3-4周核心引擎f(x)（skills、定时跑与分享）再到第4周最终输出y（专属业务工作台），底部由PDCA迭代回路闭环反馈',
+    },
   },
   {
     section: 'week4-intro',
