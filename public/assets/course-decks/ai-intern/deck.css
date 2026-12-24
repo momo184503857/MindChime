@@ -333,6 +333,42 @@ html, body {
   border: 1px solid var(--line);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
+.slide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  flex: none;
+}
+.slide-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: clamp(8px, 0.9vw, 12px) clamp(16px, 1.6vw, 24px);
+  border-radius: 999px;
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.slide-link-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.slide-link-btn.is-primary {
+  background: #10876d;
+  border-color: #10876d;
+  color: #ffffff;
+}
+.slide-link-btn.is-primary:hover {
+  background: #0c6e58;
+  border-color: #0c6e58;
+  color: #ffffff;
+}
 .deck-hud {
   position: fixed;
   right: 18px;

@@ -168,6 +168,9 @@ function renderSlide(slide, idx, total, courseTitle) {
   if (slide.image) {
     parts.push(`<figure class="slide-figure"><img src="${esc(slide.image.src)}" alt="${esc(slide.image.alt || slide.title)}" loading="lazy"></figure>`);
   }
+  if (slide.links?.length) {
+    parts.push(`<div class="slide-links">${slide.links.map(l => `<a class="slide-link-btn${l.primary ? ' is-primary' : ''}" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('')}</div>`);
+  }
   if (slide.note) {
     parts.push(`<div class="slide-note"><strong>讲师提示：</strong>${esc(slide.note)}</div>`);
   }

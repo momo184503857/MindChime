@@ -2605,6 +2605,40 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
   border-radius: 0.8cqi;
   border: 1px solid #e4e4e7;
 }
+.ppt-sync-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1cqi;
+  align-items: center;
+  flex: none;
+}
+.ppt-sync-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65cqi 1.5cqi;
+  border-radius: 999px;
+  font-size: 1.45cqi;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #d4d4d8;
+  background: #f6f6f4;
+  color: #111113;
+  cursor: pointer;
+}
+.ppt-sync-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ppt-sync-link.is-primary {
+  background: #10876d;
+  border-color: #10876d;
+  color: #ffffff;
+}
+.ppt-sync-link.is-primary:hover {
+  background: #0c6e58;
+  border-color: #0c6e58;
+  color: #ffffff;
+}
 .ppt-sync-note {
   font-size: 1.45cqi;
   line-height: 1.42;

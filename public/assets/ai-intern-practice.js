@@ -304,7 +304,10 @@ if (pptSlides.length) {
   }
 
   pptSlides.forEach((el, idx) => {
-    el.addEventListener('click', () => openLightbox(idx));
+    el.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      openLightbox(idx);
+    });
     el.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
