@@ -218,7 +218,7 @@ const week4SectionMeta = [
   ['schedule-guard', '2. 转正定时值班：5 步定闹钟与改版自修（PPT P04–P09）'],
   ['team-share', '3. 分享 skills 给同事：安装改路径与新窗测调用（PPT P10–P14）'],
   ['output-upgrade', '4. 补齐输出 y：把项目做成专属工作台（PPT P15–P23）'],
-  ['week4-wrap-up', '5. 4 课总复盘、结课作业与选修目录（PPT P24–P30）'],
+  ['week4-wrap-up', '5. 4 课总复盘与选修目录（PPT P24–P27）'],
 ];
 
 const week4SyncedDiagrams = Object.fromEntries(
