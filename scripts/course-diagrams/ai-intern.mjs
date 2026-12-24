@@ -204,7 +204,7 @@ const indexedWeek4Slides = week4Slides.map((s, i) => ({ ...s, _index: i }));
 
 const week4SectionMeta = [
   ['week4-intro', '1. 开场与 4 周收官全景（PPT P01–P03）'],
-  ['output-upgrade', '2. 补齐输出 y：把丑表格做成交互网页（PPT P04–P09）'],
+  ['output-upgrade', '2. 补齐输出 y：把项目做成专属工作台（PPT P04–P09）'],
   ['schedule-guard', '3. 转正定时值班：定闹钟与停机红线（PPT P10–P15）'],
   ['team-share', '4. 分享 skills 给同事：先安装、测调用、查路径（PPT P16–P20）'],
   ['week4-wrap-up', '5. 4 课总复盘、结课作业与选修目录（PPT P21–P27）'],

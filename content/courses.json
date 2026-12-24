@@ -693,15 +693,15 @@
       },
       {
         "slug": "week4-autopilot",
-        "title": "第 4 周 · 做出彩与转正值班：交互网页、定时跑与分享给同事",
+        "title": "第 4 周 · 做出彩与转正值班：做工作台、定时跑与分享给同事",
         "kind": "html",
         "htmlFile": "ai-intern/week4-autopilot.html",
         "ppt": "/assets/course-decks/ai-intern/week4-autopilot.html",
         "audio": "",
         "qa": [
           {
-            "question": "把表格做成单页交互网页需要懂代码吗？做完后怎么发给同事看最稳妥？",
-            "answer": "完全不需要懂代码，也不用硬憋排版提示词：找一张你觉得好看的参考网站截图，连同表格一起拖给 WorkBuddy，让它照着参考图风格做成单页交互网页就行。做完后只有一个网页文件，像发 Excel 一样发给同事或内部群，对方双击就能用浏览器打开筛选和搜索。注意：含底价成本、客户隐私或内部数据的网页，严禁传到网上的免费建站或公开链接网站，内部直接传单个网页文件最安全。"
+            "question": "把整个项目做成专属工作台需要懂代码吗？怎么给同组同事安全访问？",
+            "answer": "完全不需要懂代码，也不用硬憋排版提示词：找一张顺眼的参考网站截图，一句话让 WorkBuddy 把项目里的表格、文案、知识库和 skills 全整理成工作台；接着再发一句话改成同局域网可访问并加账号密码，最后让项目里的 skills 跑完自动同步进工作台就行。注意：含底价、库存或内部数据的工作台仅限公司局域网访问并设置强密码，严禁传到外部公开网址。"
           },
           {
             "question": "为什么新做好的 skill 不能直接开定时任务，一定要先手动跑稳 2 次？",
@@ -724,7 +724,7 @@
           },
           {
             "id": "output-upgrade",
-            "title": "补齐输出 y：把丑表格做成交互网页",
+            "title": "补齐输出 y：把项目做成专属工作台",
             "media": [{ "file": "ai-intern/output-upgrade-diagram.html", "diagram": "ai-intern/output-upgrade" }]
           },
           {
